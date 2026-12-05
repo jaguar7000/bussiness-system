@@ -48,6 +48,12 @@ DATABASE_URL = "postgresql://postgres.hccrencibaijkeaxxncs:biashara2026@aws-0-eu
 def get_conn():
     return psycopg2.connect(DATABASE_URL)
 
+def soma_jedwali(cur, query, params=()):
+    cur.execute(query, params)
+    safu = [desc[0] for desc in cur.description]
+    data = cur.fetchall()
+    return pd.DataFrame(data, columns=safu)
+
 def hash_password(password):
     return hashlib.sha256(password.encode()).hexdigest()
 
@@ -162,7 +168,7 @@ else:
     # --- MENU 1: FANYA MAUZO ---
     if menu == "1. Fanya Mauzo (Cash / Mkopo)":
         st.header("🛒 Fanya Mauzo")
-        df_stock = pd.read_sql("SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", conn, params=(uid,))
+        df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
         if df_stock.empty:
             st.warning("Hakuna bidhaa kwenye stock yako. Ongeza bidhaa kwanza kwenye Menu 2!")
         else:
@@ -170,7 +176,7 @@ else:
             kodi_chaguliwa = chaguo_bidhaa.split(" - ")[0]
             row = df_stock[df_stock["kodi"] == kodi_chaguliwa].iloc[0]
 
-            st.info(f"Bei ya Kuuzia: Tsh {row['bei_kuuzia']:,.0f}/= | Zilizopo Stoo: {row['idadi_stock']}")
+            st.info(f"Bei ya Kuuzia: Tsh {float(row['bei_kuuzia']):,.0f}/= | Zilizopo Stoo: {row['idadi_stock']}")
             idadi = st.number_input("Idadi unayouza", min_value=1, max_value=int(row["idadi_stock"]), step=1)
             
             jumla_bei = hesabuJumlaBei(float(row["bei_kuuzia"]), int(idadi))
@@ -215,10 +221,3 @@ else:
         idadi = st.number_input("Idadi Stoo", min_value=1, step=1)
         if st.button("💾 Hifadhi Bidhaa", type="primary"):
             cur.execute("SELECT COUNT(*) FROM stock WHERE user_id = %s", (uid,))
-            kodi = f"PRD-{101 + cur.fetchone()[0]}"
-            cur.execute(
-                "INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock) VALUES (%s,%s,%s,%s,%s,%s)",
-                (uid, kodi, jina, nunua, uza, idadi)
-            )
-            conn.commit()
-            st.success(f"Bidhaa {jina} ({kodi}) imeongezwa kwenye stock yako!")
