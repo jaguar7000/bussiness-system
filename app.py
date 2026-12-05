@@ -43,7 +43,7 @@ else:
 
 # --- 2. UNGANISHA NA SUPABASE (POSTGRESQL) ---
 # WEKA LINK YAKO YA SUPABASE YENYE PASSWORD YAKO HAPA CHINI:
-DATABASE_URL = "biashara2026"
+DATABASE_URL = "postgresql://postgres.hccrencibaijkeaxxncs:biashara2026@aws-0-eu-west-1.pooler.supabase.com:5432/postgres"
 
 def get_conn():
     return psycopg2.connect(DATABASE_URL)
