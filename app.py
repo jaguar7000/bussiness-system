@@ -41,8 +41,8 @@ else:
         return float(faidaGhafi - jumlaMatumizi)
 
 # --- 2. UNGANISHA NA SUPABASE (POSTGRESQL) ---
-# postgresql://postgres.hccrencibaijkeaxxncs:Kisura9172@@@aws-0-eu-west-1.pooler.supabase.com:5432/postgres:
-DATABASE_URL = "BANDIKA_LINK_YAKO_YA_SUPABASE_HAPA"
+# postgresql://postgres.hccrencibaijkeaxxncs:biashara2026@aws-0-eu-west-1.pooler.supabase.com:5432/postgres:
+DATABASE_URL = "postgresql://postgres.hccrencibaijkeaxxncs:biashara2026@aws-0-eu-west-1.pooler.supabase.com:5432/postgres"
 
 def get_conn():
     return psycopg2.connect(DATABASE_URL)
