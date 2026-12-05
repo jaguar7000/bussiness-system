@@ -4,6 +4,7 @@ import pandas as pd
 import ctypes
 import os
 import random
+import hashlib
 from datetime import datetime
 
 # --- 1. INJINI YA MAHESABU (C++ MTANDAONI / PYTHON WINDOWS) ---
@@ -41,37 +42,103 @@ else:
         return float(faidaGhafi - jumlaMatumizi)
 
 # --- 2. UNGANISHA NA SUPABASE (POSTGRESQL) ---
-# postgresql://postgres.hccrencibaijkeaxxncs:biashara2026@aws-0-eu-west-1.pooler.supabase.com:5432/postgres:
-DATABASE_URL = "postgresql://postgres.hccrencibaijkeaxxncs:biashara2026@aws-0-eu-west-1.pooler.supabase.com:5432/postgres"
+# WEKA LINK YAKO YA SUPABASE YENYE PASSWORD YAKO HAPA CHINI:
+DATABASE_URL = "BANDIKA_LINK_YAKO_YA_SUPABASE_HAPA"
 
 def get_conn():
     return psycopg2.connect(DATABASE_URL)
+
+def hash_password(password):
+    return hashlib.sha256(password.encode()).hexdigest()
 
 def pata_siku_na_tarehe():
     siku_wiki = ["Jumatatu", "Jumanne", "Jumatano", "Alhamisi", "Ijumaa", "Jumamosi", "Jumapili"]
     sasa = datetime.now()
     return siku_wiki[sasa.weekday()], sasa.strftime("%d/%m/%Y")
 
-# --- 3. MUONEKANO WA MFUMO (UI) ---
-st.set_page_config(page_title="Mfumo wa Biashara v2.0", layout="wide")
+# --- 3. MPANGILIO WA UKURASA & CSS YA BUTTONS ---
+st.set_page_config(page_title="Mfumo wa Biashara Pro", page_icon="🏪", layout="wide")
+
+st.markdown("""
+    <style>
+    .stButton>button {
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 0.5rem 1.2rem;
+    }
+    </style>
+""", unsafe_allow_html=True)
+
 siku_leo, tarehe_leo = pata_siku_na_tarehe()
 
-if "logged_in" not in st.session_state:
-    st.session_state.logged_in = False
+if "user_id" not in st.session_state:
+    st.session_state.user_id = None
+    st.session_state.jina_duka = ""
 
-if not st.session_state.logged_in:
-    st.title("🔐 MFUMO WA BIASHARA, STOCK, MADENI & SMS")
-    st.caption(f"Leo ni: {siku_leo}, Tarehe: {tarehe_leo}")
-    user = st.text_input("Username")
-    pwd = st.text_input("Password", type="password")
-    if st.button("Ingia Kwenye Mfumo"):
-        if user == "ADMIN" and pwd == "biashara2026":
-            st.session_state.logged_in = True
-            st.rerun()
-        else:
-            st.error("Username au Password si sahihi!")
+# --- 4. UKURASA WA LOGIN NA USAJILI (SIGN UP) ---
+if st.session_state.user_id is None:
+    col_l, col_c, col_r = st.columns([1, 2, 1])
+    with col_c:
+        if os.path.exists("logo.png"):
+            st.image("logo.png", width=130)
+        st.title("🏪 MFUMO WA BIASHARA & STOCK")
+        st.caption(f"Leo ni: {siku_leo}, Tarehe: {tarehe_leo}")
+
+        tab_login, tab_signup = st.tabs(["🔐 Ingia (Login)", "📝 Fungua Akaunti Mpya (Sign Up)"])
+
+        with tab_login:
+            username_in = st.text_input("Username", key="login_user")
+            password_in = st.text_input("Password", type="password", key="login_pass")
+            if st.button("Ingia Kwenye Akaunti", type="primary", use_container_width=True):
+                conn = get_conn()
+                cur = conn.cursor()
+                cur.execute(
+                    "SELECT id, jina_duka FROM watumiaji WHERE username = %s AND password_hash = %s",
+                    (username_in.strip(), hash_password(password_in))
+                )
+                user_row = cur.fetchone()
+                conn.close()
+                if user_row:
+                    st.session_state.user_id = user_row[0]
+                    st.session_state.jina_duka = user_row[1]
+                    st.rerun()
+                else:
+                    st.error("Username au Password si sahihi!")
+
+        with tab_signup:
+            jina_duka_new = st.text_input("Jina la Biashara / Duka Lako")
+            email_new = st.text_input("Barua Pepe (Email)")
+            user_new = st.text_input("Chagua Username (kwa ajili ya kuingia)")
+            pass_new = st.text_input("Weka Password", type="password")
+            pass_conf = st.text_input("Thibitisha Password", type="password")
+
+            if st.button("Sajili Biashara Yangu", type="primary", use_container_width=True):
+                if not jina_duka_new or not email_new or not user_new or not pass_new:
+                    st.warning("Tafadhali jaza nafasi zote!")
+                elif pass_new != pass_conf:
+                    st.error("Password hazifanani!")
+                else:
+                    try:
+                        conn = get_conn()
+                        cur = conn.cursor()
+                        cur.execute(
+                            "INSERT INTO watumiaji (jina_duka, email, username, password_hash) VALUES (%s, %s, %s, %s)",
+                            (jina_duka_new.strip(), email_new.strip(), user_new.strip(), hash_password(pass_new))
+                        )
+                        conn.commit()
+                        conn.close()
+                        st.success("Hongera! Akaunti yako imetengenezwa. Nenda kwenye tab ya 'Ingia (Login)' uanze kutumia.")
+                    except Exception:
+                        st.error("Username au Email hiyo tayari imeshatumika na mtu mwingine!")
+
+# --- 5. NDANI YA MFUMO WA MTEJA (DATA ZAKE PEKEE) ---
 else:
-    st.sidebar.title(f"📅 {siku_leo}, {tarehe_leo}")
+    uid = st.session_state.user_id
+    if os.path.exists("logo.png"):
+        st.sidebar.image("logo.png", width=120)
+    st.sidebar.title(f"🏪 {st.session_state.jina_duka}")
+    st.sidebar.caption(f"📅 {siku_leo}, {tarehe_leo}")
+
     menu = st.sidebar.radio("MENU KUU:", [
         "1. Fanya Mauzo (Cash / Mkopo)",
         "2. Ongeza Bidhaa Kwenye Stock",
@@ -82,8 +149,11 @@ else:
         "7. Rekodi Matumizi",
         "8. Ripoti ya Faida na Hasara"
     ])
-    if st.sidebar.button("Toka (Logout)"):
-        st.session_state.logged_in = False
+
+    st.sidebar.divider()
+    if st.sidebar.button("🚪 Toka (Logout)", use_container_width=True):
+        st.session_state.user_id = None
+        st.session_state.jina_duka = ""
         st.rerun()
 
     conn = get_conn()
@@ -92,9 +162,9 @@ else:
     # --- MENU 1: FANYA MAUZO ---
     if menu == "1. Fanya Mauzo (Cash / Mkopo)":
         st.header("🛒 Fanya Mauzo")
-        df_stock = pd.read_sql("SELECT * FROM stock WHERE idadi_stock > 0", conn)
+        df_stock = pd.read_sql("SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", conn, params=(uid,))
         if df_stock.empty:
-            st.warning("Hakuna bidhaa kwenye stock. Ongeza bidhaa kwanza!")
+            st.warning("Hakuna bidhaa kwenye stock yako. Ongeza bidhaa kwanza kwenye Menu 2!")
         else:
             chaguo_bidhaa = st.selectbox("Chagua Bidhaa", df_stock["kodi"] + " - " + df_stock["jina"])
             kodi_chaguliwa = chaguo_bidhaa.split(" - ")[0]
@@ -118,19 +188,19 @@ else:
                 lipwa = st.number_input("Kiasi alichotanguliza (Tsh)", min_value=0.0, max_value=jumla_bei)
                 tarehe_kulipa = st.text_input("Tarehe ya Kulipa Deni (mfano 30/12/2026)")
 
-            if st.button("Kamilisha Mauzo"):
+            if st.button("✅ Kamilisha Mauzo", type="primary"):
                 deni = hesabuDeni(jumla_bei, lipwa)
                 hali = "HADAIWI" if deni == 0 else "ANADAIWA (BADO)"
-                cur.execute("SELECT COUNT(*) FROM miamala")
+                cur.execute("SELECT COUNT(*) FROM miamala WHERE user_id = %s", (uid,))
                 risiti = f"INV-{1001 + cur.fetchone()[0]}"
 
                 cur.execute("""
-                    INSERT INTO miamala (risiti, siku, tarehe, jina_mteja, simu_mteja, jina_bidhaa, idadi, 
+                    INSERT INTO miamala (user_id, risiti, siku, tarehe, jina_mteja, simu_mteja, jina_bidhaa, idadi, 
                     jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni)
-                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                """, (risiti, siku_leo, tarehe_leo, mteja, simu, row["jina"], idadi, jumla_bei, faida, lipwa, deni, hali, tarehe_kulipa))
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                """, (uid, risiti, siku_leo, tarehe_leo, mteja, simu, row["jina"], idadi, jumla_bei, faida, lipwa, deni, hali, tarehe_kulipa))
 
-                cur.execute("UPDATE stock SET idadi_stock = idadi_stock - %s WHERE kodi = %s", (idadi, kodi_chaguliwa))
+                cur.execute("UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s", (idadi, uid, kodi_chaguliwa))
                 conn.commit()
                 st.success(f"Mauzo yamekamilika! Risiti: {risiti}")
                 if deni > 0:
@@ -143,67 +213,7 @@ else:
         nunua = st.number_input("Bei ya Kununua (Tsh)", min_value=0.0)
         uza = st.number_input("Bei ya Kuuzia (Tsh)", min_value=0.0)
         idadi = st.number_input("Idadi Stoo", min_value=1, step=1)
-        if st.button("Hifadhi Bidhaa"):
-            cur.execute("SELECT COUNT(*) FROM stock")
+        if st.button("💾 Hifadhi Bidhaa", type="primary"):
+            cur.execute("SELECT COUNT(*) FROM stock WHERE user_id = %s", (uid,))
             kodi = f"PRD-{101 + cur.fetchone()[0]}"
-            cur.execute("INSERT INTO stock (kodi, jina, bei_kununua, bei_kuuzia, idadi_stock) VALUES (%s,%s,%s,%s,%s)",
-                        (kodi, jina, nunua, uza, idadi))
-            conn.commit()
-            st.success(f"Bidhaa {jina} ({kodi}) imeongezwa!")
-
-    # --- MENU 3: ANGALIA STOCK ---
-    elif menu == "3. Angalia Stock Iliyopo":
-        st.header("📊 Stock Iliyopo")
-        df = pd.read_sql("SELECT kodi, jina, bei_kununua, bei_kuuzia, idadi_stock FROM stock ORDER BY id", conn)
-        if not df.empty:
-            df["Hali"] = df["idadi_stock"].apply(lambda x: "INAKWISHA!" if x <= 5 else "Nzuri")
-        st.dataframe(df, use_container_width=True)
-
-    # --- MENU 4: WATEJA NA MADENI ---
-    elif menu == "4. Wateja na Madeni":
-        st.header("👥 Orodha ya Wateja na Madeni")
-        df = pd.read_sql("SELECT risiti, tarehe, jina_mteja, simu_mteja, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni FROM miamala ORDER BY id DESC", conn)
-        st.dataframe(df, use_container_width=True)
-        if not df.empty:
-            st.error(f"JUMLA YA MADENI YOTE NJE: Tsh {df['deni_lililobaki'].sum():,.0f}/=")
-
-    # --- MENU 5: LIPA DENI ---
-    elif menu == "5. Lipa Deni la Mteja":
-        st.header("💵 Lipa Deni la Mteja")
-        df_wadaiwa = pd.read_sql("SELECT * FROM miamala WHERE deni_lililobaki > 0", conn)
-        if df_wadaiwa.empty:
-            st.info("Hakuna mteja anayedaiwa kwa sasa.")
-        else:
-            chaguo = st.selectbox("Chagua Risiti ya Mdaiwa", df_wadaiwa["risiti"] + " - " + df_wadaiwa["jina_mteja"])
-            risiti_sel = chaguo.split(" - ")[0]
-            row = df_wadaiwa[df_wadaiwa["risiti"] == risiti_sel].iloc[0]
-
-            st.write(f"Deni Lililobaki: **Tsh {row['deni_lililobaki']:,.0f}/=** | Ahadi: {row['tarehe_kulipa_deni']}")
-            lipa_sasa = st.number_input("Kiasi anacholipa sasa (Tsh)", min_value=1.0, max_value=float(row["deni_lililobaki"]))
-
-            if st.button("Pokea Malipo"):
-                deni_jipya = hesabuDeni(float(row["deni_lililobaki"]), lipa_sasa)
-                hali_mpya = "AMELIPA DENI" if deni_jipya == 0 else "ANADAIWA (BADO)"
-                cur.execute("""
-                    UPDATE miamala SET kiasi_kilicholipwa = kiasi_kilicholipwa + %s, 
-                    deni_lililobaki = %s, hali_ya_mteja = %s WHERE risiti = %s
-                """, (lipa_sasa, deni_jipya, hali_mpya, risiti_sel))
-                conn.commit()
-                st.success(f"Malipo yamepokelewa! Hali sasa: {hali_mpya}")
-
-    # --- MENU 6: SMS ZA UKUMBUSHO ---
-    elif menu == "6. SMS za Ukumbusho (Wadaiwa)":
-        st.header("📲 SMS za Ukumbusho Kwa Wadaiwa")
-        df_wadaiwa = pd.read_sql("SELECT * FROM miamala WHERE deni_lililobaki > 0", conn)
-        if df_wadaiwa.empty:
-            st.info("Hakuna wadaiwa!")
-        else:
-            for _, r in df_wadaiwa.iterrows():
-                st.text_area(f"Kwenda: {r['jina_mteja']} ({r['simu_mteja']})",
-                             f"Habari {r['jina_mteja']}, tunakukumbusha kulipa deni lako la Tsh {r['deni_lililobaki']:,.0f}/= lililotokana na {r['jina_bidhaa']} kabla ya {r['tarehe_kulipa_deni']}. Asante.",
-                             height=80)
-
-    # --- MENU 7: REKODI MATUMIZI ---
-    elif menu == "7. Rekodi Matumizi":
-        st.header("💸 Rekodi Matumizi")
-        maelezo = st.text_input("Maelezo ya Matumizi")
+            cur.execute("INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock) VALUES (%s,%s,%s,%s,%s,%s)",
