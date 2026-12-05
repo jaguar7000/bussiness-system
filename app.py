@@ -216,4 +216,9 @@ else:
         if st.button("💾 Hifadhi Bidhaa", type="primary"):
             cur.execute("SELECT COUNT(*) FROM stock WHERE user_id = %s", (uid,))
             kodi = f"PRD-{101 + cur.fetchone()[0]}"
-            cur.execute("INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock) VALUES (%s,%s,%s,%s,%s,%s)",
+            cur.execute(
+                "INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock) VALUES (%s,%s,%s,%s,%s,%s)",
+                (uid, kodi, jina, nunua, uza, idadi)
+            )
+            conn.commit()
+            st.success(f"Bidhaa {jina} ({kodi}) imeongezwa kwenye stock yako!")
