@@ -51,11 +51,18 @@ def tuma_otp_email(recipient_email, otp_code):
     except Exception as e:
         return str(e)
 
+def soma_kiasi(maandishi):
+    try:
+        safi = str(maandishi).replace(",", "").strip()
+        return float(safi) if safi else 0.0
+    except ValueError:
+        return 0.0
+
 def tengeneza_risiti_pdf(duka, risiti, muda_kamili, mteja, simu, bidhaa, idadi, jumla, lipwa, deni, hali):
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Arial", "B", 16)
-    pdf.cell(0, 10, f"JAGUAR SYSTEM - {duka.upper()}", ln=True, align="C")
+    pdf.cell(0, 10, f"{duka.upper()}", ln=True, align="C")
     pdf.set_font("Arial", "", 10)
     pdf.cell(0, 8, f"Receipt No: {risiti} | {muda_kamili}", ln=True, align="C")
     pdf.ln(5)
@@ -74,6 +81,7 @@ def tengeneza_risiti_pdf(duka, risiti, muda_kamili, mteja, simu, bidhaa, idadi, 
     pdf.set_font("Arial", "B", 11)
     pdf.cell(0, 8, f"Payment Status: {hali}", ln=True)
     return bytes(pdf.output(dest="S").encode("latin1"))
+
 
 def badili_kuwa_excel(df):
     output = io.BytesIO()
@@ -315,6 +323,33 @@ else:
     siku_leo, tarehe_leo, muda_kamili = pata_wakati_tz()
     onyesha_logo_jaguar()
 
+        # --- JINA LA BIASHARA LINALOTEMBEA KWENYE BACKGROUND (WATERMARK) ---
+    duka_bg = st.session_state.jina_duka.upper()
+    st.markdown(f"""
+    <style>
+        @keyframes tembeaBg {{
+            0%   {{ transform: translateX(100vw); }}
+            100% {{ transform: translateX(-100%); }}
+        }}
+        .jaguar-bg-marquee {{
+            position: fixed;
+            top: 42%;
+            left: 0;
+            white-space: nowrap;
+            font-size: 75px;
+            font-weight: 900;
+            letter-spacing: 8px;
+            color: rgba(148, 163, 184, 0.08);
+            pointer-events: none;
+            z-index: 0;
+            user-select: none;
+            animation: tembeaBg 22s linear infinite;
+        }}
+    </style>
+    <div class="jaguar-bg-marquee">{duka_bg} • {duka_bg}</div>
+    """, unsafe_allow_html=True)
+
+
     st.sidebar.title(f"🏪 {st.session_state.jina_duka}")
     st.sidebar.caption(f"🕒 {muda_kamili}")
     st.session_state.lang = st.sidebar.selectbox("🌐 Language", list(LANG.keys()), index=list(LANG.keys()).index(st.session_state.lang))
@@ -334,7 +369,7 @@ else:
     conn = get_conn()
     cur = conn.cursor()
 
-    # --- MENU 1: SALES & PDF RECEIPT ---
+        # --- MENU 1: SALES & PDF RECEIPT ---
     if menu_idx == 0:
         st.header(T["menus"][0])
         df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
@@ -349,46 +384,55 @@ else:
             jumla = hesabuJumlaBei(float(row["bei_kuuzia"]), int(idadi))
             faida = hesabuFaida(float(row["bei_kuuzia"]), float(row["bei_kununua"]), int(idadi))
             st.subheader(f"Total: {jumla:,.0f}")
-            mteja = st.text_input("Customer Name", value="Walk-in Customer")
-            simu = st.text_input("Phone Number (e.g. 255712345678)")
+            mteja = st.text_input("Customer Name", placeholder="Andika jina la mteja...")
+            simu = st.text_input("Phone Number", placeholder="mfano: 0712345678")
             aina = st.radio("Payment Type", ["Full Payment (Paid)", "Credit / Partial Payment"])
             if aina == "Full Payment (Paid)":
                 lipwa, tarehe_deni = jumla, "None"
             else:
-                lipwa = st.number_input("Amount Paid Now", min_value=0.0, max_value=jumla)
-                tarehe_deni = st.text_input("Due Date (DD/MM/YYYY)")
+                lipwa_txt = st.text_input("Amount Paid Now", placeholder="mfano: 10,000")
+                lipwa = soma_kiasi(lipwa_txt)
+                tarehe_deni = st.text_input("Due Date", placeholder="DD/MM/YYYY")
 
             if st.button("✅ Complete Sale & Generate PDF", type="primary"):
-                deni = hesabuDeni(jumla, lipwa)
-                hali = "PAID" if deni == 0 else ("PARTIAL PAID" if lipwa > 0 else "UNPAID")
-                cur.execute("SELECT COUNT(*) FROM miamala WHERE user_id = %s", (uid,))
-                risiti = f"JGR-{1001 + cur.fetchone()[0]}"
-                cur.execute("INSERT INTO miamala (user_id, risiti, siku, tarehe, muda, jina_mteja, simu_mteja, jina_bidhaa, idadi, jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)", (uid, risiti, siku_leo, tarehe_leo, muda_kamili, mteja, simu, row["jina"], idadi, jumla, faida, lipwa, deni, hali, tarehe_deni))
-                cur.execute("UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s", (idadi, uid, kodi_sel))
-                conn.commit()
-                st.success(f"Sale Completed! Receipt: {risiti} | Status: {hali} | Time: {muda_kamili}")
-                sms_text = f"Habari {mteja}, malipo yako ya Tsh {lipwa:,.0f}/= ({row['jina']}) yamepokelewa {st.session_state.jina_duka} ({muda_kamili}). Hali: {hali}. Deni lililobaki: Tsh {deni:,.0f}/=. Asante!"
-                st.text_area("📲 Customer Confirmation SMS:", sms_text, height=85)
-                pdf_bytes = tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_kamili, mteja, simu, row["jina"], idadi, jumla, lipwa, deni, hali)
-                st.download_button("📄 Download Receipt (PDF)", data=pdf_bytes, file_name=f"{risiti}.pdf", mime="application/pdf")
-                wa_link = tengeneza_link_whatsapp(simu, sms_text)
-                if wa_link:
-                    st.link_button(f"📲 Tuma Risiti & Ujumbe WhatsApp kwa {mteja}", wa_link)
-
+                if lipwa > jumla:
+                    st.error("Amount paid cannot exceed total amount!")
+                else:
+                    jina_mteja_safi = mteja.strip() if mteja.strip() else "Customer"
+                    deni = hesabuDeni(jumla, lipwa)
+                    hali = "PAID" if deni == 0 else ("PARTIAL PAID" if lipwa > 0 else "UNPAID")
+                    cur.execute("SELECT COUNT(*) FROM miamala WHERE user_id = %s", (uid,))
+                    risiti = f"INV-{1001 + cur.fetchone()[0]}"
+                    cur.execute("INSERT INTO miamala (user_id, risiti, siku, tarehe, muda, jina_mteja, simu_mteja, jina_bidhaa, idadi, jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)", (uid, risiti, siku_leo, tarehe_leo, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, faida, lipwa, deni, hali, tarehe_deni))
+                    cur.execute("UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s", (idadi, uid, kodi_sel))
+                    conn.commit()
+                    st.success(f"Sale Completed! Receipt: {risiti} | Status: {hali} | Time: {muda_kamili}")
+                    sms_text = f"Habari {jina_mteja_safi}, malipo yako ya Tsh {lipwa:,.0f}/= ({row['jina']}) yamepokelewa {st.session_state.jina_duka} ({muda_kamili}). Hali: {hali}. Deni lililobaki: Tsh {deni:,.0f}/=. Asante!"
+                    st.text_area("📲 Customer Confirmation SMS:", sms_text, height=85)
+                    wa_link = tengeneza_link_whatsapp(simu, sms_text)
+                    if wa_link:
+                        st.link_button(f"📲 Tuma Risiti & Ujumbe WhatsApp kwa {jina_mteja_safi}", wa_link)
+                    pdf_bytes = tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, lipwa, deni, hali)
+                    st.download_button("📄 Download Receipt (PDF)", data=pdf_bytes, file_name=f"{risiti}.pdf", mime="application/pdf")
 
     # --- MENU 2: ADD STOCK ---
     elif menu_idx == 1:
         st.header(T["menus"][1])
-        jina = st.text_input("Product Name")
-        nunua = st.number_input("Buying Price", min_value=0.0)
-        uza = st.number_input("Selling Price", min_value=0.0)
+        jina = st.text_input("Product Name", placeholder="Andika jina la bidhaa...")
+        nunua_txt = st.text_input("Buying Price", placeholder="mfano: 25,000")
+        uza_txt = st.text_input("Selling Price", placeholder="mfano: 30,000")
         idadi = st.number_input("Quantity", min_value=1, step=1)
         if st.button("💾 Save Product", type="primary"):
-            cur.execute("SELECT COUNT(*) FROM stock WHERE user_id = %s", (uid,))
-            kodi = f"PRD-{101 + cur.fetchone()[0]}"
-            cur.execute("INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock) VALUES (%s,%s,%s,%s,%s,%s)", (uid, kodi, jina, nunua, uza, idadi))
-            conn.commit()
-            st.success(f"Product {jina} ({kodi}) saved!")
+            nunua = soma_kiasi(nunua_txt)
+            uza = soma_kiasi(uza_txt)
+            if not jina.strip() or uza <= 0:
+                st.warning("Tafadhali jaza jina la bidhaa na bei sahihi!")
+            else:
+                cur.execute("SELECT COUNT(*) FROM stock WHERE user_id = %s", (uid,))
+                kodi = f"PRD-{101 + cur.fetchone()[0]}"
+                cur.execute("INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock) VALUES (%s,%s,%s,%s,%s,%s)", (uid, kodi, jina.strip(), nunua, uza, idadi))
+                conn.commit()
+                st.success(f"Product {jina.strip()} ({kodi}) saved!")
 
     # --- MENU 3: VIEW STOCK ---
     elif menu_idx == 2:
@@ -399,7 +443,7 @@ else:
         else:
             df["Status"] = df["stock"].apply(lambda x: "⚠️ LOW STOCK" if int(x) <= 5 else "✅ Available")
             st.dataframe(df, use_container_width=True, hide_index=True)
-            st.download_button("📥 Download Stock Report (Excel)", data=badili_kuwa_excel(df), file_name="Jaguar_Stock.xlsx")
+            st.download_button("📥 Download Stock Report (Excel)", data=badili_kuwa_excel(df), file_name="Stock_Report.xlsx")
 
     # --- MENU 4: CUSTOMERS, DEBTS & TIMESTAMP LOGS ---
     elif menu_idx == 3:
@@ -410,7 +454,7 @@ else:
         else:
             st.dataframe(df, use_container_width=True, hide_index=True)
             st.error(f"TOTAL UNCOLLECTED DEBTS: {float(df['balance'].astype(float).sum()):,.0f}")
-            st.download_button("📥 Download Customer Ledger (Excel)", data=badili_kuwa_excel(df), file_name="Jaguar_Customer_Ledger.xlsx")
+            st.download_button("📥 Download Customer Ledger (Excel)", data=badili_kuwa_excel(df), file_name="Customer_Ledger.xlsx")
 
     # --- MENU 5: PAY DEBT & SEND SMS ---
     elif menu_idx == 4:
@@ -424,38 +468,33 @@ else:
             row = df_w[df_w["risiti"] == r_sel].iloc[0]
             deni_sasa = float(row["deni_lililobaki"])
             st.info(f"Customer: **{row['jina_mteja']}** ({row['simu_mteja']}) | Remaining Debt: **{deni_sasa:,.0f}**")
-            lipa_sasa = st.number_input("Amount Paid Now", min_value=1.0, max_value=deni_sasa, value=deni_sasa)
+            lipa_txt = st.text_input("Amount Paid Now", placeholder=f"mfano: {deni_sasa:,.0f}")
 
             if st.button("✅ Confirm Debt Payment & Generate SMS", type="primary"):
-                deni_jipya = hesabuDeni(deni_sasa, lipa_sasa)
-                hali_mpya = "PAID" if deni_jipya == 0 else "PARTIAL PAID"
-                cur.execute("""
-                    UPDATE miamala 
-                    SET kiasi_kilicholipwa = kiasi_kilicholipwa + %s, 
-                        deni_lililobaki = %s, 
-                        hali_ya_mteja = %s,
-                        muda = %s,
-                        tarehe = %s,
-                        siku = %s
-                    WHERE user_id = %s AND risiti = %s
-                """, (lipa_sasa, deni_jipya, hali_mpya, muda_kamili, tarehe_leo, siku_leo, uid, r_sel))
-                conn.commit()
-                st.success(f"✅ Payment of {lipa_sasa:,.0f} recorded! New Status: **{hali_mpya}** | Time: **{muda_kamili}**")
+                lipa_sasa = soma_kiasi(lipa_txt)
+                if lipa_sasa <= 0 or lipa_sasa > deni_sasa:
+                    st.error(f"Weka kiasi sahihi kati ya 1 na {deni_sasa:,.0f}!")
+                else:
+                    deni_jipya = hesabuDeni(deni_sasa, lipa_sasa)
+                    hali_mpya = "PAID" if deni_jipya == 0 else "PARTIAL PAID"
+                    cur.execute("""
+                        UPDATE miamala 
+                        SET kiasi_kilicholipwa = kiasi_kilicholipwa + %s, 
+                            deni_lililobaki = %s, 
+                            hali_ya_mteja = %s,
+                            muda = %s,
+                            tarehe = %s,
+                            siku = %s
+                        WHERE user_id = %s AND risiti = %s
+                    """, (lipa_sasa, deni_jipya, hali_mpya, muda_kamili, tarehe_leo, siku_leo, uid, r_sel))
+                    conn.commit()
+                    st.success(f"✅ Payment of {lipa_sasa:,.0f} recorded! New Status: **{hali_mpya}** | Time: **{muda_kamili}**")
 
-                sms_confirm = f"Habari {row['jina_mteja']}, malipo yako ya deni Tsh {lipa_sasa:,.0f}/= (Risiti {r_sel}) yamepokelewa {st.session_state.jina_duka} tarehe {muda_kamili}. Hali: {hali_mpya}. Deni lililobaki: Tsh {deni_jipya:,.0f}/=. Asante!"
-                st.text_area("📲 SMS to Send to Customer:", sms_confirm, height=90)
-                if row["simu_mteja"]:
-                                   clean_phone = "".join(filter(str.isdigit, str(row["simu_mteja"])))
-                if clean_phone.startswith("0"):
-                    clean_phone = "255" + clean_phone[1:]
-                elif len(clean_phone) == 9:
-                    clean_phone = "255" + clean_phone
-                if len(clean_phone) >= 11:
-                                    wa_link = tengeneza_link_whatsapp(row["simu_mteja"], sms_confirm)
-                if wa_link:
-                    st.link_button(f"📲 Tuma Uthibitisho WhatsApp kwa {row['jina_mteja']}", wa_link)
-
-
+                    sms_confirm = f"Habari {row['jina_mteja']}, malipo yako ya deni Tsh {lipa_sasa:,.0f}/= (Risiti {r_sel}) yamepokelewa {st.session_state.jina_duka} tarehe {muda_kamili}. Hali: {hali_mpya}. Deni lililobaki: Tsh {deni_jipya:,.0f}/=. Asante!"
+                    st.text_area("📲 SMS to Send to Customer:", sms_confirm, height=90)
+                    wa_link = tengeneza_link_whatsapp(row["simu_mteja"], sms_confirm)
+                    if wa_link:
+                        st.link_button(f"📲 Tuma Uthibitisho WhatsApp kwa {row['jina_mteja']}", wa_link)
 
     # --- MENU 6: SMS REMINDERS ---
     elif menu_idx == 5:
@@ -471,66 +510,27 @@ else:
                 if wa_link:
                     st.link_button(f"📲 Kumbusha {r['jina_mteja']} Kupitia WhatsApp", wa_link)
 
-
-        # --- MENU 7: DAILY EXPENSES ---
+    # --- MENU 7: DAILY EXPENSES ---
     elif menu_idx == 6:
         st.header(T["menus"][6])
-        maelezo = st.text_input("Expense Description")
-        kiasi = st.number_input("Amount Spent", min_value=0.0)
+        maelezo = st.text_input("Expense Description", placeholder="mfano: Luku, Usafiri, Chakula...")
+        kiasi_txt = st.text_input("Amount Spent", placeholder="mfano: 5,000")
         if st.button("💾 Save Daily Expense", type="primary"):
-            vocha = f"EXP-{random.randint(100, 999)}"
-            cur.execute("INSERT INTO matumizi (user_id, vocha, siku, tarehe, muda, maelezo, kiasi) VALUES (%s,%s,%s,%s,%s,%s,%s)", (uid, vocha, siku_leo, tarehe_leo, muda_kamili, maelezo, kiasi))
-            conn.commit()
-            st.success(f"Expense recorded at {muda_kamili}!")
+            kiasi = soma_kiasi(kiasi_txt)
+            if not maelezo.strip() or kiasi <= 0:
+                st.warning("Tafadhali jaza maelezo na kiasi sahihi!")
+            else:
+                vocha = f"EXP-{random.randint(100, 999)}"
+                cur.execute("INSERT INTO matumizi (user_id, vocha, siku, tarehe, muda, maelezo, kiasi) VALUES (%s,%s,%s,%s,%s,%s,%s)", (uid, vocha, siku_leo, tarehe_leo, muda_kamili, maelezo.strip(), kiasi))
+                conn.commit()
+                st.success(f"Expense recorded at {muda_kamili}!")
 
         st.subheader("📋 Recent Daily Expenses")
         df_exp = soma_jedwali(cur, "SELECT vocha AS Voucher, COALESCE(muda, tarehe) AS Time, maelezo AS Description, kiasi AS Amount FROM matumizi WHERE user_id = %s ORDER BY id DESC", (uid,))
         if not df_exp.empty:
             st.dataframe(df_exp, use_container_width=True, hide_index=True)
 
-    # --- MENU 8: DAILY SALES & PROFIT REPORT ---
-    elif menu_idx == 7:
-        st.header(T["menus"][7])
-        df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id DESC", (uid,))
-        df_e = soma_jedwali(cur, "SELECT * FROM matumizi WHERE user_id = %s ORDER BY id DESC", (uid,))
-
-        df_m_leo = df_m[df_m["tarehe"] == tarehe_leo] if not df_m.empty else pd.DataFrame()
-        df_e_leo = df_e[df_e["tarehe"] == tarehe_leo] if not df_e.empty else pd.DataFrame()
-
-        mauzo_leo = float(df_m_leo["jumla_bei"].astype(float).sum()) if not df_m_leo.empty else 0.0
-        pesa_leo = float(df_m_leo["kiasi_kilicholipwa"].astype(float).sum()) if not df_m_leo.empty else 0.0
-        matumizi_leo = float(df_e_leo["kiasi"].astype(float).sum()) if not df_e_leo.empty else 0.0
-        faida_leo = hesabuFaidaKuu(float(df_m_leo["faida_halisi"].astype(float).sum()) if not df_m_leo.empty else 0.0, matumizi_leo)
-
-        st.subheader(f"📅 Today's Summary ({siku_leo}, {tarehe_leo})")
-        t1, t2, t3, t4 = st.columns(4)
-        t1.metric("Today's Sales", f"{mauzo_leo:,.0f}")
-        t2.metric("Today's Cash In", f"{pesa_leo:,.0f}")
-        t3.metric("Today's Expenses", f"{matumizi_leo:,.0f}")
-        t4.metric("Today's Net Profit", f"{faida_leo:,.0f}")
-
-        st.divider()
-        st.subheader("📊 Daily Breakdown (Sales vs Expenses by Date)")
-        if not df_m.empty:
-            df_m["jumla_bei"] = df_m["jumla_bei"].astype(float)
-            df_m["kiasi_kilicholipwa"] = df_m["kiasi_kilicholipwa"].astype(float)
-            df_m["faida_halisi"] = df_m["faida_halisi"].astype(float)
-            daily_sales = df_m.groupby(["siku", "tarehe"], as_index=False).agg(
-                Total_Sales=("jumla_bei", "sum"),
-                Cash_Collected=("kiasi_kilicholipwa", "sum"),
-                Gross_Profit=("faida_halisi", "sum")
-            )
-            if not df_e.empty:
-                df_e["kiasi"] = df_e["kiasi"].astype(float)
-                daily_exp = df_e.groupby("tarehe", as_index=False).agg(Daily_Expenses=("kiasi", "sum"))
-                daily_report = pd.merge(daily_sales, daily_exp, on="tarehe", how="left").fillna(0)
-            else:
-                daily_report = daily_sales.copy()
-                daily_report["Daily_Expenses"] = 0.0
-            daily_report["Net_Profit"] = daily_report["Gross_Profit"] - daily_report["Daily_Expenses"]
-            st.dataframe(daily_report, use_container_width=True, hide_index=True)
-            st.download_button("📥 Download Daily Report (Excel)", data=badili_kuwa_excel(daily_report), file_name="Jaguar_Daily_Report.xlsx")
-
+        
     # --- MENU 9: AI MARKET PREDICTION ---
     elif menu_idx == 8:
         st.header(T["menus"][8])
