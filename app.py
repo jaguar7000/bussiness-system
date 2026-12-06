@@ -13,9 +13,9 @@ from fpdf import FPDF
 st.set_page_config(page_title="Jaguar System TZ", page_icon="🐆", layout="wide")
 
 # --- 1. MIPANGILIO YA DATABASE & EMAIL OTP ---
-DATABASE_URL = "postgresql://postgres.hccrencibaijkeaxxncs:biashara2026@aws-0-eu-west-1.pooler.supabase.com:5432/postgres"
-SENDER_EMAIL = "munguatosha580@gmail.com"
-SENDER_PASSWORD = "xlwixovzojqwrhps"
+DATABASE_URL = st.secrets["DATABASE_URL"]
+SENDER_EMAIL = st.secrets["SENDER_EMAIL"]
+SENDER_PASSWORD = st.secrets["SENDER_PASSWORD"]
 
 def pata_wakati_tz():
     tz_eat = timezone(timedelta(hours=3))
