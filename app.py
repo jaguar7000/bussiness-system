@@ -396,8 +396,42 @@ else:
             df_m["jumla_bei"] = df_m["jumla_bei"].astype(float)
             df_m["faida_halisi"] = df_m["faida_halisi"].astype(float)
 
-            # 1. BIDHAA ZINAZOUZIKA SANA
-            st.subheader(T["top_prod"])
+                       st.subheader(T["top_prod"])
             top_df = df_m.groupby("jina_bidhaa", as_index=False).agg({"idadi": "sum", "jumla_bei": "sum", "faida_halisi": "sum"}).sort_values(by="idadi", ascending=False)
-            c1, c2 = st.columns([2, 1])
-            with c1:
+            st.bar_chart(top_df.set_index("jina_bidhaa")["idadi"])
+            st.dataframe(top_df.rename(columns={"jina_bidhaa": "Product", "idadi": "Units Sold", "faida_halisi": "Profit"}), use_container_width=True)
+
+            st.divider()
+            st.subheader(T["mkt_pred"])
+            siku_zilizouzwa = max(df_m["tarehe"].nunique(), 1)
+            wastani_mauzo_siku = df_m["jumla_bei"].sum() / siku_zilizouzwa
+            wastani_faida_siku = df_m["faida_halisi"].sum() / siku_zilizouzwa
+
+            p1, p2, p3 = st.columns(3)
+            p1.metric("Predicted Sales (Next 7 Days)", f"{wastani_mauzo_siku * 7:,.0f}")
+            p2.metric("Predicted Sales (Next 30 Days)", f"{wastani_mauzo_siku * 30:,.0f}")
+            p3.metric("Expected Profit (Next 30 Days)", f"{wastani_faida_siku * 30:,.0f}")
+
+            st.divider()
+            st.subheader(T["profit_sig"])
+            n = len(df_m)
+            if n >= 2:
+                nusu = n // 2
+                faida_awali = df_m.iloc[:nusu]["faida_halisi"].mean()
+                faida_sasa = df_m.iloc[nusu:]["faida_halisi"].mean()
+                tofauti_pct = ((faida_sasa - faida_awali) / max(faida_awali, 1)) * 100
+
+                if tofauti_pct > 5:
+                    st.success(f"{T['rising']} (+{tofauti_pct:.1f}%)")
+                elif tofauti_pct < -5:
+                    st.error(f"{T['falling']} ({tofauti_pct:.1f}%)")
+                else:
+                    st.info(f"{T['stable']} ({tofauti_pct:+.1f}%)")
+
+                st.line_chart(df_m["faida_halisi"].reset_index(drop=True))
+            else:
+                st.info("Add at least 2 sales transactions to calculate profit trend signals.")
+
+    conn.close()
+
+
