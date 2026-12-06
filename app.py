@@ -8,35 +8,19 @@ import hashlib
 from datetime import datetime
 
 # --- 1. INJINI YA MAHESABU ---
-if os.name != "nt" and os.path.exists("injini.cpp") and not os.path.exists("/tmp/injini.so"):
-    os.system("g++ -shared -fPIC -o /tmp/injini.so injini.cpp")
+def hesabuJumlaBei(beiKuuzia, idadi):
+    return float(beiKuuzia * idadi)
 
-if os.path.exists("/tmp/injini.so") or os.path.exists("injini.dll"):
-    lib_name = "injini.dll" if os.name == "nt" else "/tmp/injini.so"
-    cpp_lib = ctypes.CDLL(os.path.abspath(lib_name))
-    cpp_lib.hesabuJumlaBei.argtypes = [ctypes.c_double, ctypes.c_int]
-    cpp_lib.hesabuJumlaBei.restype = ctypes.c_double
-    cpp_lib.hesabuFaida.argtypes = [ctypes.c_double, ctypes.c_double, ctypes.c_int]
-    cpp_lib.hesabuFaida.restype = ctypes.c_double
-    cpp_lib.hesabuDeni.argtypes = [ctypes.c_double, ctypes.c_double]
-    cpp_lib.hesabuDeni.restype = ctypes.c_double
-    cpp_lib.hesabuFaidaKuu.argtypes = [ctypes.c_double, ctypes.c_double]
-    cpp_lib.hesabuFaidaKuu.restype = ctypes.c_double
+def hesabuFaida(beiKuuzia, beiKununua, idadi):
+    return float((beiKuuzia - beiKununua) * idadi)
 
-    hesabuJumlaBei = cpp_lib.hesabuJumlaBei
-    hesabuFaida = cpp_lib.hesabuFaida
-    hesabuDeni = cpp_lib.hesabuDeni
-    hesabuFaidaKuu = cpp_lib.hesabuFaidaKuu
-else:
-    def hesabuJumlaBei(beiKuuzia, idadi):
-        return float(beiKuuzia * idadi)
-    def hesabuFaida(beiKuuzia, beiKununua, idadi):
-        return float((beiKuuzia - beiKununua) * idadi)
-    def hesabuDeni(jumlaBei, kiasiKilicholipwa):
-        deni = jumlaBei - kiasiKilicholipwa
-        return 0.0 if deni < 0 else float(deni)
-    def hesabuFaidaKuu(faidaGhafi, jumlaMatumizi):
-        return float(faidaGhafi - jumlaMatumizi)
+def hesabuDeni(jumlaBei, kiasiKilicholipwa):
+    deni = jumlaBei - kiasiKilicholipwa
+    return 0.0 if deni < 0 else float(deni)
+
+def hesabuFaidaKuu(faidaGhafi, jumlaMatumizi):
+    return float(faidaGhafi - jumlaMatumizi)
+
 
 # --- 2. SUPABASE CONNECTION ---
 DATABASE_URL = "BANDIKA_LINK_YAKO_YA_SUPABASE_HAPA"
