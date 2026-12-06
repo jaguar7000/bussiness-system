@@ -107,7 +107,6 @@ def hesabuDeni(jumlaBei, kiasiKilicholipwa):
     return 0.0 if d <= 0 else float(d)
 def hesabuFaidaKuu(faidaGhafi, jumlaMatumizi): return float(faidaGhafi - jumlaMatumizi)
 
-
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = True
 
@@ -126,7 +125,7 @@ def onyesha_logo_jaguar():
             animation: wakaZima 1.6s infinite ease-in-out;
         }
     </style>
-    <div style="display:flex; align-items:center; gap:14px; padding:14px 20px; border-radius:14px; background:#09090b; border:1.5px solid #f59e0b; margin-bottom:14px;">
+    <div style="display:flex; align-items:center; gap:14px; padding:14px 20px; border-radius:14px; background:#09090b; border:1.5px solid #f59e0b; margin-bottom:14px; position:relative; z-index:2;">
         <div style="font-size:38px;">🐆</div>
         <div>
             <div>
@@ -149,52 +148,59 @@ def onyesha_logo_jaguar():
     </div>
     """, unsafe_allow_html=True)
 
-# --- BACKGROUND NYEUSI & SIDEBAR YENYE RANGI MCHANGANYIKO ---
-st.markdown("""
+# --- RANGI ZA MAIN BACKGROUND, SIDEBAR (RANGI 2), NA MENU CARD (GREY + WHITE) ---
+if st.session_state.dark_mode:
+    main_bg = "linear-gradient(135deg, #000000 0%, #1c1f26 55%, #374151 100%)"
+else:
+    main_bg = "linear-gradient(135deg, #111827 0%, #4b5563 50%, #e5e7eb 100%)"
+
+st.markdown(f"""
 <style>
-    .stApp {
-        background-color: #000000 !important;
+    /* 1. Main Background: Nyeusi iliyochanganywa na Nyeupe */
+    .stApp {{
+        background: {main_bg} !important;
+    }}
+
+    /* 2. Sidebar (Upande wa Menu): Rangi 2 zilizochanganywa (Deep Navy & Rich Teal) */
+    [data-testid="stSidebar"] {{
+        background: linear-gradient(180deg, #0F172A 0%, #0F766E 100%) !important;
+        border-right: 2px solid #F59E0B !important;
+    }}
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span, [data-testid="stSidebar"] div {{
         color: #FFFFFF !important;
-    }
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #1e1b4b 0%, #3b0764 35%, #064e3b 70%, #0f172a 100%) !important;
+        font-weight: 500 !important;
+    }}
+
+    /* 3. Menu Yoyote Ikifunguliwa: Background ya Grey iliyochanganywa na White */
+    [data-testid="stMainBlockContainer"] {{
+        background: linear-gradient(145deg, #E2E8F0 0%, #FFFFFF 50%, #CBD5E1 100%) !important;
+        border-radius: 16px !important;
+        padding: 2rem !important;
+        margin-top: 1rem !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45) !important;
+        position: relative !important;
+        z-index: 1 !important;
+    }}
+    [data-testid="stMainBlockContainer"] h1, 
+    [data-testid="stMainBlockContainer"] h2, 
+    [data-testid="stMainBlockContainer"] h3, 
+    [data-testid="stMainBlockContainer"] p, 
+    [data-testid="stMainBlockContainer"] label,
+    [data-testid="stMainBlockContainer"] span {{
+        color: #0F172A !important;
+    }}
+    [data-testid="stMainBlockContainer"] input, 
+    [data-testid="stMainBlockContainer"] textarea {{
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1.5px solid #94A3B8 !important;
+    }}
+    [data-testid="stMainBlockContainer"] button[kind="primary"] p {{
         color: #FFFFFF !important;
-        border-right: 1px solid #f59e0b;
-    }
-    .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp span {
-        color: #F8FAFC !important;
-    }
-    input, textarea, select {
-        background-color: #111827 !important;
-        color: #FFFFFF !important;
-        border: 1px solid #374151 !important;
-    }
-    [data-testid="stMetricValue"] {
-        color: #38BDF8 !important;
-    }
+    }}
 </style>
 """, unsafe_allow_html=True)
 
-
-if st.session_state.dark_mode:
-    st.markdown("""
-    <style>
-        .stApp { background-color: #121826; color: #F1F5F9; }
-        [data-testid="stSidebar"] { background-color: #1E293B; color: #F8FAFC; }
-        .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp span { color: #F1F5F9 !important; }
-        input, textarea, select { background-color: #1E293B !important; color: #FFFFFF !important; border: 1px solid #475569 !important; }
-        [data-testid="stMetricValue"] { color: #38BDF8 !important; }
-    </style>
-    """, unsafe_allow_html=True)
-else:
-    st.markdown("""
-    <style>
-        .stApp { background-color: #F8FAFC; color: #0F172A; }
-        [data-testid="stSidebar"] { background-color: #E2E8F0; color: #0F172A; }
-        .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3 { color: #0F172A !important; }
-        [data-testid="stMetricValue"] { color: #0D9488 !important; }
-    </style>
-    """, unsafe_allow_html=True)
 
 LANG = {
     "English": {
@@ -378,33 +384,59 @@ else:
     onyesha_logo_jaguar()
 
         # --- JINA LA BIASHARA LINALOTEMBEA KWENYE BACKGROUND (WATERMARK) ---
-    duka_bg = st.session_state.jina_duka.upper()
+    
+        duka_bg = st.session_state.jina_duka.upper()
+    mstari_mrefu = (f"{duka_bg}  •  ") * 12
+
     st.markdown(f"""
     <style>
-        @keyframes tembeaBg {{
-            0%   {{ transform: translateX(100vw); }}
-            100% {{ transform: translateX(-100%); }}
+        @keyframes tembeaKote {{
+            0%   {{ transform: translateX(0%); }}
+            100% {{ transform: translateX(-50%); }}
         }}
-        .jaguar-bg-marquee {{
+        @keyframes blinkRangiDuka {{
+            0%   {{ color: #FACC15; opacity: 1; text-shadow: 0 0 10px #FACC15; }}
+            25%  {{ color: #38BDF8; opacity: 0.35; text-shadow: none; }}
+            50%  {{ color: #4ADE80; opacity: 1; text-shadow: 0 0 10px #4ADE80; }}
+            75%  {{ color: #F472B6; opacity: 0.35; text-shadow: none; }}
+            100% {{ color: #FB923C; opacity: 1; text-shadow: 0 0 10px #FB923C; }}
+        }}
+        .bg-wall {{
             position: fixed;
-            top: 42%;
-            left: 0;
-            white-space: nowrap;
-            font-size: 75px;
-            font-weight: 900;
-            letter-spacing: 8px;
-            color: rgba(148, 163, 184, 0.08);
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            overflow: hidden;
             pointer-events: none;
             z-index: 0;
-            user-select: none;
-            animation: tembeaBg 22s linear infinite;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }}
+        .bg-row {{
+            white-space: nowrap;
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: rgba(255, 255, 255, 0.07);
+            animation: tembeaKote 25s linear infinite;
+        }}
+        .shop-blink-title {{
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            padding: 8px 4px;
+            animation: blinkRangiDuka 2.5s infinite ease-in-out;
         }}
     </style>
-    <div class="jaguar-bg-marquee">{duka_bg} • {duka_bg}</div>
+    <div class="bg-wall">
+        <div class="bg-row">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 32s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 20s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 28s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 24s;">{mstari_mrefu}</div>
+    </div>
     """, unsafe_allow_html=True)
 
-
-    st.sidebar.title(f"🏪 {st.session_state.jina_duka}")
+    st.sidebar.markdown(f"<div class='shop-blink-title'>🏪 {duka_bg}</div>", unsafe_allow_html=True)
     st.sidebar.caption(f"🕒 {muda_kamili}")
     st.session_state.lang = st.sidebar.selectbox("🌐 Language", list(LANG.keys()), index=list(LANG.keys()).index(st.session_state.lang))
     st.session_state.dark_mode = st.sidebar.toggle("🌙 Dark Mode", value=st.session_state.dark_mode)
