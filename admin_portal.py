@@ -8,8 +8,8 @@ from datetime import datetime, timezone, timedelta
 st.set_page_config(page_title="Jaguar Owner Admin Portal", page_icon="👑", layout="wide")
 
 # --- MIPANGILIO YA ADMIN PORTAL ---
-DATABASE_URL = "postgresql://postgres.hccrencibaijkeaxxncs:biashara2026@aws-0-eu-west-1.pooler.supabase.com:5432/postgres"
-ADMIN_MASTER_PASSWORD = "Kisura9172@@"
+DATABASE_URL = st.secrets["DATABASE_URL"]
+ADMIN_MASTER_PASSWORD = st.secrets["ADMIN_MASTER_PASSWORD"]
 
 def get_conn():
     return psycopg2.connect(DATABASE_URL, connect_timeout=10)
