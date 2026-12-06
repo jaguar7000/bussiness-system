@@ -173,7 +173,7 @@ st.markdown("""
         border-radius: 8px !important;
     }
 
-    /* 3. Karatasi ya Kujaza Taarifa & Majedwali ya Taarifa Zilizojisave: Nyeusi Kamili */
+        /* 3. Karatasi ya Kujaza Taarifa & Visanduku Vyote: Background Nyeusi & Maandishi Meupe */
     [data-testid="stMainBlockContainer"] {
         max-width: 860px !important;
         margin: 1.5rem auto !important;
@@ -181,7 +181,7 @@ st.markdown("""
         border: 1.5px solid #334155 !important;
         border-radius: 18px !important;
         padding: 2rem 2.2rem !important;
-        box-shadow: 0 15px 45px rgba(0,0,0,0.9) !important;
+        box-shadow: 0 15px 45px rgba(0,0,0,0.95) !important;
         position: relative !important;
         z-index: 2 !important;
     }
@@ -193,17 +193,29 @@ st.markdown("""
     [data-testid="stMainBlockContainer"] span {
         color: #FFFFFF !important;
     }
+    /* Visanduku vya kuandika & vyenye taarifa zilizojazwa: Background Nyeusi & Maandishi Meupe */
     [data-testid="stMainBlockContainer"] input, 
-    [data-testid="stMainBlockContainer"] textarea {
-        background-color: #111113 !important;
+    [data-testid="stMainBlockContainer"] textarea,
+    [data-testid="stNumberInput"] input,
+    [data-testid="stTextInput"] input,
+    [data-testid="stTextArea"] textarea {
+        background-color: #000000 !important;
         color: #FFFFFF !important;
-        border: 1px solid #3F3F46 !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        border: 1.5px solid #475569 !important;
+        border-radius: 8px !important;
+    }
+    /* Visanduku vya taarifa (st.info, st.success, st.warning, st.error) viwe na background nyeusi */
+    [data-testid="stAlert"] {
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+        border: 1.5px solid #F59E0B !important;
     }
     /* Majedwali (Dataframes) yawe Meusi pia */
     [data-testid="stDataFrame"], [data-testid="stTable"] {
-        background-color: #09090B !important;
+        background-color: #000000 !important;
         color: #FFFFFF !important;
-        border: 1px solid #27272A !important;
+        border: 1px solid #334155 !important;
         border-radius: 10px !important;
     }
     /* Option ya Lugha iwe Kijivu */
@@ -401,6 +413,54 @@ else:
     siku_leo, tarehe_leo, muda_kamili = pata_wakati_tz()
     duka_bg = st.session_state.jina_duka.upper()
     mstari_mrefu = (f"{duka_bg}  •  ") * 12
+    mstari_juu = (f"🏪 {duka_bg}  •  ") * 10
+
+    st.markdown(f"""
+    <style>
+        @keyframes tembeaNaRangiBg {{
+            0%   {{ transform: translateX(0%); color: rgba(250, 204, 21, 0.14); }}
+            25%  {{ color: rgba(56, 189, 248, 0.14); }}
+            50%  {{ color: rgba(74, 222, 128, 0.14); }}
+            75%  {{ color: rgba(244, 114, 182, 0.14); }}
+            100% {{ transform: translateX(-50%); color: rgba(251, 146, 60, 0.14); }}
+        }}
+        @keyframes tembeaBanner {{
+            0%   {{ transform: translateX(0%); color: #FACC15; text-shadow: 0 0 10px #FACC15; }}
+            25%  {{ color: #38BDF8; text-shadow: 0 0 10px #38BDF8; }}
+            50%  {{ color: #4ADE80; text-shadow: 0 0 10px #4ADE80; }}
+            75%  {{ color: #F472B6; text-shadow: 0 0 10px #F472B6; }}
+            100% {{ transform: translateX(-50%); color: #FB923C; text-shadow: 0 0 10px #FB923C; }}
+        }}
+        .bg-wall {{
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            overflow: hidden; pointer-events: none; z-index: 0;
+            display: flex; flex-direction: column; justify-content: space-around;
+        }}
+        .bg-row {{
+            white-space: nowrap; font-size: 38px; font-weight: 900; letter-spacing: 6px;
+            animation: tembeaNaRangiBg 24s linear infinite;
+        }}
+        .form-top-banner {{
+            overflow: hidden; white-space: nowrap;
+            background: #000000; border: 1.5px solid #F59E0B; border-radius: 10px;
+            padding: 10px 0; margin-bottom: 18px;
+        }}
+        .form-top-text {{
+            display: inline-block; font-size: 20px; font-weight: 900; letter-spacing: 2px;
+            animation: tembeaBanner 18s linear infinite;
+        }}
+    </style>
+    <div class="bg-wall">
+        <div class="bg-row">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 30s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 19s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 27s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 22s;">{mstari_mrefu}</div>
+    </div>
+    <div class="form-top-banner">
+        <div class="form-top-text">{mstari_juu}</div>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.markdown(f"""
     <style>
@@ -445,7 +505,8 @@ else:
         <div class="bg-row" style="animation-duration: 22s;">{mstari_mrefu}</div>
     </div>
     <div class="form-top-banner">
-        <div class="form-top-text">🏪 {duka_bg} • {duka_bg}</div>
+        <div class="form-top-text"> mstari_juu = (f"🏪 {duka_bg}  •  ") * 10
+
     </div>
     """, unsafe_allow_html=True)
 
