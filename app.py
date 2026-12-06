@@ -109,18 +109,72 @@ def hesabuFaidaKuu(faidaGhafi, jumlaMatumizi): return float(faidaGhafi - jumlaMa
 
 
 if "dark_mode" not in st.session_state:
-    st.session_state.dark_mode = False
+    st.session_state.dark_mode = True
 
 def onyesha_logo_jaguar():
     st.markdown("""
-    <div style="display:flex; align-items:center; gap:14px; padding:12px 18px; border-radius:12px; background:linear-gradient(135deg, #0f172a, #1e293b); border:1.5px solid #f59e0b; margin-bottom:14px;">
-        <div style="font-size:36px;">🐆</div>
+    <style>
+        @keyframes wakaZima {
+            0%, 100% { opacity: 1; text-shadow: 0 0 12px currentColor, 0 0 24px currentColor; }
+            50%      { opacity: 0.25; text-shadow: none; }
+        }
+        .jgr-letter {
+            display: inline-block;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            animation: wakaZima 1.6s infinite ease-in-out;
+        }
+    </style>
+    <div style="display:flex; align-items:center; gap:14px; padding:14px 20px; border-radius:14px; background:#09090b; border:1.5px solid #f59e0b; margin-bottom:14px;">
+        <div style="font-size:38px;">🐆</div>
         <div>
-            <div style="font-size:22px; font-weight:800; color:#f59e0b; letter-spacing:1.5px;">JAGUAR SYSTEM</div>
-            <div style="font-size:11px; color:#e2e8f0; letter-spacing:0.8px;">ENTERPRISE POS • DAILY LEDGER • AI ANALYTICS</div>
+            <div>
+                <span class="jgr-letter" style="color:#FF3B30; animation-delay:0.0s;">J</span>
+                <span class="jgr-letter" style="color:#FF9500; animation-delay:0.1s;">A</span>
+                <span class="jgr-letter" style="color:#FFCC00; animation-delay:0.2s;">G</span>
+                <span class="jgr-letter" style="color:#34C759; animation-delay:0.3s;">U</span>
+                <span class="jgr-letter" style="color:#00C7BE; animation-delay:0.4s;">A</span>
+                <span class="jgr-letter" style="color:#32ADE6; animation-delay:0.5s;">R</span>
+                <span style="display:inline-block; width:10px;"></span>
+                <span class="jgr-letter" style="color:#007AFF; animation-delay:0.6s;">S</span>
+                <span class="jgr-letter" style="color:#5856D6; animation-delay:0.7s;">Y</span>
+                <span class="jgr-letter" style="color:#AF52DE; animation-delay:0.8s;">S</span>
+                <span class="jgr-letter" style="color:#FF2D55; animation-delay:0.9s;">T</span>
+                <span class="jgr-letter" style="color:#FFD60A; animation-delay:1.0s;">E</span>
+                <span class="jgr-letter" style="color:#30D158; animation-delay:1.1s;">M</span>
+            </div>
+            <div style="font-size:11px; color:#e2e8f0; letter-spacing:1px;">ENTERPRISE POS • DAILY LEDGER • AI ANALYTICS</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
+
+# --- BACKGROUND NYEUSI & SIDEBAR YENYE RANGI MCHANGANYIKO ---
+st.markdown("""
+<style>
+    .stApp {
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+    }
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #1e1b4b 0%, #3b0764 35%, #064e3b 70%, #0f172a 100%) !important;
+        color: #FFFFFF !important;
+        border-right: 1px solid #f59e0b;
+    }
+    .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp span {
+        color: #F8FAFC !important;
+    }
+    input, textarea, select {
+        background-color: #111827 !important;
+        color: #FFFFFF !important;
+        border: 1px solid #374151 !important;
+    }
+    [data-testid="stMetricValue"] {
+        color: #38BDF8 !important;
+    }
+</style>
+""", unsafe_allow_html=True)
+
 
 if st.session_state.dark_mode:
     st.markdown("""
