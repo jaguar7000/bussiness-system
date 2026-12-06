@@ -81,6 +81,17 @@ def badili_kuwa_excel(df):
         df.to_excel(writer, index=False, sheet_name="Jaguar_Report")
     return output.getvalue()
 
+def tengeneza_link_whatsapp(simu, ujumbe):
+    namba = "".join(filter(str.isdigit, str(simu)))
+    if namba.startswith("0"):
+        namba = "255" + namba[1:]
+    elif len(namba) == 9:
+        namba = "255" + namba
+    if len(namba) >= 11:
+        return f"https://whatsapp.com{namba}&text={urllib.parse.quote(ujumbe)}"
+    return None
+
+
 def hesabuJumlaBei(beiKuuzia, idadi): return float(beiKuuzia * idadi)
 def hesabuFaida(beiKuuzia, beiKununua, idadi): return float((beiKuuzia - beiKununua) * idadi)
 def hesabuDeni(jumlaBei, kiasiKilicholipwa):
@@ -360,6 +371,10 @@ else:
                 st.text_area("📲 Customer Confirmation SMS:", sms_text, height=85)
                 pdf_bytes = tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_kamili, mteja, simu, row["jina"], idadi, jumla, lipwa, deni, hali)
                 st.download_button("📄 Download Receipt (PDF)", data=pdf_bytes, file_name=f"{risiti}.pdf", mime="application/pdf")
+                wa_link = tengeneza_link_whatsapp(simu, sms_text)
+                if wa_link:
+                    st.link_button(f"📲 Tuma Risiti & Ujumbe WhatsApp kwa {mteja}", wa_link)
+
 
     # --- MENU 2: ADD STOCK ---
     elif menu_idx == 1:
@@ -430,11 +445,17 @@ else:
                 sms_confirm = f"Habari {row['jina_mteja']}, malipo yako ya deni Tsh {lipa_sasa:,.0f}/= (Risiti {r_sel}) yamepokelewa {st.session_state.jina_duka} tarehe {muda_kamili}. Hali: {hali_mpya}. Deni lililobaki: Tsh {deni_jipya:,.0f}/=. Asante!"
                 st.text_area("📲 SMS to Send to Customer:", sms_confirm, height=90)
                 if row["simu_mteja"]:
-                    clean_phone = "".join(filter(str.isdigit, str(row["simu_mteja"])))
-                    if clean_phone.startswith("0"):
-                        clean_phone = "255" + clean_phone[1:]
-                    wa_url = f"https://wa.me{clean_phone}?text={urllib.parse.quote(sms_confirm)}"
-                    st.markdown(f"[👉 Click Here to Send Confirmation via WhatsApp to {row['jina_mteja']}]({wa_url})")
+                                   clean_phone = "".join(filter(str.isdigit, str(row["simu_mteja"])))
+                if clean_phone.startswith("0"):
+                    clean_phone = "255" + clean_phone[1:]
+                elif len(clean_phone) == 9:
+                    clean_phone = "255" + clean_phone
+                if len(clean_phone) >= 11:
+                                    wa_link = tengeneza_link_whatsapp(row["simu_mteja"], sms_confirm)
+                if wa_link:
+                    st.link_button(f"📲 Tuma Uthibitisho WhatsApp kwa {row['jina_mteja']}", wa_link)
+
+
 
     # --- MENU 6: SMS REMINDERS ---
     elif menu_idx == 5:
@@ -446,11 +467,117 @@ else:
             for _, r in df_w.iterrows():
                 msg = f"Habari {r['jina_mteja']}, tunakukumbusha kulipa deni lako la Tsh {float(r['deni_lililobaki']):,.0f}/= (Risiti {r['risiti']}) kabla ya {r['tarehe_kulipa_deni']}. Asante - {st.session_state.jina_duka}."
                 st.text_area(f"To: {r['jina_mteja']} ({r['simu_mteja']})", msg, height=80)
+                wa_link = tengeneza_link_whatsapp(r["simu_mteja"], msg)
+                if wa_link:
+                    st.link_button(f"📲 Kumbusha {r['jina_mteja']} Kupitia WhatsApp", wa_link)
 
-    # --- MENU 7: DAILY EXPENSES ---
+
+        # --- MENU 7: DAILY EXPENSES ---
     elif menu_idx == 6:
         st.header(T["menus"][6])
         maelezo = st.text_input("Expense Description")
         kiasi = st.number_input("Amount Spent", min_value=0.0)
         if st.button("💾 Save Daily Expense", type="primary"):
             vocha = f"EXP-{random.randint(100, 999)}"
+            cur.execute("INSERT INTO matumizi (user_id, vocha, siku, tarehe, muda, maelezo, kiasi) VALUES (%s,%s,%s,%s,%s,%s,%s)", (uid, vocha, siku_leo, tarehe_leo, muda_kamili, maelezo, kiasi))
+            conn.commit()
+            st.success(f"Expense recorded at {muda_kamili}!")
+
+        st.subheader("📋 Recent Daily Expenses")
+        df_exp = soma_jedwali(cur, "SELECT vocha AS Voucher, COALESCE(muda, tarehe) AS Time, maelezo AS Description, kiasi AS Amount FROM matumizi WHERE user_id = %s ORDER BY id DESC", (uid,))
+        if not df_exp.empty:
+            st.dataframe(df_exp, use_container_width=True, hide_index=True)
+
+    # --- MENU 8: DAILY SALES & PROFIT REPORT ---
+    elif menu_idx == 7:
+        st.header(T["menus"][7])
+        df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id DESC", (uid,))
+        df_e = soma_jedwali(cur, "SELECT * FROM matumizi WHERE user_id = %s ORDER BY id DESC", (uid,))
+
+        df_m_leo = df_m[df_m["tarehe"] == tarehe_leo] if not df_m.empty else pd.DataFrame()
+        df_e_leo = df_e[df_e["tarehe"] == tarehe_leo] if not df_e.empty else pd.DataFrame()
+
+        mauzo_leo = float(df_m_leo["jumla_bei"].astype(float).sum()) if not df_m_leo.empty else 0.0
+        pesa_leo = float(df_m_leo["kiasi_kilicholipwa"].astype(float).sum()) if not df_m_leo.empty else 0.0
+        matumizi_leo = float(df_e_leo["kiasi"].astype(float).sum()) if not df_e_leo.empty else 0.0
+        faida_leo = hesabuFaidaKuu(float(df_m_leo["faida_halisi"].astype(float).sum()) if not df_m_leo.empty else 0.0, matumizi_leo)
+
+        st.subheader(f"📅 Today's Summary ({siku_leo}, {tarehe_leo})")
+        t1, t2, t3, t4 = st.columns(4)
+        t1.metric("Today's Sales", f"{mauzo_leo:,.0f}")
+        t2.metric("Today's Cash In", f"{pesa_leo:,.0f}")
+        t3.metric("Today's Expenses", f"{matumizi_leo:,.0f}")
+        t4.metric("Today's Net Profit", f"{faida_leo:,.0f}")
+
+        st.divider()
+        st.subheader("📊 Daily Breakdown (Sales vs Expenses by Date)")
+        if not df_m.empty:
+            df_m["jumla_bei"] = df_m["jumla_bei"].astype(float)
+            df_m["kiasi_kilicholipwa"] = df_m["kiasi_kilicholipwa"].astype(float)
+            df_m["faida_halisi"] = df_m["faida_halisi"].astype(float)
+            daily_sales = df_m.groupby(["siku", "tarehe"], as_index=False).agg(
+                Total_Sales=("jumla_bei", "sum"),
+                Cash_Collected=("kiasi_kilicholipwa", "sum"),
+                Gross_Profit=("faida_halisi", "sum")
+            )
+            if not df_e.empty:
+                df_e["kiasi"] = df_e["kiasi"].astype(float)
+                daily_exp = df_e.groupby("tarehe", as_index=False).agg(Daily_Expenses=("kiasi", "sum"))
+                daily_report = pd.merge(daily_sales, daily_exp, on="tarehe", how="left").fillna(0)
+            else:
+                daily_report = daily_sales.copy()
+                daily_report["Daily_Expenses"] = 0.0
+            daily_report["Net_Profit"] = daily_report["Gross_Profit"] - daily_report["Daily_Expenses"]
+            st.dataframe(daily_report, use_container_width=True, hide_index=True)
+            st.download_button("📥 Download Daily Report (Excel)", data=badili_kuwa_excel(daily_report), file_name="Jaguar_Daily_Report.xlsx")
+
+    # --- MENU 9: AI MARKET PREDICTION ---
+    elif menu_idx == 8:
+        st.header(T["menus"][8])
+        df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id ASC", (uid,))
+        if df_m.empty:
+            st.info("Record at least 2 sales to unlock AI Market Predictions!")
+        else:
+            df_m["idadi"] = df_m["idadi"].astype(int)
+            df_m["jumla_bei"] = df_m["jumla_bei"].astype(float)
+            df_m["faida_halisi"] = df_m["faida_halisi"].astype(float)
+            st.subheader("🔥 Top Selling Products")
+            top_df = df_m.groupby("jina_bidhaa", as_index=False).agg(Units_Sold=("idadi", "sum"), Revenue=("jumla_bei", "sum"), Profit=("faida_halisi", "sum")).sort_values(by="Units_Sold", ascending=False)
+            st.bar_chart(top_df.set_index("jina_bidhaa")["Units_Sold"])
+            st.dataframe(top_df, use_container_width=True, hide_index=True)
+            st.divider()
+            st.subheader("🔮 Next 30 Days Market Forecast")
+            siku_z = max(df_m["tarehe"].nunique(), 1)
+            p1, p2, p3 = st.columns(3)
+            p1.metric("Next 7 Days Sales", f"{(df_m['jumla_bei'].sum()/siku_z)*7:,.0f}")
+            p2.metric("Next 30 Days Sales", f"{(df_m['jumla_bei'].sum()/siku_z)*30:,.0f}")
+            p3.metric("Next 30 Days Profit", f"{(df_m['faida_halisi'].sum()/siku_z)*30:,.0f}")
+            st.divider()
+            st.subheader("📈 Profit Trend Signals")
+            if len(df_m) >= 2:
+                nusu = len(df_m) // 2
+                f_awali = df_m.iloc[:nusu]["faida_halisi"].mean()
+                f_sasa = df_m.iloc[nusu:]["faida_halisi"].mean()
+                pct = ((f_sasa - f_awali) / max(f_awali, 1)) * 100
+                if pct > 5:
+                    st.success(f"🟢 PROFIT RISING (+{pct:.1f}%)")
+                elif pct < -5:
+                    st.error(f"🔴 PROFIT FALLING ALERT ({pct:.1f}%)")
+                else:
+                    st.info(f"🟡 PROFIT STABLE ({pct:+.1f}%)")
+                st.line_chart(df_m["faida_halisi"].reset_index(drop=True))
+
+    # --- MENU 10: JAGUAR OWNER ADMIN DASHBOARD ---
+    elif menu_idx == 9 and is_owner:
+        st.header("👑 Jaguar System — Owner Admin Dashboard")
+        df_users = soma_jedwali(cur, "SELECT id, jina_duka AS Shop, email AS Email, username AS Username, tarehe_kujiunga AS Joined FROM watumiaji ORDER BY id DESC")
+        df_all_sales = soma_jedwali(cur, "SELECT COUNT(*) AS miamala, COALESCE(SUM(jumla_bei),0) AS jumla_mauzo FROM miamala")
+        a1, a2, a3 = st.columns(3)
+        a1.metric("Total Registered Shops", len(df_users))
+        a2.metric("Total Transactions", int(df_all_sales.iloc[0]["miamala"]))
+        a3.metric("Total Gross Volume", f"{float(df_all_sales.iloc[0]['jumla_mauzo']):,.0f}")
+        st.dataframe(df_users, use_container_width=True, hide_index=True)
+        st.download_button("📥 Export All Businesses (Excel)", data=badili_kuwa_excel(df_users), file_name="Jaguar_All_Shops.xlsx")
+
+    conn.close()
+
