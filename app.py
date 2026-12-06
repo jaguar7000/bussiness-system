@@ -443,7 +443,7 @@ else:
     st.sidebar.caption(f"🕒 {muda_kamili}")
 
     is_owner = (st.session_state.username.upper() == "JAGUAR_ADMIN")
-    visible_menus = T["menus"] if is_owner else T["menus"][:9]
+    visible_menus = T["menus"][:9]
     menu_idx = st.sidebar.radio(f"{duka_bg} {T['menu_suf']}", range(len(visible_menus)), format_func=lambda i: visible_menus[i])
 
     st.sidebar.divider()
