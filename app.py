@@ -8,9 +8,9 @@ import smtplib
 import urllib.parse
 from email.mime.text import MIMEText
 from datetime import datetime, timezone, timedelta
-from  fpdf import FPDF
+from fpdf import FPDF
 
-st.set_page_config(page_title="Jaguar System Pro", page_icon="🐆", layout="wide")
+st.set_page_config(page_title="Jaguar System TZ", page_icon="🐆", layout="wide")
 
 # --- 1. MIPANGILIO YA DATABASE & EMAIL OTP ---
 DATABASE_URL = "postgresql://postgres.hccrencibaijkeaxxncs:biashara2026@aws-0-eu-west-1.pooler.supabase.com:5432/postgres"
@@ -38,10 +38,17 @@ def soma_jedwali(cur, query, params=()):
 def hash_password(password):
     return hashlib.sha256(password.encode()).hexdigest()
 
+def soma_kiasi(maandishi):
+    try:
+        safi = str(maandishi).replace(",", "").strip()
+        return float(safi) if safi else 0.0
+    except ValueError:
+        return 0.0
+
 def tuma_otp_email(recipient_email, otp_code):
     try:
-        msg = MIMEText(f"Jaguar System Security Code (OTP): {otp_code}\n\nUse this code to reset your password.")
-        msg["Subject"] = "Jaguar System - Password Reset OTP"
+        msg = MIMEText(f"Jaguar System TZ Security Code (OTP): {otp_code}\n\nUse this code to reset your password.")
+        msg["Subject"] = "Jaguar System TZ - Password Reset OTP"
         msg["From"] = SENDER_EMAIL
         msg["To"] = recipient_email
         with smtplib.SMTP_SSL("https://gmail.com", 465) as server:
@@ -50,13 +57,6 @@ def tuma_otp_email(recipient_email, otp_code):
         return True
     except Exception as e:
         return str(e)
-
-def soma_kiasi(maandishi):
-    try:
-        safi = str(maandishi).replace(",", "").strip()
-        return float(safi) if safi else 0.0
-    except ValueError:
-        return 0.0
 
 def tengeneza_risiti_pdf(duka, risiti, muda_kamili, mteja, simu, bidhaa, idadi, jumla, lipwa, deni, hali):
     pdf = FPDF()
@@ -82,11 +82,10 @@ def tengeneza_risiti_pdf(duka, risiti, muda_kamili, mteja, simu, bidhaa, idadi, 
     pdf.cell(0, 8, f"Payment Status: {hali}", ln=True)
     return bytes(pdf.output(dest="S").encode("latin1"))
 
-
 def badili_kuwa_excel(df):
     output = io.BytesIO()
     with pd.ExcelWriter(output, engine="openpyxl") as writer:
-        df.to_excel(writer, index=False, sheet_name="Jaguar_Report")
+        df.to_excel(writer, index=False, sheet_name="Business_Report")
     return output.getvalue()
 
 def tengeneza_link_whatsapp(simu, ujumbe):
@@ -99,7 +98,6 @@ def tengeneza_link_whatsapp(simu, ujumbe):
         return f"https://whatsapp.com{namba}&text={urllib.parse.quote(ujumbe)}"
     return None
 
-
 def hesabuJumlaBei(beiKuuzia, idadi): return float(beiKuuzia * idadi)
 def hesabuFaida(beiKuuzia, beiKununua, idadi): return float((beiKuuzia - beiKununua) * idadi)
 def hesabuDeni(jumlaBei, kiasiKilicholipwa):
@@ -107,61 +105,59 @@ def hesabuDeni(jumlaBei, kiasiKilicholipwa):
     return 0.0 if d <= 0 else float(d)
 def hesabuFaidaKuu(faidaGhafi, jumlaMatumizi): return float(faidaGhafi - jumlaMatumizi)
 
+
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = True
 
-def onyesha_logo_jaguar():
+def onyesha_powered_by():
     st.markdown("""
     <style>
         @keyframes wakaZima {
-            0%, 100% { opacity: 1; text-shadow: 0 0 12px currentColor, 0 0 24px currentColor; }
-            50%      { opacity: 0.25; text-shadow: none; }
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px currentColor; }
+            50%      { opacity: 0.3; text-shadow: none; }
         }
-        .jgr-letter {
+        .jgr-let {
             display: inline-block;
-            font-size: 26px;
+            font-size: 16px;
             font-weight: 900;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             animation: wakaZima 1.6s infinite ease-in-out;
         }
     </style>
-    <div style="display:flex; align-items:center; gap:14px; padding:14px 20px; border-radius:14px; background:#09090b; border:1.5px solid #f59e0b; margin-bottom:14px; position:relative; z-index:2;">
-        <div style="font-size:38px;">🐆</div>
-        <div>
-            <div>
-                <span class="jgr-letter" style="color:#FF3B30; animation-delay:0.0s;">J</span>
-                <span class="jgr-letter" style="color:#FF9500; animation-delay:0.1s;">A</span>
-                <span class="jgr-letter" style="color:#FFCC00; animation-delay:0.2s;">G</span>
-                <span class="jgr-letter" style="color:#34C759; animation-delay:0.3s;">U</span>
-                <span class="jgr-letter" style="color:#00C7BE; animation-delay:0.4s;">A</span>
-                <span class="jgr-letter" style="color:#32ADE6; animation-delay:0.5s;">R</span>
-                <span style="display:inline-block; width:10px;"></span>
-                <span class="jgr-letter" style="color:#007AFF; animation-delay:0.6s;">S</span>
-                <span class="jgr-letter" style="color:#5856D6; animation-delay:0.7s;">Y</span>
-                <span class="jgr-letter" style="color:#AF52DE; animation-delay:0.8s;">S</span>
-                <span class="jgr-letter" style="color:#FF2D55; animation-delay:0.9s;">T</span>
-                <span class="jgr-letter" style="color:#FFD60A; animation-delay:1.0s;">E</span>
-                <span class="jgr-letter" style="color:#30D158; animation-delay:1.1s;">M</span>
-            </div>
-            <div style="font-size:11px; color:#e2e8f0; letter-spacing:1px;">ENTERPRISE POS • DAILY LEDGER • AI ANALYTICS</div>
-        </div>
+    <div style="display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:10px; background:#09090b; border:1px solid #f59e0b; position:relative; z-index:3;">
+        <span style="font-size:18px;">🐆</span>
+        <span style="font-size:11px; color:#cbd5e1; font-weight:700; letter-spacing:1px;">POWERED BY</span>
+        <span>
+            <span class="jgr-let" style="color:#FF3B30; animation-delay:0.0s;">J</span>
+            <span class="jgr-let" style="color:#FF9500; animation-delay:0.1s;">A</span>
+            <span class="jgr-let" style="color:#FFCC00; animation-delay:0.2s;">G</span>
+            <span class="jgr-let" style="color:#34C759; animation-delay:0.3s;">U</span>
+            <span class="jgr-let" style="color:#00C7BE; animation-delay:0.4s;">A</span>
+            <span class="jgr-let" style="color:#32ADE6; animation-delay:0.5s;">R</span>
+            <span style="display:inline-block; width:5px;"></span>
+            <span class="jgr-let" style="color:#007AFF; animation-delay:0.6s;">S</span>
+            <span class="jgr-let" style="color:#5856D6; animation-delay:0.7s;">Y</span>
+            <span class="jgr-let" style="color:#AF52DE; animation-delay:0.8s;">S</span>
+            <span class="jgr-let" style="color:#FF2D55; animation-delay:0.9s;">T</span>
+            <span class="jgr-let" style="color:#FFD60A; animation-delay:1.0s;">E</span>
+            <span class="jgr-let" style="color:#30D158; animation-delay:1.1s;">M</span>
+            <span style="display:inline-block; width:5px;"></span>
+            <span class="jgr-let" style="color:#38BDF8; animation-delay:1.2s;">T</span>
+            <span class="jgr-let" style="color:#F472B6; animation-delay:1.3s;">Z</span>
+        </span>
     </div>
     """, unsafe_allow_html=True)
 
-# --- RANGI ZA MAIN BACKGROUND, SIDEBAR (RANGI 2), NA MENU CARD (GREY + WHITE) ---
-if st.session_state.dark_mode:
-    main_bg = "linear-gradient(135deg, #000000 0%, #1c1f26 55%, #374151 100%)"
-else:
-    main_bg = "linear-gradient(135deg, #111827 0%, #4b5563 50%, #e5e7eb 100%)"
+main_bg = "linear-gradient(135deg, #000000 0%, #1f2937 55%, #4b5563 100%)" if st.session_state.dark_mode else "linear-gradient(135deg, #1f2937 0%, #9ca3af 50%, #f3f4f6 100%)"
 
 st.markdown(f"""
 <style>
-    /* 1. Main Background: Nyeusi iliyochanganywa na Nyeupe */
+    /* 1. Main Background */
     .stApp {{
         background: {main_bg} !important;
     }}
 
-    /* 2. Sidebar (Upande wa Menu): Rangi 2 zilizochanganywa (Deep Navy & Rich Teal) */
+    /* 2. Sidebar (Rangi 2 zenye mvuto) & Kitufe cha Logout chenye rangi ya menu */
     [data-testid="stSidebar"] {{
         background: linear-gradient(180deg, #0F172A 0%, #0F766E 100%) !important;
         border-right: 2px solid #F59E0B !important;
@@ -170,16 +166,24 @@ st.markdown(f"""
         color: #FFFFFF !important;
         font-weight: 500 !important;
     }}
+    [data-testid="stSidebar"] button {{
+        background: linear-gradient(135deg, #0F172A, #0F766E) !important;
+        color: #FFFFFF !important;
+        border: 1.5px solid #F59E0B !important;
+        border-radius: 8px !important;
+    }}
 
-    /* 3. Menu Yoyote Ikifunguliwa: Background ya Grey iliyochanganywa na White */
+    /* 3. Karatasi ya Kujaza Taarifa: Katikati, Haifuniki Ukurasa Mzima, Background Nyeusi & Herufi Nyeupe */
     [data-testid="stMainBlockContainer"] {{
-        background: linear-gradient(145deg, #E2E8F0 0%, #FFFFFF 50%, #CBD5E1 100%) !important;
-        border-radius: 16px !important;
-        padding: 2rem !important;
-        margin-top: 1rem !important;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.45) !important;
+        max-width: 850px !important;
+        margin: 1.5rem auto !important;
+        background-color: #09090B !important;
+        border: 1.5px solid #334155 !important;
+        border-radius: 18px !important;
+        padding: 2rem 2.2rem !important;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.75) !important;
         position: relative !important;
-        z-index: 1 !important;
+        z-index: 2 !important;
     }}
     [data-testid="stMainBlockContainer"] h1, 
     [data-testid="stMainBlockContainer"] h2, 
@@ -187,46 +191,48 @@ st.markdown(f"""
     [data-testid="stMainBlockContainer"] p, 
     [data-testid="stMainBlockContainer"] label,
     [data-testid="stMainBlockContainer"] span {{
-        color: #0F172A !important;
+        color: #FFFFFF !important;
     }}
     [data-testid="stMainBlockContainer"] input, 
     [data-testid="stMainBlockContainer"] textarea {{
-        background-color: #FFFFFF !important;
-        color: #0F172A !important;
-        border: 1.5px solid #94A3B8 !important;
-    }}
-    [data-testid="stMainBlockContainer"] button[kind="primary"] p {{
+        background-color: #18181B !important;
         color: #FFFFFF !important;
+        border: 1px solid #52525B !important;
+    }}
+    /* Option ya Lugha iwe na rangi ya Kijivu */
+    div[data-baseweb="select"] > div {{
+        background-color: #4B5563 !important;
+        color: #FFFFFF !important;
+        border: 1px solid #9CA3AF !important;
     }}
 </style>
 """, unsafe_allow_html=True)
 
-
 LANG = {
     "English": {
         "login_tab": "🔐 Login", "signup_tab": "📝 Sign Up", "reset_tab": "🔑 Forgot Password (OTP)",
-        "user": "Username", "pass": "Password", "login_btn": "Sign In to Jaguar System",
+        "user": "Username", "pass": "Password", "login_btn": "Sign In",
         "shop_name": "Business / Shop Name", "email": "Email Address",
-        "conf_pass": "Confirm Password", "signup_btn": "Create Jaguar Account",
-        "logout": "🚪 Logout", "menu_title": "JAGUAR NAVIGATION:",
+        "conf_pass": "Confirm Password", "signup_btn": "Create Account",
+        "logout": "🚪 Logout", "menu_suf": "NAVIGATION:",
         "menus": [
             "1. Make a Sale & PDF Receipt", "2. Add Product to Stock", "3. View Stock & Excel Export",
             "4. Customers, Debts & Payment Logs", "5. Pay Customer Debt & Send SMS", "6. Debt Reminder SMS",
             "7. Record Daily Expenses", "8. Daily Sales & Profit Report (Excel)", "9. AI Market Prediction & Signals",
-            "10. 👑 Jaguar Owner Admin Dashboard"
+            "10. 👑 Owner Admin Dashboard"
         ]
     },
     "Kiswahili": {
         "login_tab": "🔐 Ingia", "signup_tab": "📝 Jisajili", "reset_tab": "🔑 Sahau Password (OTP)",
-        "user": "Username", "pass": "Password", "login_btn": "Ingia Jaguar System",
+        "user": "Username", "pass": "Password", "login_btn": "Ingia Kwenye Akaunti",
         "shop_name": "Jina la Biashara / Duka", "email": "Barua Pepe (Email)",
         "conf_pass": "Thibitisha Password", "signup_btn": "Fungua Akaunti",
-        "logout": "🚪 Toka", "menu_title": "MENU YA JAGUAR:",
+        "logout": "🚪 Toka (Logout)", "menu_suf": "MENU KUU:",
         "menus": [
             "1. Fanya Mauzo & Risiti ya PDF", "2. Ongeza Bidhaa Kwenye Stock", "3. Angalia Stock & Pakua Excel",
             "4. Wateja, Madeni & Muda wa Malipo", "5. Lipa Deni la Mteja & Tuma SMS", "6. SMS za Ukumbusho",
             "7. Rekodi Matumizi ya Kila Siku", "8. Ripoti ya Mauzo ya Siku & Faida (Excel)", "9. Utabiri wa Soko & Dalili za Faida",
-            "10. 👑 Jaguar Owner Admin Dashboard"
+            "10. 👑 Owner Admin Dashboard"
         ]
     },
     "हिन्दी (Hindi)": {
@@ -234,7 +240,7 @@ LANG = {
         "user": "यूज़रनेम", "pass": "पासवर्ड", "login_btn": "लॉगिन करें",
         "shop_name": "दुकान का नाम", "email": "ईमेल",
         "conf_pass": "पासवर्ड की पुष्टि करें", "signup_btn": "पंजीकृत करें",
-        "logout": "🚪 लॉगआउट", "menu_title": "मुख्य मेनू:",
+        "logout": "🚪 लॉगआउट", "menu_suf": "मेनू:",
         "menus": [
             "1. बिक्री और PDF रसीद", "2. स्टॉक जोड़ें", "3. स्टॉक और Excel",
             "4. ग्राहक और उधार विवरण", "5. उधार चुकाएं और SMS", "6. उधार SMS",
@@ -247,7 +253,7 @@ LANG = {
         "user": "اسم المستخدم", "pass": "كلمة المرور", "login_btn": "تسجيل الدخول",
         "shop_name": "اسم المتجر", "email": "البريد الإلكتروني",
         "conf_pass": "تأكيد كلمة المرور", "signup_btn": "تسجيل",
-        "logout": "🚪 خروج", "menu_title": "القائمة الرئيسية:",
+        "logout": "🚪 خروج", "menu_suf": "القائمة:",
         "menus": [
             "1. المبيعات وإيصال PDF", "2. إضافة منتج", "3. المخزون و Excel",
             "4. العملاء وسجل الدفعات", "5. سداد دين وإرسال SMS", "6. رسائل تذكير",
@@ -260,7 +266,7 @@ LANG = {
         "user": "用户名", "pass": "密码", "login_btn": "登录系统",
         "shop_name": "商店名称", "email": "电子邮箱",
         "conf_pass": "确认密码", "signup_btn": "注册账号",
-        "logout": "🚪 退出", "menu_title": "主菜单:",
+        "logout": "🚪 退出", "menu_suf": "菜单:",
         "menus": [
             "1. 销售与PDF小票", "2. 添加商品", "3. 库存与Excel导出",
             "4. 客户欠款与付款时间记录", "5. 客户还款与短信通知", "6. 催款短信",
@@ -273,7 +279,7 @@ LANG = {
         "user": "Utilisateur", "pass": "Mot de passe", "login_btn": "Se connecter",
         "shop_name": "Nom de la Boutique", "email": "Email",
         "conf_pass": "Confirmer", "signup_btn": "Créer un compte",
-        "logout": "🚪 Déconnexion", "menu_title": "MENU PRINCIPAL :",
+        "logout": "🚪 Déconnexion", "menu_suf": "MENU :",
         "menus": [
             "1. Vente & Reçu PDF", "2. Ajouter Produit", "3. Stock & Export Excel",
             "4. Clients, Dettes & Horodatage", "5. Payer Dette & Envoyer SMS", "6. SMS Rappel",
@@ -291,22 +297,24 @@ if "user_id" not in st.session_state:
     st.session_state.username = ""
 
 
+# --- UPAU WA JUU: POWERED BY (KUSHOTO) & LANGUAGE/THEME (KULIA) ---
+hdr_l, hdr_r1, hdr_r2 = st.columns([3, 1.3, 1])
+with hdr_l:
+    onyesha_powered_by()
+with hdr_r1:
+    st.session_state.lang = st.selectbox("🌐 Language", list(LANG.keys()), index=list(LANG.keys()).index(st.session_state.lang), label_visibility="collapsed")
+with hdr_r2:
+    st.session_state.dark_mode = st.toggle("🌙 Theme", value=st.session_state.dark_mode)
+
+T = LANG[st.session_state.lang]
+
 if st.session_state.user_id is None:
-    top_c1, top_c2 = st.columns([3, 1])
-    with top_c1:
-        st.session_state.lang = st.selectbox("🌐 Language", list(LANG.keys()), index=list(LANG.keys()).index(st.session_state.lang))
-    with top_c2:
-        st.session_state.dark_mode = st.toggle("🌙 Dark Mode", value=st.session_state.dark_mode)
-
-    T = LANG[st.session_state.lang]
-    onyesha_logo_jaguar()
     st.caption(f"🕒 {muda_kamili} (EAT)")
-
     tab_login, tab_signup, tab_reset = st.tabs([T["login_tab"], T["signup_tab"], T["reset_tab"]])
 
     with tab_login:
-        u_in = st.text_input(T["user"], key="l_user")
-        p_in = st.text_input(T["pass"], type="password", key="l_pass")
+        u_in = st.text_input(T["user"], key="l_user", placeholder="Enter username...")
+        p_in = st.text_input(T["pass"], type="password", key="l_pass", placeholder="Enter password...")
         if st.button(T["login_btn"], type="primary"):
             conn = get_conn()
             cur = conn.cursor()
@@ -320,11 +328,11 @@ if st.session_state.user_id is None:
                 st.error("Invalid Username or Password!")
 
     with tab_signup:
-        d_new = st.text_input(T["shop_name"])
-        e_new = st.text_input(T["email"])
-        u_new = st.text_input(T["user"], key="r_user")
-        p_new = st.text_input(T["pass"], type="password", key="r_pass")
-        p_cnf = st.text_input(T["conf_pass"], type="password")
+        d_new = st.text_input(T["shop_name"], placeholder="e.g. Atosha Enterprises")
+        e_new = st.text_input(T["email"], placeholder="e.g. name@gmail.com")
+        u_new = st.text_input(T["user"], key="r_user", placeholder="Choose username...")
+        p_new = st.text_input(T["pass"], type="password", key="r_pass", placeholder="Create password...")
+        p_cnf = st.text_input(T["conf_pass"], type="password", placeholder="Repeat password...")
         if st.button(T["signup_btn"], type="primary"):
             if not d_new or not e_new or not u_new or not p_new:
                 st.warning("Fill in all fields!")
@@ -337,13 +345,13 @@ if st.session_state.user_id is None:
                     cur.execute("INSERT INTO watumiaji (jina_duka, email, username, password_hash) VALUES (%s, %s, %s, %s)", (d_new.strip(), e_new.strip(), u_new.strip(), hash_password(p_new)))
                     conn.commit()
                     conn.close()
-                    st.success("Jaguar System account created! Go to Login.")
+                    st.success("Account created! Go to Login.")
                 except Exception as e:
                     st.error(f"Error: {e}")
 
     with tab_reset:
         st.subheader("🔑 Reset Password via Email OTP")
-        reset_email = st.text_input("Enter your registered Email")
+        reset_email = st.text_input("Enter your registered Email", placeholder="name@gmail.com")
         if st.button("📩 Send 6-Digit OTP to Email"):
             conn = get_conn()
             cur = conn.cursor()
@@ -359,11 +367,11 @@ if st.session_state.user_id is None:
                 else:
                     st.warning(f"Email note ({res}). OTP Code: {otp}")
             else:
-                st.error("Email not found in Jaguar System!")
+                st.error("Email not found!")
             conn.close()
 
-        otp_in = st.text_input("Enter 6-Digit OTP")
-        new_p = st.text_input("New Password", type="password")
+        otp_in = st.text_input("Enter 6-Digit OTP", placeholder="123456")
+        new_p = st.text_input("New Password", type="password", placeholder="New password...")
         if st.button("✅ Reset Password Now", type="primary"):
             conn = get_conn()
             cur = conn.cursor()
@@ -381,72 +389,65 @@ if st.session_state.user_id is None:
 else:
     uid = st.session_state.user_id
     siku_leo, tarehe_leo, muda_kamili = pata_wakati_tz()
-    onyesha_logo_jaguar()
-
-        # --- JINA LA BIASHARA LINALOTEMBEA KWENYE BACKGROUND (WATERMARK) ---
-    
     duka_bg = st.session_state.jina_duka.upper()
     mstari_mrefu = (f"{duka_bg}  •  ") * 12
 
+    # --- BACKGROUND MARQUEE KOTE + JINA LA BIASHARA LINALOTEMBEA JUU YA FOMU ---
     st.markdown(f"""
     <style>
         @keyframes tembeaKote {{
             0%   {{ transform: translateX(0%); }}
             100% {{ transform: translateX(-50%); }}
         }}
-        @keyframes blinkRangiDuka {{
-            0%   {{ color: #FACC15; opacity: 1; text-shadow: 0 0 10px #FACC15; }}
-            25%  {{ color: #38BDF8; opacity: 0.35; text-shadow: none; }}
-            50%  {{ color: #4ADE80; opacity: 1; text-shadow: 0 0 10px #4ADE80; }}
-            75%  {{ color: #F472B6; opacity: 0.35; text-shadow: none; }}
-            100% {{ color: #FB923C; opacity: 1; text-shadow: 0 0 10px #FB923C; }}
+        @keyframes tembeaNaRangi {{
+            0%   {{ transform: translateX(100%); color: #FACC15; text-shadow: 0 0 10px #FACC15; }}
+            25%  {{ color: #38BDF8; text-shadow: 0 0 10px #38BDF8; }}
+            50%  {{ color: #4ADE80; text-shadow: 0 0 10px #4ADE80; }}
+            75%  {{ color: #F472B6; text-shadow: 0 0 10px #F472B6; }}
+            100% {{ transform: translateX(-100%); color: #FB923C; text-shadow: 0 0 10px #FB923C; }}
         }}
         .bg-wall {{
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            overflow: hidden;
-            pointer-events: none;
-            z-index: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-around;
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            overflow: hidden; pointer-events: none; z-index: 0;
+            display: flex; flex-direction: column; justify-content: space-around;
         }}
         .bg-row {{
-            white-space: nowrap;
-            font-size: 42px;
-            font-weight: 900;
-            letter-spacing: 6px;
-            color: rgba(255, 255, 255, 0.07);
-            animation: tembeaKote 25s linear infinite;
+            white-space: nowrap; font-size: 40px; font-weight: 900; letter-spacing: 6px;
+            color: rgba(255, 255, 255, 0.08);
+            animation: tembeaKote 26s linear infinite;
         }}
-        .shop-blink-title {{
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: 1.2px;
-            padding: 8px 4px;
-            animation: blinkRangiDuka 2.5s infinite ease-in-out;
+        .form-top-banner {{
+            overflow: hidden; white-space: nowrap;
+            background: #18181B; border: 1px solid #F59E0B; border-radius: 10px;
+            padding: 8px 0; margin-bottom: 16px;
+        }}
+        .form-top-text {{
+            display: inline-block; font-size: 20px; font-weight: 900; letter-spacing: 2px;
+            animation: tembeaNaRangi 10s linear infinite;
         }}
     </style>
     <div class="bg-wall">
         <div class="bg-row">{mstari_mrefu}</div>
         <div class="bg-row" style="animation-duration: 32s;">{mstari_mrefu}</div>
-        <div class="bg-row" style="animation-duration: 20s;">{mstari_mrefu}</div>
-        <div class="bg-row" style="animation-duration: 28s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 21s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 29s;">{mstari_mrefu}</div>
         <div class="bg-row" style="animation-duration: 24s;">{mstari_mrefu}</div>
+    </div>
+    <div class="form-top-banner">
+        <div class="form-top-text">🏪 {duka_bg} • {duka_bg}</div>
     </div>
     """, unsafe_allow_html=True)
 
-    st.sidebar.markdown(f"<div class='shop-blink-title'>🏪 {duka_bg}</div>", unsafe_allow_html=True)
+    # --- SIDEBAR: JINA LA BIASHARA (SIO JAGUAR) + LOGOUT ---
+    st.sidebar.markdown(f"<h2 style='color:#FACC15 !important; margin-bottom:0;'>🏪 {duka_bg}</h2>", unsafe_allow_html=True)
     st.sidebar.caption(f"🕒 {muda_kamili}")
-    st.session_state.lang = st.sidebar.selectbox("🌐 Language", list(LANG.keys()), index=list(LANG.keys()).index(st.session_state.lang))
-    st.session_state.dark_mode = st.sidebar.toggle("🌙 Dark Mode", value=st.session_state.dark_mode)
-    T = LANG[st.session_state.lang]
 
     is_owner = (st.session_state.username.upper() == "JAGUAR_ADMIN")
     visible_menus = T["menus"] if is_owner else T["menus"][:9]
-    menu_idx = st.sidebar.radio(T["menu_title"], range(len(visible_menus)), format_func=lambda i: visible_menus[i])
+    menu_idx = st.sidebar.radio(f"{duka_bg} {T['menu_suf']}", range(len(visible_menus)), format_func=lambda i: visible_menus[i])
 
-    if st.sidebar.button(T["logout"]):
+    st.sidebar.divider()
+    if st.sidebar.button(T["logout"], use_container_width=True):
         st.session_state.user_id = None
         st.session_state.jina_duka = ""
         st.session_state.username = ""
@@ -455,7 +456,7 @@ else:
     conn = get_conn()
     cur = conn.cursor()
 
-        # --- MENU 1: SALES & PDF RECEIPT ---
+    # --- MENU 1: SALES & PDF RECEIPT ---
     if menu_idx == 0:
         st.header(T["menus"][0])
         df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
@@ -563,19 +564,9 @@ else:
                 else:
                     deni_jipya = hesabuDeni(deni_sasa, lipa_sasa)
                     hali_mpya = "PAID" if deni_jipya == 0 else "PARTIAL PAID"
-                    cur.execute("""
-                        UPDATE miamala 
-                        SET kiasi_kilicholipwa = kiasi_kilicholipwa + %s, 
-                            deni_lililobaki = %s, 
-                            hali_ya_mteja = %s,
-                            muda = %s,
-                            tarehe = %s,
-                            siku = %s
-                        WHERE user_id = %s AND risiti = %s
-                    """, (lipa_sasa, deni_jipya, hali_mpya, muda_kamili, tarehe_leo, siku_leo, uid, r_sel))
+                    cur.execute("UPDATE miamala SET kiasi_kilicholipwa = kiasi_kilicholipwa + %s, deni_lililobaki = %s, hali_ya_mteja = %s, muda = %s, tarehe = %s, siku = %s WHERE user_id = %s AND risiti = %s", (lipa_sasa, deni_jipya, hali_mpya, muda_kamili, tarehe_leo, siku_leo, uid, r_sel))
                     conn.commit()
                     st.success(f"✅ Payment of {lipa_sasa:,.0f} recorded! New Status: **{hali_mpya}** | Time: **{muda_kamili}**")
-
                     sms_confirm = f"Habari {row['jina_mteja']}, malipo yako ya deni Tsh {lipa_sasa:,.0f}/= (Risiti {r_sel}) yamepokelewa {st.session_state.jina_duka} tarehe {muda_kamili}. Hali: {hali_mpya}. Deni lililobaki: Tsh {deni_jipya:,.0f}/=. Asante!"
                     st.text_area("📲 SMS to Send to Customer:", sms_confirm, height=90)
                     wa_link = tengeneza_link_whatsapp(row["simu_mteja"], sms_confirm)
@@ -616,7 +607,40 @@ else:
         if not df_exp.empty:
             st.dataframe(df_exp, use_container_width=True, hide_index=True)
 
-        
+    # --- MENU 8: DAILY SALES & PROFIT REPORT ---
+    elif menu_idx == 7:
+        st.header(T["menus"][7])
+        df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id DESC", (uid,))
+        df_e = soma_jedwali(cur, "SELECT * FROM matumizi WHERE user_id = %s ORDER BY id DESC", (uid,))
+        df_m_leo = df_m[df_m["tarehe"] == tarehe_leo] if not df_m.empty else pd.DataFrame()
+        df_e_leo = df_e[df_e["tarehe"] == tarehe_leo] if not df_e.empty else pd.DataFrame()
+        mauzo_leo = float(df_m_leo["jumla_bei"].astype(float).sum()) if not df_m_leo.empty else 0.0
+        pesa_leo = float(df_m_leo["kiasi_kilicholipwa"].astype(float).sum()) if not df_m_leo.empty else 0.0
+        matumizi_leo = float(df_e_leo["kiasi"].astype(float).sum()) if not df_e_leo.empty else 0.0
+        faida_leo = hesabuFaidaKuu(float(df_m_leo["faida_halisi"].astype(float).sum()) if not df_m_leo.empty else 0.0, matumizi_leo)
+        st.subheader(f"📅 Today's Summary ({siku_leo}, {tarehe_leo})")
+        t1, t2, t3, t4 = st.columns(4)
+        t1.metric("Today's Sales", f"{mauzo_leo:,.0f}")
+        t2.metric("Today's Cash In", f"{pesa_leo:,.0f}")
+        t3.metric("Today's Expenses", f"{matumizi_leo:,.0f}")
+        t4.metric("Today's Net Profit", f"{faida_leo:,.0f}")
+        st.divider()
+        if not df_m.empty:
+            df_m["jumla_bei"] = df_m["jumla_bei"].astype(float)
+            df_m["kiasi_kilicholipwa"] = df_m["kiasi_kilicholipwa"].astype(float)
+            df_m["faida_halisi"] = df_m["faida_halisi"].astype(float)
+            daily_sales = df_m.groupby(["siku", "tarehe"], as_index=False).agg(Total_Sales=("jumla_bei", "sum"), Cash_Collected=("kiasi_kilicholipwa", "sum"), Gross_Profit=("faida_halisi", "sum"))
+            if not df_e.empty:
+                df_e["kiasi"] = df_e["kiasi"].astype(float)
+                daily_exp = df_e.groupby("tarehe", as_index=False).agg(Daily_Expenses=("kiasi", "sum"))
+                daily_report = pd.merge(daily_sales, daily_exp, on="tarehe", how="left").fillna(0)
+            else:
+                daily_report = daily_sales.copy()
+                daily_report["Daily_Expenses"] = 0.0
+            daily_report["Net_Profit"] = daily_report["Gross_Profit"] - daily_report["Daily_Expenses"]
+            st.dataframe(daily_report, use_container_width=True, hide_index=True)
+            st.download_button("📥 Download Daily Report (Excel)", data=badili_kuwa_excel(daily_report), file_name="Daily_Report.xlsx")
+
     # --- MENU 9: AI MARKET PREDICTION ---
     elif menu_idx == 8:
         st.header(T["menus"][8])
@@ -653,9 +677,9 @@ else:
                     st.info(f"🟡 PROFIT STABLE ({pct:+.1f}%)")
                 st.line_chart(df_m["faida_halisi"].reset_index(drop=True))
 
-    # --- MENU 10: JAGUAR OWNER ADMIN DASHBOARD ---
+    # --- MENU 10: OWNER ADMIN DASHBOARD ---
     elif menu_idx == 9 and is_owner:
-        st.header("👑 Jaguar System — Owner Admin Dashboard")
+        st.header("👑 Jaguar System TZ — Owner Admin Dashboard")
         df_users = soma_jedwali(cur, "SELECT id, jina_duka AS Shop, email AS Email, username AS Username, tarehe_kujiunga AS Joined FROM watumiaji ORDER BY id DESC")
         df_all_sales = soma_jedwali(cur, "SELECT COUNT(*) AS miamala, COALESCE(SUM(jumla_bei),0) AS jumla_mauzo FROM miamala")
         a1, a2, a3 = st.columns(3)
@@ -666,4 +690,3 @@ else:
         st.download_button("📥 Export All Businesses (Excel)", data=badili_kuwa_excel(df_users), file_name="Jaguar_All_Shops.xlsx")
 
     conn.close()
-
