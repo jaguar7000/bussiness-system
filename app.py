@@ -535,8 +535,9 @@ else:
                     jina_mteja_safi = mteja.strip() if mteja.strip() else "Customer"
                     deni = hesabuDeni(jumla, lipwa)
                     hali = "PAID" if deni == 0 else ("PARTIAL PAID" if lipwa > 0 else "UNPAID")
-                    cur.execute("SELECT COUNT(*) FROM miamala WHERE user_id = %s", (uid,))
-                    risiti = f"INV-{1001 + cur.fetchone()[0]}"
+                    cur.execute("SELECT COALESCE(MAX(id), 0) FROM miamala")
+                    risiti = f"INV-{uid}-{1001 + cur.fetchone()[0]}"
+
                     cur.execute("INSERT INTO miamala (user_id, risiti, siku, tarehe, muda, jina_mteja, simu_mteja, jina_bidhaa, idadi, jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)", (uid, risiti, siku_leo, tarehe_leo, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, faida, lipwa, deni, hali, tarehe_deni))
                     cur.execute("UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s", (idadi, uid, kodi_sel))
                     conn.commit()
@@ -562,8 +563,9 @@ else:
             if not jina.strip() or uza <= 0:
                 st.warning("Tafadhali jaza jina la bidhaa na bei sahihi!")
             else:
-                cur.execute("SELECT COUNT(*) FROM stock WHERE user_id = %s", (uid,))
-                kodi = f"PRD-{101 + cur.fetchone()[0]}"
+               cur.execute("SELECT COALESCE(MAX(id), 0) FROM stock")
+               kodi = f"PRD-{uid}-{101 + cur.fetchone()[0]}"
+
                 cur.execute("INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock) VALUES (%s,%s,%s,%s,%s,%s)", (uid, kodi, jina.strip(), nunua, uza, idadi))
                 conn.commit()
                 st.success(f"Product {jina.strip()} ({kodi}) saved!")
