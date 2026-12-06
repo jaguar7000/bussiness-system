@@ -5,9 +5,10 @@ import io
 import random
 import hashlib
 import smtplib
+import urllib.parse
 from email.mime.text import MIMEText
-from datetime import datetime
-from fpdf import FPDF
+from datetime import datetime, timezone, timedelta
+from  fpdf import FPDF
 
 st.set_page_config(page_title="Jaguar System Pro", page_icon="🐆", layout="wide")
 
@@ -15,6 +16,15 @@ st.set_page_config(page_title="Jaguar System Pro", page_icon="🐆", layout="wid
 DATABASE_URL = "postgresql://postgres.hccrencibaijkeaxxncs:biashara2026@aws-0-eu-west-1.pooler.supabase.com:5432/postgres"
 SENDER_EMAIL = "munguatosha580@gmail.com"
 SENDER_PASSWORD = "xlwixovzojqwrhps"
+
+def pata_wakati_tz():
+    tz_eat = timezone(timedelta(hours=3))
+    sasa = datetime.now(tz_eat)
+    siku_wiki = ["Jumatatu", "Jumanne", "Jumatano", "Alhamisi", "Ijumaa", "Jumamosi", "Jumapili"]
+    siku = siku_wiki[sasa.weekday()]
+    tarehe = sasa.strftime("%d/%m/%Y")
+    saa = sasa.strftime("%H:%M:%S")
+    return siku, tarehe, f"{siku}, {tarehe} | Saa {saa}"
 
 def get_conn():
     return psycopg2.connect(DATABASE_URL, connect_timeout=10)
@@ -41,23 +51,28 @@ def tuma_otp_email(recipient_email, otp_code):
     except Exception as e:
         return str(e)
 
-def tengeneza_risiti_pdf(duka, risiti, tarehe, mteja, simu, bidhaa, idadi, jumla, lipwa, deni, hali):
+def tengeneza_risiti_pdf(duka, risiti, muda_kamili, mteja, simu, bidhaa, idadi, jumla, lipwa, deni, hali):
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Arial", "B", 16)
     pdf.cell(0, 10, f"JAGUAR SYSTEM - {duka.upper()}", ln=True, align="C")
-    pdf.set_font("Arial", "", 11)
-    pdf.cell(0, 8, f"Receipt No: {risiti} | Date: {tarehe}", ln=True, align="C")
+    pdf.set_font("Arial", "", 10)
+    pdf.cell(0, 8, f"Receipt No: {risiti} | {muda_kamili}", ln=True, align="C")
     pdf.ln(5)
+    pdf.set_font("Arial", "", 11)
     pdf.cell(0, 8, f"Customer: {mteja} ({simu})", ln=True)
+    pdf.set_font("Arial", "B", 11)
     pdf.cell(90, 8, "Product", 1)
     pdf.cell(30, 8, "Qty", 1)
-    pdf.cell(70, 8, "Total", 1, ln=True)
+    pdf.cell(70, 8, "Total Amount", 1, ln=True)
+    pdf.set_font("Arial", "", 11)
     pdf.cell(90, 8, str(bidhaa), 1)
     pdf.cell(30, 8, str(idadi), 1)
     pdf.cell(70, 8, f"{jumla:,.0f}", 1, ln=True)
     pdf.ln(5)
-    pdf.cell(0, 8, f"Paid: {lipwa:,.0f} | Balance: {deni:,.0f} | Status: {hali}", ln=True)
+    pdf.cell(0, 8, f"Amount Paid: {lipwa:,.0f} | Remaining Balance: {deni:,.0f}", ln=True)
+    pdf.set_font("Arial", "B", 11)
+    pdf.cell(0, 8, f"Payment Status: {hali}", ln=True)
     return bytes(pdf.output(dest="S").encode("latin1"))
 
 def badili_kuwa_excel(df):
@@ -69,29 +84,44 @@ def badili_kuwa_excel(df):
 def hesabuJumlaBei(beiKuuzia, idadi): return float(beiKuuzia * idadi)
 def hesabuFaida(beiKuuzia, beiKununua, idadi): return float((beiKuuzia - beiKununua) * idadi)
 def hesabuDeni(jumlaBei, kiasiKilicholipwa):
-    d = jumlaBei - kiasiKilicholipwa
-    return 0.0 if d < 0 else float(d)
+    d = round(float(jumlaBei) - float(kiasiKilicholipwa), 2)
+    return 0.0 if d <= 0 else float(d)
 def hesabuFaidaKuu(faidaGhafi, jumlaMatumizi): return float(faidaGhafi - jumlaMatumizi)
 
 
 if "dark_mode" not in st.session_state:
-    st.session_state.dark_mode = True
+    st.session_state.dark_mode = False
 
 def onyesha_logo_jaguar():
     st.markdown("""
-    <div style="display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:12px; background:linear-gradient(135deg, #0f172a, #1e293b); border:1px solid #f59e0b; margin-bottom:12px;">
-        <div style="font-size:34px;">🐆</div>
+    <div style="display:flex; align-items:center; gap:14px; padding:12px 18px; border-radius:12px; background:linear-gradient(135deg, #0f172a, #1e293b); border:1.5px solid #f59e0b; margin-bottom:14px;">
+        <div style="font-size:36px;">🐆</div>
         <div>
             <div style="font-size:22px; font-weight:800; color:#f59e0b; letter-spacing:1.5px;">JAGUAR SYSTEM</div>
-            <div style="font-size:11px; color:#cbd5e1; letter-spacing:0.8px;">ENTERPRISE POS • STOCK • AI ANALYTICS</div>
+            <div style="font-size:11px; color:#e2e8f0; letter-spacing:0.8px;">ENTERPRISE POS • DAILY LEDGER • AI ANALYTICS</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
 
 if st.session_state.dark_mode:
-    st.markdown("<style>.stApp {background-color: #0B1120; color: #F8FAFC;} [data-testid='stSidebar'] {background-color: #111827;}</style>", unsafe_allow_html=True)
+    st.markdown("""
+    <style>
+        .stApp { background-color: #121826; color: #F1F5F9; }
+        [data-testid="stSidebar"] { background-color: #1E293B; color: #F8FAFC; }
+        .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp span { color: #F1F5F9 !important; }
+        input, textarea, select { background-color: #1E293B !important; color: #FFFFFF !important; border: 1px solid #475569 !important; }
+        [data-testid="stMetricValue"] { color: #38BDF8 !important; }
+    </style>
+    """, unsafe_allow_html=True)
 else:
-    st.markdown("<style>.stApp {background-color: #F8FAFC; color: #0F172A;} [data-testid='stSidebar'] {background-color: #E2E8F0;}</style>", unsafe_allow_html=True)
+    st.markdown("""
+    <style>
+        .stApp { background-color: #F8FAFC; color: #0F172A; }
+        [data-testid="stSidebar"] { background-color: #E2E8F0; color: #0F172A; }
+        .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3 { color: #0F172A !important; }
+        [data-testid="stMetricValue"] { color: #0D9488 !important; }
+    </style>
+    """, unsafe_allow_html=True)
 
 LANG = {
     "English": {
@@ -102,8 +132,8 @@ LANG = {
         "logout": "🚪 Logout", "menu_title": "JAGUAR NAVIGATION:",
         "menus": [
             "1. Make a Sale & PDF Receipt", "2. Add Product to Stock", "3. View Stock & Excel Export",
-            "4. Customers & Debts", "5. Pay Customer Debt", "6. Debt Reminder SMS",
-            "7. Record Expenses", "8. Profit & Loss Report (Excel)", "9. AI Market Prediction & Signals",
+            "4. Customers, Debts & Payment Logs", "5. Pay Customer Debt & Send SMS", "6. Debt Reminder SMS",
+            "7. Record Daily Expenses", "8. Daily Sales & Profit Report (Excel)", "9. AI Market Prediction & Signals",
             "10. 👑 Jaguar Owner Admin Dashboard"
         ]
     },
@@ -115,8 +145,8 @@ LANG = {
         "logout": "🚪 Toka", "menu_title": "MENU YA JAGUAR:",
         "menus": [
             "1. Fanya Mauzo & Risiti ya PDF", "2. Ongeza Bidhaa Kwenye Stock", "3. Angalia Stock & Pakua Excel",
-            "4. Wateja na Madeni", "5. Lipa Deni la Mteja", "6. SMS za Ukumbusho",
-            "7. Rekodi Matumizi", "8. Ripoti ya Faida & Hasara (Excel)", "9. Utabiri wa Soko & Dalili za Faida",
+            "4. Wateja, Madeni & Muda wa Malipo", "5. Lipa Deni la Mteja & Tuma SMS", "6. SMS za Ukumbusho",
+            "7. Rekodi Matumizi ya Kila Siku", "8. Ripoti ya Mauzo ya Siku & Faida (Excel)", "9. Utabiri wa Soko & Dalili za Faida",
             "10. 👑 Jaguar Owner Admin Dashboard"
         ]
     },
@@ -127,9 +157,9 @@ LANG = {
         "conf_pass": "पासवर्ड की पुष्टि करें", "signup_btn": "पंजीकृत करें",
         "logout": "🚪 लॉगआउट", "menu_title": "मुख्य मेनू:",
         "menus": [
-            "1. बिक्री और PDF रसीद", "2. स्टॉक जोड़ें", "3. स्टॉक और Excel रिपोर्ट",
-            "4. ग्राहक और उधार", "5. उधार चुकाएं", "6. उधार SMS",
-            "7. खर्च दर्ज करें", "8. लाभ और हानि (Excel)", "9. AI बाजार भविष्यवाणी",
+            "1. बिक्री और PDF रसीद", "2. स्टॉक जोड़ें", "3. स्टॉक और Excel",
+            "4. ग्राहक और उधार विवरण", "5. उधार चुकाएं और SMS", "6. उधार SMS",
+            "7. दैनिक खर्च दर्ज करें", "8. दैनिक बिक्री और लाभ रिपोर्ट", "9. AI बाजार भविष्यवाणी",
             "10. 👑 एडमिन डैशबोर्ड"
         ]
     },
@@ -140,9 +170,9 @@ LANG = {
         "conf_pass": "تأكيد كلمة المرور", "signup_btn": "تسجيل",
         "logout": "🚪 خروج", "menu_title": "القائمة الرئيسية:",
         "menus": [
-            "1. المبيعات وإيصال PDF", "2. إضافة منتج", "3. المخزون وتصدير Excel",
-            "4. العملاء والديون", "5. سداد دين", "6. رسائل تذكير",
-            "7. المصروفات", "8. الأرباح والخسائر (Excel)", "9. توقعات السوق والربح",
+            "1. المبيعات وإيصال PDF", "2. إضافة منتج", "3. المخزون و Excel",
+            "4. العملاء وسجل الدفعات", "5. سداد دين وإرسال SMS", "6. رسائل تذكير",
+            "7. المصروفات اليومية", "8. تقرير المبيعات اليومية والأرباح", "9. توقعات السوق والربح",
             "10. 👑 لوحة تحكم الإدارة"
         ]
     },
@@ -154,8 +184,8 @@ LANG = {
         "logout": "🚪 退出", "menu_title": "主菜单:",
         "menus": [
             "1. 销售与PDF小票", "2. 添加商品", "3. 库存与Excel导出",
-            "4. 客户与欠款", "5. 客户还款", "6. 催款短信",
-            "7. 记录支出", "8. 盈亏报表 (Excel)", "9. AI市场与利润预测",
+            "4. 客户欠款与付款时间记录", "5. 客户还款与短信通知", "6. 催款短信",
+            "7. 记录每日支出", "8. 每日销售与盈亏报表", "9. AI市场与利润预测",
             "10. 👑 管理员总控台"
         ]
     },
@@ -167,15 +197,14 @@ LANG = {
         "logout": "🚪 Déconnexion", "menu_title": "MENU PRINCIPAL :",
         "menus": [
             "1. Vente & Reçu PDF", "2. Ajouter Produit", "3. Stock & Export Excel",
-            "4. Clients & Dettes", "5. Payer une Dette", "6. SMS Rappel",
-            "7. Dépenses", "8. Profits & Pertes (Excel)", "9. Prédiction Marché IA",
+            "4. Clients, Dettes & Horodatage", "5. Payer Dette & Envoyer SMS", "6. SMS Rappel",
+            "7. Dépenses Quotidiennes", "8. Rapport Journalier & Profits", "9. Prédiction Marché IA",
             "10. 👑 Tableau de Bord Admin"
         ]
     }
 }
 
-sasa = datetime.now()
-siku_leo, tarehe_leo = sasa.strftime("%A"), sasa.strftime("%d/%m/%Y")
+siku_leo, tarehe_leo, muda_kamili = pata_wakati_tz()
 if "lang" not in st.session_state: st.session_state.lang = "English"
 if "user_id" not in st.session_state:
     st.session_state.user_id = None
@@ -188,10 +217,11 @@ if st.session_state.user_id is None:
     with top_c1:
         st.session_state.lang = st.selectbox("🌐 Language", list(LANG.keys()), index=list(LANG.keys()).index(st.session_state.lang))
     with top_c2:
-        st.session_state.dark_mode = st.toggle("🌙 Dark Theme", value=st.session_state.dark_mode)
+        st.session_state.dark_mode = st.toggle("🌙 Dark Mode", value=st.session_state.dark_mode)
 
     T = LANG[st.session_state.lang]
     onyesha_logo_jaguar()
+    st.caption(f"🕒 {muda_kamili} (EAT)")
 
     tab_login, tab_signup, tab_reset = st.tabs([T["login_tab"], T["signup_tab"], T["reset_tab"]])
 
@@ -248,7 +278,7 @@ if st.session_state.user_id is None:
                 if res is True:
                     st.success("OTP sent! Check your email inbox/spam.")
                 else:
-                    st.warning(f"Email server note ({res}). OTP Code: {otp}")
+                    st.warning(f"Email note ({res}). OTP Code: {otp}")
             else:
                 st.error("Email not found in Jaguar System!")
             conn.close()
@@ -271,11 +301,13 @@ if st.session_state.user_id is None:
 
 else:
     uid = st.session_state.user_id
+    siku_leo, tarehe_leo, muda_kamili = pata_wakati_tz()
     onyesha_logo_jaguar()
 
     st.sidebar.title(f"🏪 {st.session_state.jina_duka}")
+    st.sidebar.caption(f"🕒 {muda_kamili}")
     st.session_state.lang = st.sidebar.selectbox("🌐 Language", list(LANG.keys()), index=list(LANG.keys()).index(st.session_state.lang))
-    st.session_state.dark_mode = st.sidebar.toggle("🌙 Dark Theme", value=st.session_state.dark_mode)
+    st.session_state.dark_mode = st.sidebar.toggle("🌙 Dark Mode", value=st.session_state.dark_mode)
     T = LANG[st.session_state.lang]
 
     is_owner = (st.session_state.username.upper() == "JAGUAR_ADMIN")
@@ -291,6 +323,7 @@ else:
     conn = get_conn()
     cur = conn.cursor()
 
+    # --- MENU 1: SALES & PDF RECEIPT ---
     if menu_idx == 0:
         st.header(T["menus"][0])
         df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
@@ -306,26 +339,29 @@ else:
             faida = hesabuFaida(float(row["bei_kuuzia"]), float(row["bei_kununua"]), int(idadi))
             st.subheader(f"Total: {jumla:,.0f}")
             mteja = st.text_input("Customer Name", value="Walk-in Customer")
-            simu = st.text_input("Phone Number")
-            aina = st.radio("Payment", ["Full Payment", "Credit / Partial"])
-            if aina == "Full Payment":
+            simu = st.text_input("Phone Number (e.g. 255712345678)")
+            aina = st.radio("Payment Type", ["Full Payment (Paid)", "Credit / Partial Payment"])
+            if aina == "Full Payment (Paid)":
                 lipwa, tarehe_deni = jumla, "None"
             else:
                 lipwa = st.number_input("Amount Paid Now", min_value=0.0, max_value=jumla)
-                tarehe_deni = st.text_input("Due Date")
+                tarehe_deni = st.text_input("Due Date (DD/MM/YYYY)")
 
             if st.button("✅ Complete Sale & Generate PDF", type="primary"):
                 deni = hesabuDeni(jumla, lipwa)
-                hali = "PAID" if deni == 0 else "UNPAID"
+                hali = "PAID" if deni == 0 else ("PARTIAL PAID" if lipwa > 0 else "UNPAID")
                 cur.execute("SELECT COUNT(*) FROM miamala WHERE user_id = %s", (uid,))
                 risiti = f"JGR-{1001 + cur.fetchone()[0]}"
-                cur.execute("INSERT INTO miamala (user_id, risiti, siku, tarehe, jina_mteja, simu_mteja, jina_bidhaa, idadi, jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)", (uid, risiti, siku_leo, tarehe_leo, mteja, simu, row["jina"], idadi, jumla, faida, lipwa, deni, hali, tarehe_deni))
+                cur.execute("INSERT INTO miamala (user_id, risiti, siku, tarehe, muda, jina_mteja, simu_mteja, jina_bidhaa, idadi, jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)", (uid, risiti, siku_leo, tarehe_leo, muda_kamili, mteja, simu, row["jina"], idadi, jumla, faida, lipwa, deni, hali, tarehe_deni))
                 cur.execute("UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s", (idadi, uid, kodi_sel))
                 conn.commit()
-                st.success(f"Sale Completed! Receipt: {risiti}")
-                pdf_bytes = tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, tarehe_leo, mteja, simu, row["jina"], idadi, jumla, lipwa, deni, hali)
-                st.download_button("📄 Download Customer Receipt (PDF)", data=pdf_bytes, file_name=f"{risiti}.pdf", mime="application/pdf")
+                st.success(f"Sale Completed! Receipt: {risiti} | Status: {hali} | Time: {muda_kamili}")
+                sms_text = f"Habari {mteja}, malipo yako ya Tsh {lipwa:,.0f}/= ({row['jina']}) yamepokelewa {st.session_state.jina_duka} ({muda_kamili}). Hali: {hali}. Deni lililobaki: Tsh {deni:,.0f}/=. Asante!"
+                st.text_area("📲 Customer Confirmation SMS:", sms_text, height=85)
+                pdf_bytes = tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_kamili, mteja, simu, row["jina"], idadi, jumla, lipwa, deni, hali)
+                st.download_button("📄 Download Receipt (PDF)", data=pdf_bytes, file_name=f"{risiti}.pdf", mime="application/pdf")
 
+    # --- MENU 2: ADD STOCK ---
     elif menu_idx == 1:
         st.header(T["menus"][1])
         jina = st.text_input("Product Name")
@@ -339,45 +375,68 @@ else:
             conn.commit()
             st.success(f"Product {jina} ({kodi}) saved!")
 
+    # --- MENU 3: VIEW STOCK ---
     elif menu_idx == 2:
         st.header(T["menus"][2])
-        df = soma_jedwali(cur, "SELECT kodi, jina, bei_kununua, bei_kuuzia, idadi_stock FROM stock WHERE user_id = %s ORDER BY id", (uid,))
+        df = soma_jedwali(cur, "SELECT kodi AS Code, jina AS Product, bei_kununua AS Cost, bei_kuuzia AS Price, idadi_stock AS Stock FROM stock WHERE user_id = %s ORDER BY id", (uid,))
         if df.empty:
             st.info("No products in stock yet.")
         else:
-            df["Status"] = df["idadi_stock"].apply(lambda x: "LOW STOCK!" if int(x) <= 5 else "Good")
-            st.dataframe(df, use_container_width=True)
-            st.download_button("📥 Download Stock Report (Excel)", data=badili_kuwa_excel(df), file_name="Jaguar_Stock_Report.xlsx")
+            df["Status"] = df["stock"].apply(lambda x: "⚠️ LOW STOCK" if int(x) <= 5 else "✅ Available")
+            st.dataframe(df, use_container_width=True, hide_index=True)
+            st.download_button("📥 Download Stock Report (Excel)", data=badili_kuwa_excel(df), file_name="Jaguar_Stock.xlsx")
 
+    # --- MENU 4: CUSTOMERS, DEBTS & TIMESTAMP LOGS ---
     elif menu_idx == 3:
         st.header(T["menus"][3])
-        df = soma_jedwali(cur, "SELECT risiti, tarehe, jina_mteja, simu_mteja, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni FROM miamala WHERE user_id = %s ORDER BY id DESC", (uid,))
+        df = soma_jedwali(cur, "SELECT risiti AS Receipt, COALESCE(muda, tarehe) AS Payment_Time, jina_mteja AS Customer, simu_mteja AS Phone, jina_bidhaa AS Item, jumla_bei AS Total, kiasi_kilicholipwa AS Paid, deni_lililobaki AS Balance, hali_ya_mteja AS Status FROM miamala WHERE user_id = %s ORDER BY id DESC", (uid,))
         if df.empty:
-            st.info("No sales records yet.")
+            st.info("No sales or customer records yet.")
         else:
-            st.dataframe(df, use_container_width=True)
-            st.error(f"TOTAL DEBTS: {float(df['deni_lililobaki'].astype(float).sum()):,.0f}")
-            st.download_button("📥 Download Debts List (Excel)", data=badili_kuwa_excel(df), file_name="Jaguar_Debts_Report.xlsx")
+            st.dataframe(df, use_container_width=True, hide_index=True)
+            st.error(f"TOTAL UNCOLLECTED DEBTS: {float(df['balance'].astype(float).sum()):,.0f}")
+            st.download_button("📥 Download Customer Ledger (Excel)", data=badili_kuwa_excel(df), file_name="Jaguar_Customer_Ledger.xlsx")
 
+    # --- MENU 5: PAY DEBT & SEND SMS ---
     elif menu_idx == 4:
         st.header(T["menus"][4])
         df_w = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s AND deni_lililobaki > 0", (uid,))
         if df_w.empty:
-            st.info("No pending debts.")
+            st.info("🎉 All customers have cleared their debts!")
         else:
-            chaguo = st.selectbox("Select Debtor", df_w["risiti"] + " - " + df_w["jina_mteja"])
+            chaguo = st.selectbox("Select Customer Receipt", df_w["risiti"] + " - " + df_w["jina_mteja"])
             r_sel = chaguo.split(" - ")[0]
             row = df_w[df_w["risiti"] == r_sel].iloc[0]
             deni_sasa = float(row["deni_lililobaki"])
-            st.write(f"Remaining Debt: **{deni_sasa:,.0f}**")
-            lipa_sasa = st.number_input("Amount Paid Now", min_value=1.0, max_value=deni_sasa)
-            if st.button("✅ Receive Payment", type="primary"):
-                deni_jipya = hesabuDeni(deni_sasa, lipa_sasa)
-                hali_mpya = "PAID" if deni_jipya == 0 else "UNPAID"
-                cur.execute("UPDATE miamala SET kiasi_kilicholipwa = kiasi_kilicholipwa + %s, deni_lililobaki = %s, hali_ya_mteja = %s WHERE user_id = %s AND risiti = %s", (lipa_sasa, deni_jipya, hali_mpya, uid, r_sel))
-                conn.commit()
-                st.success(f"Payment recorded! Status: {hali_mpya}")
+            st.info(f"Customer: **{row['jina_mteja']}** ({row['simu_mteja']}) | Remaining Debt: **{deni_sasa:,.0f}**")
+            lipa_sasa = st.number_input("Amount Paid Now", min_value=1.0, max_value=deni_sasa, value=deni_sasa)
 
+            if st.button("✅ Confirm Debt Payment & Generate SMS", type="primary"):
+                deni_jipya = hesabuDeni(deni_sasa, lipa_sasa)
+                hali_mpya = "PAID" if deni_jipya == 0 else "PARTIAL PAID"
+                cur.execute("""
+                    UPDATE miamala 
+                    SET kiasi_kilicholipwa = kiasi_kilicholipwa + %s, 
+                        deni_lililobaki = %s, 
+                        hali_ya_mteja = %s,
+                        muda = %s,
+                        tarehe = %s,
+                        siku = %s
+                    WHERE user_id = %s AND risiti = %s
+                """, (lipa_sasa, deni_jipya, hali_mpya, muda_kamili, tarehe_leo, siku_leo, uid, r_sel))
+                conn.commit()
+                st.success(f"✅ Payment of {lipa_sasa:,.0f} recorded! New Status: **{hali_mpya}** | Time: **{muda_kamili}**")
+
+                sms_confirm = f"Habari {row['jina_mteja']}, malipo yako ya deni Tsh {lipa_sasa:,.0f}/= (Risiti {r_sel}) yamepokelewa {st.session_state.jina_duka} tarehe {muda_kamili}. Hali: {hali_mpya}. Deni lililobaki: Tsh {deni_jipya:,.0f}/=. Asante!"
+                st.text_area("📲 SMS to Send to Customer:", sms_confirm, height=90)
+                if row["simu_mteja"]:
+                    clean_phone = "".join(filter(str.isdigit, str(row["simu_mteja"])))
+                    if clean_phone.startswith("0"):
+                        clean_phone = "255" + clean_phone[1:]
+                    wa_url = f"https://wa.me{clean_phone}?text={urllib.parse.quote(sms_confirm)}"
+                    st.markdown(f"[👉 Click Here to Send Confirmation via WhatsApp to {row['jina_mteja']}]({wa_url})")
+
+    # --- MENU 6: SMS REMINDERS ---
     elif menu_idx == 5:
         st.header(T["menus"][5])
         df_w = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s AND deni_lililobaki > 0", (uid,))
@@ -385,57 +444,13 @@ else:
             st.info("No debtors to remind!")
         else:
             for _, r in df_w.iterrows():
-                st.text_area(f"To: {r['jina_mteja']} ({r['simu_mteja']})", f"Hello {r['jina_mteja']}, please clear your debt of {float(r['deni_lililobaki']):,.0f} before {r['tarehe_kulipa_deni']}. Thank you.", height=80)
+                msg = f"Habari {r['jina_mteja']}, tunakukumbusha kulipa deni lako la Tsh {float(r['deni_lililobaki']):,.0f}/= (Risiti {r['risiti']}) kabla ya {r['tarehe_kulipa_deni']}. Asante - {st.session_state.jina_duka}."
+                st.text_area(f"To: {r['jina_mteja']} ({r['simu_mteja']})", msg, height=80)
 
+    # --- MENU 7: DAILY EXPENSES ---
     elif menu_idx == 6:
         st.header(T["menus"][6])
         maelezo = st.text_input("Expense Description")
-        kiasi = st.number_input("Amount", min_value=0.0)
-        if st.button("💾 Save Expense", type="primary"):
+        kiasi = st.number_input("Amount Spent", min_value=0.0)
+        if st.button("💾 Save Daily Expense", type="primary"):
             vocha = f"EXP-{random.randint(100, 999)}"
-            cur.execute("INSERT INTO matumizi (user_id, vocha, siku, tarehe, maelezo, kiasi) VALUES (%s,%s,%s,%s,%s,%s)", (uid, vocha, siku_leo, tarehe_leo, maelezo, kiasi))
-            conn.commit()
-            st.success("Expense recorded!")
-
-    elif menu_idx == 7:
-        st.header(T["menus"][7])
-        df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s", (uid,))
-        df_e = soma_jedwali(cur, "SELECT * FROM matumizi WHERE user_id = %s", (uid,))
-        mauzo = float(df_m["jumla_bei"].astype(float).sum()) if not df_m.empty else 0.0
-        pesa = float(df_m["kiasi_kilicholipwa"].astype(float).sum()) if not df_m.empty else 0.0
-        madeni = float(df_m["deni_lililobaki"].astype(float).sum()) if not df_m.empty else 0.0
-        faida_g = float(df_m["faida_halisi"].astype(float).sum()) if not df_m.empty else 0.0
-        matumizi = float(df_e["kiasi"].astype(float).sum()) if not df_e.empty else 0.0
-        faida_h = hesabuFaidaKuu(faida_g, matumizi)
-
-        c1, c2, c3 = st.columns(3)
-        c1.metric("Total Sales", f"{mauzo:,.0f}")
-        c2.metric("Cash Collected", f"{pesa:,.0f}")
-        c3.metric("Customer Debts", f"{madeni:,.0f}")
-        st.divider()
-        st.write(f"**Gross Profit:** {faida_g:,.0f} | **Expenses:** -{matumizi:,.0f}")
-        if faida_h >= 0:
-            st.success(f"NET PROFIT = +{faida_h:,.0f}")
-        else:
-            st.error(f"NET LOSS = {faida_h:,.0f}")
-
-        if not df_m.empty:
-            st.download_button("📥 Download Full Sales & Profit Report (Excel)", data=badili_kuwa_excel(df_m), file_name="Jaguar_Sales_Profit.xlsx")
-
-    elif menu_idx == 8:
-        st.header(T["menus"][8])
-        df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id ASC", (uid,))
-        if df_m.empty:
-            st.info("Record at least 2 sales to unlock AI Market Predictions!")
-        else:
-            df_m["idadi"] = df_m["idadi"].astype(int)
-            df_m["jumla_bei"] = df_m["jumla_bei"].astype(float)
-            df_m["faida_halisi"] = df_m["faida_halisi"].astype(float)
-            st.subheader("🔥 Top Selling Products")
-            top_df = df_m.groupby("jina_bidhaa", as_index=False).agg({"idadi": "sum", "jumla_bei": "sum", "faida_halisi": "sum"}).sort_values(by="idadi", ascending=False)
-            st.bar_chart(top_df.set_index("jina_bidhaa")["idadi"])
-            st.dataframe(top_df, use_container_width=True)
-            st.divider()
-            st.subheader("🔮 Next 30 Days Market Forecast")
-            siku_z = max(df_m["tarehe"].nunique(), 1)
-            p1, p2, p3 = st.columns(3)
