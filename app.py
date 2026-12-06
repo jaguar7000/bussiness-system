@@ -566,9 +566,9 @@ else:
                cur.execute("SELECT COALESCE(MAX(id), 0) FROM stock")
                kodi = f"PRD-{uid}-{101 + cur.fetchone()[0]}"
 
-                cur.execute("INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock) VALUES (%s,%s,%s,%s,%s,%s)", (uid, kodi, jina.strip(), nunua, uza, idadi))
-                conn.commit()
-                st.success(f"Product {jina.strip()} ({kodi}) saved!")
+               cur.execute("INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock) VALUES (%s,%s,%s,%s,%s,%s)", (uid, kodi, jina.strip(), nunua, uza, idadi))
+               conn.commit()
+               st.success(f"Product {jina.strip()} ({kodi}) saved!")
 
     # --- MENU 3: VIEW STOCK ---
     elif menu_idx == 2:
