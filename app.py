@@ -105,7 +105,6 @@ def hesabuDeni(jumlaBei, kiasiKilicholipwa):
     return 0.0 if d <= 0 else float(d)
 def hesabuFaidaKuu(faidaGhafi, jumlaMatumizi): return float(faidaGhafi - jumlaMatumizi)
 
-
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = True
 
@@ -113,100 +112,109 @@ def onyesha_powered_by():
     st.markdown("""
     <style>
         @keyframes wakaZima {
-            0%, 100% { opacity: 1; text-shadow: 0 0 10px currentColor; }
-            50%      { opacity: 0.3; text-shadow: none; }
+            0%, 100% { opacity: 1; text-shadow: 0 0 8px currentColor; }
+            50%      { opacity: 0.35; text-shadow: none; }
         }
         .jgr-let {
             display: inline-block;
-            font-size: 16px;
+            font-size: 13px;
             font-weight: 900;
-            letter-spacing: 1.5px;
+            letter-spacing: 1px;
             animation: wakaZima 1.6s infinite ease-in-out;
         }
     </style>
-    <div style="display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:10px; background:#09090b; border:1px solid #f59e0b; position:relative; z-index:3;">
-        <span style="font-size:18px;">🐆</span>
-        <span style="font-size:11px; color:#cbd5e1; font-weight:700; letter-spacing:1px;">POWERED BY</span>
-        <span>
-            <span class="jgr-let" style="color:#FF3B30; animation-delay:0.0s;">J</span>
-            <span class="jgr-let" style="color:#FF9500; animation-delay:0.1s;">A</span>
-            <span class="jgr-let" style="color:#FFCC00; animation-delay:0.2s;">G</span>
-            <span class="jgr-let" style="color:#34C759; animation-delay:0.3s;">U</span>
-            <span class="jgr-let" style="color:#00C7BE; animation-delay:0.4s;">A</span>
-            <span class="jgr-let" style="color:#32ADE6; animation-delay:0.5s;">R</span>
-            <span style="display:inline-block; width:5px;"></span>
-            <span class="jgr-let" style="color:#007AFF; animation-delay:0.6s;">S</span>
-            <span class="jgr-let" style="color:#5856D6; animation-delay:0.7s;">Y</span>
-            <span class="jgr-let" style="color:#AF52DE; animation-delay:0.8s;">S</span>
-            <span class="jgr-let" style="color:#FF2D55; animation-delay:0.9s;">T</span>
-            <span class="jgr-let" style="color:#FFD60A; animation-delay:1.0s;">E</span>
-            <span class="jgr-let" style="color:#30D158; animation-delay:1.1s;">M</span>
-            <span style="display:inline-block; width:5px;"></span>
-            <span class="jgr-let" style="color:#38BDF8; animation-delay:1.2s;">T</span>
-            <span class="jgr-let" style="color:#F472B6; animation-delay:1.3s;">Z</span>
-        </span>
+    <div style="display:flex; align-items:center; gap:6px; padding:8px 10px; border-radius:10px; background:#000000; border:1px solid #f59e0b; margin-bottom:12px;">
+        <span style="font-size:16px;">🐆</span>
+        <div>
+            <div style="font-size:9px; color:#cbd5e1; font-weight:700; letter-spacing:1px;">POWERED BY</div>
+            <div>
+                <span class="jgr-let" style="color:#FF3B30; animation-delay:0.0s;">J</span>
+                <span class="jgr-let" style="color:#FF9500; animation-delay:0.1s;">A</span>
+                <span class="jgr-let" style="color:#FFCC00; animation-delay:0.2s;">G</span>
+                <span class="jgr-let" style="color:#34C759; animation-delay:0.3s;">U</span>
+                <span class="jgr-let" style="color:#00C7BE; animation-delay:0.4s;">A</span>
+                <span class="jgr-let" style="color:#32ADE6; animation-delay:0.5s;">R</span>
+                <span style="display:inline-block; width:4px;"></span>
+                <span class="jgr-let" style="color:#007AFF; animation-delay:0.6s;">S</span>
+                <span class="jgr-let" style="color:#5856D6; animation-delay:0.7s;">Y</span>
+                <span class="jgr-let" style="color:#AF52DE; animation-delay:0.8s;">S</span>
+                <span class="jgr-let" style="color:#FF2D55; animation-delay:0.9s;">T</span>
+                <span class="jgr-let" style="color:#FFD60A; animation-delay:1.0s;">E</span>
+                <span class="jgr-let" style="color:#30D158; animation-delay:1.1s;">M</span>
+                <span style="display:inline-block; width:4px;"></span>
+                <span class="jgr-let" style="color:#38BDF8; animation-delay:1.2s;">T</span>
+                <span class="jgr-let" style="color:#F472B6; animation-delay:1.3s;">Z</span>
+            </div>
+        </div>
     </div>
     """, unsafe_allow_html=True)
 
-main_bg = "linear-gradient(135deg, #000000 0%, #1f2937 55%, #4b5563 100%)" if st.session_state.dark_mode else "linear-gradient(135deg, #1f2937 0%, #9ca3af 50%, #f3f4f6 100%)"
-
-st.markdown(f"""
+st.markdown("""
 <style>
-    /* 1. Main Background */
-    .stApp {{
-        background: {main_bg} !important;
-    }}
+    /* 1. Main Background: Nyeusi Kamili */
+    .stApp {
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+    }
 
-    /* 2. Sidebar (Rangi 2 zenye mvuto) & Kitufe cha Logout chenye rangi ya menu */
-    [data-testid="stSidebar"] {{
+    /* 2. Sidebar (Upande wa Menu): Rangi 2 zenye mvuto + Logout */
+    [data-testid="stSidebar"] {
         background: linear-gradient(180deg, #0F172A 0%, #0F766E 100%) !important;
         border-right: 2px solid #F59E0B !important;
-    }}
-    [data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span, [data-testid="stSidebar"] div {{
+    }
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span, [data-testid="stSidebar"] div {
         color: #FFFFFF !important;
         font-weight: 500 !important;
-    }}
-    [data-testid="stSidebar"] button {{
+    }
+    [data-testid="stSidebar"] button {
         background: linear-gradient(135deg, #0F172A, #0F766E) !important;
         color: #FFFFFF !important;
         border: 1.5px solid #F59E0B !important;
         border-radius: 8px !important;
-    }}
+    }
 
-    /* 3. Karatasi ya Kujaza Taarifa: Katikati, Haifuniki Ukurasa Mzima, Background Nyeusi & Herufi Nyeupe */
-    [data-testid="stMainBlockContainer"] {{
-        max-width: 850px !important;
+    /* 3. Karatasi ya Kujaza Taarifa & Majedwali ya Taarifa Zilizojisave: Nyeusi Kamili */
+    [data-testid="stMainBlockContainer"] {
+        max-width: 860px !important;
         margin: 1.5rem auto !important;
-        background-color: #09090B !important;
+        background-color: #050505 !important;
         border: 1.5px solid #334155 !important;
         border-radius: 18px !important;
         padding: 2rem 2.2rem !important;
-        box-shadow: 0 15px 40px rgba(0,0,0,0.75) !important;
+        box-shadow: 0 15px 45px rgba(0,0,0,0.9) !important;
         position: relative !important;
         z-index: 2 !important;
-    }}
+    }
     [data-testid="stMainBlockContainer"] h1, 
     [data-testid="stMainBlockContainer"] h2, 
     [data-testid="stMainBlockContainer"] h3, 
     [data-testid="stMainBlockContainer"] p, 
     [data-testid="stMainBlockContainer"] label,
-    [data-testid="stMainBlockContainer"] span {{
+    [data-testid="stMainBlockContainer"] span {
         color: #FFFFFF !important;
-    }}
+    }
     [data-testid="stMainBlockContainer"] input, 
-    [data-testid="stMainBlockContainer"] textarea {{
-        background-color: #18181B !important;
+    [data-testid="stMainBlockContainer"] textarea {
+        background-color: #111113 !important;
         color: #FFFFFF !important;
-        border: 1px solid #52525B !important;
-    }}
-    /* Option ya Lugha iwe na rangi ya Kijivu */
-    div[data-baseweb="select"] > div {{
+        border: 1px solid #3F3F46 !important;
+    }
+    /* Majedwali (Dataframes) yawe Meusi pia */
+    [data-testid="stDataFrame"], [data-testid="stTable"] {
+        background-color: #09090B !important;
+        color: #FFFFFF !important;
+        border: 1px solid #27272A !important;
+        border-radius: 10px !important;
+    }
+    /* Option ya Lugha iwe Kijivu */
+    div[data-baseweb="select"] > div {
         background-color: #4B5563 !important;
         color: #FFFFFF !important;
         border: 1px solid #9CA3AF !important;
-    }}
+    }
 </style>
 """, unsafe_allow_html=True)
+
 
 LANG = {
     "English": {
@@ -298,15 +306,17 @@ if "user_id" not in st.session_state:
 
 
 # --- UPAU WA JUU: POWERED BY (KUSHOTO) & LANGUAGE/THEME (KULIA) ---
-hdr_l, hdr_r1, hdr_r2 = st.columns([3, 1.3, 1])
-with hdr_l:
+with st.sidebar:
     onyesha_powered_by()
+
+hdr_space, hdr_r1, hdr_r2 = st.columns([3, 1.3, 1])
 with hdr_r1:
     st.session_state.lang = st.selectbox("🌐 Language", list(LANG.keys()), index=list(LANG.keys()).index(st.session_state.lang), label_visibility="collapsed")
 with hdr_r2:
     st.session_state.dark_mode = st.toggle("🌙 Theme", value=st.session_state.dark_mode)
 
 T = LANG[st.session_state.lang]
+
 
 if st.session_state.user_id is None:
     st.caption(f"🕒 {muda_kamili} (EAT)")
@@ -392,14 +402,16 @@ else:
     duka_bg = st.session_state.jina_duka.upper()
     mstari_mrefu = (f"{duka_bg}  •  ") * 12
 
-    # --- BACKGROUND MARQUEE KOTE + JINA LA BIASHARA LINALOTEMBEA JUU YA FOMU ---
     st.markdown(f"""
     <style>
-        @keyframes tembeaKote {{
-            0%   {{ transform: translateX(0%); }}
-            100% {{ transform: translateX(-50%); }}
+        @keyframes tembeaNaRangiBg {{
+            0%   {{ transform: translateX(0%); color: rgba(250, 204, 21, 0.14); }}
+            25%  {{ color: rgba(56, 189, 248, 0.14); }}
+            50%  {{ color: rgba(74, 222, 128, 0.14); }}
+            75%  {{ color: rgba(244, 114, 182, 0.14); }}
+            100% {{ transform: translateX(-50%); color: rgba(251, 146, 60, 0.14); }}
         }}
-        @keyframes tembeaNaRangi {{
+        @keyframes tembeaBanner {{
             0%   {{ transform: translateX(100%); color: #FACC15; text-shadow: 0 0 10px #FACC15; }}
             25%  {{ color: #38BDF8; text-shadow: 0 0 10px #38BDF8; }}
             50%  {{ color: #4ADE80; text-shadow: 0 0 10px #4ADE80; }}
@@ -412,31 +424,31 @@ else:
             display: flex; flex-direction: column; justify-content: space-around;
         }}
         .bg-row {{
-            white-space: nowrap; font-size: 40px; font-weight: 900; letter-spacing: 6px;
-            color: rgba(255, 255, 255, 0.08);
-            animation: tembeaKote 26s linear infinite;
+            white-space: nowrap; font-size: 38px; font-weight: 900; letter-spacing: 6px;
+            animation: tembeaNaRangiBg 24s linear infinite;
         }}
         .form-top-banner {{
             overflow: hidden; white-space: nowrap;
-            background: #18181B; border: 1px solid #F59E0B; border-radius: 10px;
+            background: #09090B; border: 1px solid #F59E0B; border-radius: 10px;
             padding: 8px 0; margin-bottom: 16px;
         }}
         .form-top-text {{
             display: inline-block; font-size: 20px; font-weight: 900; letter-spacing: 2px;
-            animation: tembeaNaRangi 10s linear infinite;
+            animation: tembeaBanner 10s linear infinite;
         }}
     </style>
     <div class="bg-wall">
         <div class="bg-row">{mstari_mrefu}</div>
-        <div class="bg-row" style="animation-duration: 32s;">{mstari_mrefu}</div>
-        <div class="bg-row" style="animation-duration: 21s;">{mstari_mrefu}</div>
-        <div class="bg-row" style="animation-duration: 29s;">{mstari_mrefu}</div>
-        <div class="bg-row" style="animation-duration: 24s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 30s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 19s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 27s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 22s;">{mstari_mrefu}</div>
     </div>
     <div class="form-top-banner">
         <div class="form-top-text">🏪 {duka_bg} • {duka_bg}</div>
     </div>
     """, unsafe_allow_html=True)
+
 
     # --- SIDEBAR: JINA LA BIASHARA (SIO JAGUAR) + LOGOUT ---
     st.sidebar.markdown(f"<h2 style='color:#FACC15 !important; margin-bottom:0;'>🏪 {duka_bg}</h2>", unsafe_allow_html=True)
