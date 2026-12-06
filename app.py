@@ -12,7 +12,7 @@ from fpdf import FPDF
 
 st.set_page_config(page_title="Jaguar System TZ", page_icon="🐆", layout="wide")
 
-# --- 1. MIPANGILIO YA DATABASE & EMAIL OTP ---
+# --- 1. MIPANGILIO YA DATABASE & EMAIL OTP (KUPITIA SECRETS) ---
 DATABASE_URL = st.secrets["DATABASE_URL"]
 SENDER_EMAIL = st.secrets["SENDER_EMAIL"]
 SENDER_PASSWORD = st.secrets["SENDER_PASSWORD"]
@@ -105,6 +105,7 @@ def hesabuDeni(jumlaBei, kiasiKilicholipwa):
     return 0.0 if d <= 0 else float(d)
 def hesabuFaidaKuu(faidaGhafi, jumlaMatumizi): return float(faidaGhafi - jumlaMatumizi)
 
+
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = True
 
@@ -149,33 +150,35 @@ def onyesha_powered_by():
     </div>
     """, unsafe_allow_html=True)
 
-st.markdown("""
-<style>
-    /* 1. Main Background: Nyeusi Kamili */
-    .stApp {
-        background-color: #000000 !important;
-        color: #FFFFFF !important;
-    }
+main_bg = "#000000" if st.session_state.dark_mode else "linear-gradient(135deg, #111827 0%, #374151 50%, #9ca3af 100%)"
 
-    /* 2. Sidebar (Upande wa Menu): Rangi 2 zenye mvuto + Logout */
-    [data-testid="stSidebar"] {
+st.markdown(f"""
+<style>
+    /* 1. Main Background */
+    .stApp {{
+        background: {main_bg} !important;
+        color: #FFFFFF !important;
+    }}
+
+    /* 2. Sidebar (Rangi 2 zenye mvuto) & Kitufe cha Logout chenye rangi ya menu */
+    [data-testid="stSidebar"] {{
         background: linear-gradient(180deg, #0F172A 0%, #0F766E 100%) !important;
         border-right: 2px solid #F59E0B !important;
-    }
-    [data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span, [data-testid="stSidebar"] div {
+    }}
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span, [data-testid="stSidebar"] div {{
         color: #FFFFFF !important;
         font-weight: 500 !important;
-    }
-    [data-testid="stSidebar"] button {
+    }}
+    [data-testid="stSidebar"] button {{
         background: linear-gradient(135deg, #0F172A, #0F766E) !important;
         color: #FFFFFF !important;
         border: 1.5px solid #F59E0B !important;
         border-radius: 8px !important;
-    }
+    }}
 
-        /* 3. Karatasi ya Kujaza Taarifa & Visanduku Vyote: Background Nyeusi & Maandishi Meupe */
-    [data-testid="stMainBlockContainer"] {
-        max-width: 860px !important;
+    /* 3. Karatasi ya Kujaza Taarifa: Katikati, Haifuniki Page Nzima, Background Nyeusi & Herufi Nyeupe */
+    [data-testid="stMainBlockContainer"] {{
+        max-width: 850px !important;
         margin: 1.5rem auto !important;
         background-color: #050505 !important;
         border: 1.5px solid #334155 !important;
@@ -184,49 +187,46 @@ st.markdown("""
         box-shadow: 0 15px 45px rgba(0,0,0,0.95) !important;
         position: relative !important;
         z-index: 2 !important;
-    }
+    }}
     [data-testid="stMainBlockContainer"] h1, 
     [data-testid="stMainBlockContainer"] h2, 
     [data-testid="stMainBlockContainer"] h3, 
     [data-testid="stMainBlockContainer"] p, 
     [data-testid="stMainBlockContainer"] label,
-    [data-testid="stMainBlockContainer"] span {
+    [data-testid="stMainBlockContainer"] span {{
         color: #FFFFFF !important;
-    }
-    /* Visanduku vya kuandika & vyenye taarifa zilizojazwa: Background Nyeusi & Maandishi Meupe */
+    }}
+    /* Visanduku vyote viwe na Background Nyeusi na Maandishi Meupe */
     [data-testid="stMainBlockContainer"] input, 
     [data-testid="stMainBlockContainer"] textarea,
     [data-testid="stNumberInput"] input,
     [data-testid="stTextInput"] input,
-    [data-testid="stTextArea"] textarea {
+    [data-testid="stTextArea"] textarea {{
         background-color: #000000 !important;
         color: #FFFFFF !important;
         -webkit-text-fill-color: #FFFFFF !important;
         border: 1.5px solid #475569 !important;
         border-radius: 8px !important;
-    }
-    /* Visanduku vya taarifa (st.info, st.success, st.warning, st.error) viwe na background nyeusi */
-    [data-testid="stAlert"] {
+    }}
+    [data-testid="stAlert"] {{
         background-color: #000000 !important;
         color: #FFFFFF !important;
         border: 1.5px solid #F59E0B !important;
-    }
-    /* Majedwali (Dataframes) yawe Meusi pia */
-    [data-testid="stDataFrame"], [data-testid="stTable"] {
+    }}
+    [data-testid="stDataFrame"], [data-testid="stTable"] {{
         background-color: #000000 !important;
         color: #FFFFFF !important;
         border: 1px solid #334155 !important;
         border-radius: 10px !important;
-    }
-    /* Option ya Lugha iwe Kijivu */
-    div[data-baseweb="select"] > div {
+    }}
+    /* Option ya Lugha iwe na rangi ya Kijivu */
+    div[data-baseweb="select"] > div {{
         background-color: #4B5563 !important;
         color: #FFFFFF !important;
         border: 1px solid #9CA3AF !important;
-    }
+    }}
 </style>
 """, unsafe_allow_html=True)
-
 
 LANG = {
     "English": {
@@ -238,8 +238,7 @@ LANG = {
         "menus": [
             "1. Make a Sale & PDF Receipt", "2. Add Product to Stock", "3. View Stock & Excel Export",
             "4. Customers, Debts & Payment Logs", "5. Pay Customer Debt & Send SMS", "6. Debt Reminder SMS",
-            "7. Record Daily Expenses", "8. Daily Sales & Profit Report (Excel)", "9. AI Market Prediction & Signals",
-            "10. 👑 Owner Admin Dashboard"
+            "7. Record Daily Expenses", "8. Daily Sales & Profit Report (Excel)", "9. AI Market Prediction & Signals"
         ]
     },
     "Kiswahili": {
@@ -251,8 +250,7 @@ LANG = {
         "menus": [
             "1. Fanya Mauzo & Risiti ya PDF", "2. Ongeza Bidhaa Kwenye Stock", "3. Angalia Stock & Pakua Excel",
             "4. Wateja, Madeni & Muda wa Malipo", "5. Lipa Deni la Mteja & Tuma SMS", "6. SMS za Ukumbusho",
-            "7. Rekodi Matumizi ya Kila Siku", "8. Ripoti ya Mauzo ya Siku & Faida (Excel)", "9. Utabiri wa Soko & Dalili za Faida",
-            "10. 👑 Owner Admin Dashboard"
+            "7. Rekodi Matumizi ya Kila Siku", "8. Ripoti ya Mauzo ya Siku & Faida (Excel)", "9. Utabiri wa Soko & Dalili za Faida"
         ]
     },
     "हिन्दी (Hindi)": {
@@ -264,8 +262,7 @@ LANG = {
         "menus": [
             "1. बिक्री और PDF रसीद", "2. स्टॉक जोड़ें", "3. स्टॉक और Excel",
             "4. ग्राहक और उधार विवरण", "5. उधार चुकाएं और SMS", "6. उधार SMS",
-            "7. दैनिक खर्च दर्ज करें", "8. दैनिक बिक्री और लाभ रिपोर्ट", "9. AI बाजार भविष्यवाणी",
-            "10. 👑 एडमिन डैशबोर्ड"
+            "7. दैनिक खर्च दर्ज करें", "8. दैनिक बिक्री और लाभ रिपोर्ट", "9. AI बाजार भविष्यवाणी"
         ]
     },
     "العربية (Arabic)": {
@@ -277,8 +274,7 @@ LANG = {
         "menus": [
             "1. المبيعات وإيصال PDF", "2. إضافة منتج", "3. المخزون و Excel",
             "4. العملاء وسجل الدفعات", "5. سداد دين وإرسال SMS", "6. رسائل تذكير",
-            "7. المصروفات اليومية", "8. تقرير المبيعات اليومية والأرباح", "9. توقعات السوق والربح",
-            "10. 👑 لوحة تحكم الإدارة"
+            "7. المصروفات اليومية", "8. تقرير المبيعات اليومية والأرباح", "9. توقعات السوق والربح"
         ]
     },
     "中文 (Chinese)": {
@@ -290,8 +286,7 @@ LANG = {
         "menus": [
             "1. 销售与PDF小票", "2. 添加商品", "3. 库存与Excel导出",
             "4. 客户欠款与付款时间记录", "5. 客户还款与短信通知", "6. 催款短信",
-            "7. 记录每日支出", "8. 每日销售与盈亏报表", "9. AI市场与利润预测",
-            "10. 👑 管理员总控台"
+            "7. 记录每日支出", "8. 每日销售与盈亏报表", "9. AI市场与利润预测"
         ]
     },
     "Français (French)": {
@@ -303,8 +298,7 @@ LANG = {
         "menus": [
             "1. Vente & Reçu PDF", "2. Ajouter Produit", "3. Stock & Export Excel",
             "4. Clients, Dettes & Horodatage", "5. Payer Dette & Envoyer SMS", "6. SMS Rappel",
-            "7. Dépenses Quotidiennes", "8. Rapport Journalier & Profits", "9. Prédiction Marché IA",
-            "10. 👑 Tableau de Bord Admin"
+            "7. Dépenses Quotidiennes", "8. Rapport Journalier & Profits", "9. Prédiction Marché IA"
         ]
     }
 }
@@ -317,7 +311,6 @@ if "user_id" not in st.session_state:
     st.session_state.username = ""
 
 
-# --- UPAU WA JUU: POWERED BY (KUSHOTO) & LANGUAGE/THEME (KULIA) ---
 with st.sidebar:
     onyesha_powered_by()
 
@@ -328,7 +321,6 @@ with hdr_r2:
     st.session_state.dark_mode = st.toggle("🌙 Theme", value=st.session_state.dark_mode)
 
 T = LANG[st.session_state.lang]
-
 
 if st.session_state.user_id is None:
     st.caption(f"🕒 {muda_kamili} (EAT)")
@@ -418,11 +410,11 @@ else:
     st.markdown(f"""
     <style>
         @keyframes tembeaNaRangiBg {{
-            0%   {{ transform: translateX(0%); color: rgba(250, 204, 21, 0.14); }}
-            25%  {{ color: rgba(56, 189, 248, 0.14); }}
-            50%  {{ color: rgba(74, 222, 128, 0.14); }}
-            75%  {{ color: rgba(244, 114, 182, 0.14); }}
-            100% {{ transform: translateX(-50%); color: rgba(251, 146, 60, 0.14); }}
+            0%   {{ transform: translateX(0%); color: rgba(250, 204, 21, 0.16); }}
+            25%  {{ color: rgba(56, 189, 248, 0.16); }}
+            50%  {{ color: rgba(74, 222, 128, 0.16); }}
+            75%  {{ color: rgba(244, 114, 182, 0.16); }}
+            100% {{ transform: translateX(-50%); color: rgba(251, 146, 60, 0.16); }}
         }}
         @keyframes tembeaBanner {{
             0%   {{ transform: translateX(0%); color: #FACC15; text-shadow: 0 0 10px #FACC15; }}
@@ -430,6 +422,13 @@ else:
             50%  {{ color: #4ADE80; text-shadow: 0 0 10px #4ADE80; }}
             75%  {{ color: #F472B6; text-shadow: 0 0 10px #F472B6; }}
             100% {{ transform: translateX(-50%); color: #FB923C; text-shadow: 0 0 10px #FB923C; }}
+        }}
+        @keyframes blinkRangiDuka {{
+            0%   {{ color: #FACC15; opacity: 1; text-shadow: 0 0 10px #FACC15; }}
+            25%  {{ color: #38BDF8; opacity: 0.35; text-shadow: none; }}
+            50%  {{ color: #4ADE80; opacity: 1; text-shadow: 0 0 10px #4ADE80; }}
+            75%  {{ color: #F472B6; opacity: 0.35; text-shadow: none; }}
+            100% {{ color: #FB923C; opacity: 1; text-shadow: 0 0 10px #FB923C; }}
         }}
         .bg-wall {{
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
@@ -449,6 +448,10 @@ else:
             display: inline-block; font-size: 20px; font-weight: 900; letter-spacing: 2px;
             animation: tembeaBanner 18s linear infinite;
         }}
+        .shop-blink-title {{
+            font-size: 20px; font-weight: 900; letter-spacing: 1.2px; padding: 6px 2px;
+            animation: blinkRangiDuka 2.5s infinite ease-in-out;
+        }}
     </style>
     <div class="bg-wall">
         <div class="bg-row">{mstari_mrefu}</div>
@@ -462,62 +465,10 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown(f"""
-    <style>
-        @keyframes tembeaNaRangiBg {{
-            0%   {{ transform: translateX(0%); color: rgba(250, 204, 21, 0.14); }}
-            25%  {{ color: rgba(56, 189, 248, 0.14); }}
-            50%  {{ color: rgba(74, 222, 128, 0.14); }}
-            75%  {{ color: rgba(244, 114, 182, 0.14); }}
-            100% {{ transform: translateX(-50%); color: rgba(251, 146, 60, 0.14); }}
-        }}
-        @keyframes tembeaBanner {{
-            0%   {{ transform: translateX(100%); color: #FACC15; text-shadow: 0 0 10px #FACC15; }}
-            25%  {{ color: #38BDF8; text-shadow: 0 0 10px #38BDF8; }}
-            50%  {{ color: #4ADE80; text-shadow: 0 0 10px #4ADE80; }}
-            75%  {{ color: #F472B6; text-shadow: 0 0 10px #F472B6; }}
-            100% {{ transform: translateX(-100%); color: #FB923C; text-shadow: 0 0 10px #FB923C; }}
-        }}
-        .bg-wall {{
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            overflow: hidden; pointer-events: none; z-index: 0;
-            display: flex; flex-direction: column; justify-content: space-around;
-        }}
-        .bg-row {{
-            white-space: nowrap; font-size: 38px; font-weight: 900; letter-spacing: 6px;
-            animation: tembeaNaRangiBg 24s linear infinite;
-        }}
-        .form-top-banner {{
-            overflow: hidden; white-space: nowrap;
-            background: #09090B; border: 1px solid #F59E0B; border-radius: 10px;
-            padding: 8px 0; margin-bottom: 16px;
-        }}
-        .form-top-text {{
-            display: inline-block; font-size: 20px; font-weight: 900; letter-spacing: 2px;
-            animation: tembeaBanner 10s linear infinite;
-        }}
-    </style>
-    <div class="bg-wall">
-        <div class="bg-row">{mstari_mrefu}</div>
-        <div class="bg-row" style="animation-duration: 30s;">{mstari_mrefu}</div>
-        <div class="bg-row" style="animation-duration: 19s;">{mstari_mrefu}</div>
-        <div class="bg-row" style="animation-duration: 27s;">{mstari_mrefu}</div>
-        <div class="bg-row" style="animation-duration: 22s;">{mstari_mrefu}</div>
-    </div>
-    <div class="form-top-banner">
-        <div class="form-top-text"> mstari_juu = (f"🏪 {duka_bg}  •  ") * 10
-
-    </div>
-    """, unsafe_allow_html=True)
-
-
-    # --- SIDEBAR: JINA LA BIASHARA (SIO JAGUAR) + LOGOUT ---
-    st.sidebar.markdown(f"<h2 style='color:#FACC15 !important; margin-bottom:0;'>🏪 {duka_bg}</h2>", unsafe_allow_html=True)
+    st.sidebar.markdown(f"<div class='shop-blink-title'>🏪 {duka_bg}</div>", unsafe_allow_html=True)
     st.sidebar.caption(f"🕒 {muda_kamili}")
 
-    is_owner = (st.session_state.username.upper() == "JAGUAR_ADMIN")
-    visible_menus = T["menus"][:9]
-    menu_idx = st.sidebar.radio(f"{duka_bg} {T['menu_suf']}", range(len(visible_menus)), format_func=lambda i: visible_menus[i])
+    menu_idx = st.sidebar.radio(f"{duka_bg} {T['menu_suf']}", range(len(T["menus"])), format_func=lambda i: T["menus"][i])
 
     st.sidebar.divider()
     if st.sidebar.button(T["logout"], use_container_width=True):
@@ -615,6 +566,7 @@ else:
             st.dataframe(df, use_container_width=True, hide_index=True)
             st.error(f"TOTAL UNCOLLECTED DEBTS: {float(df['balance'].astype(float).sum()):,.0f}")
             st.download_button("📥 Download Customer Ledger (Excel)", data=badili_kuwa_excel(df), file_name="Customer_Ledger.xlsx")
+
 
     # --- MENU 5: PAY DEBT & SEND SMS ---
     elif menu_idx == 4:
@@ -749,17 +701,5 @@ else:
                 else:
                     st.info(f"🟡 PROFIT STABLE ({pct:+.1f}%)")
                 st.line_chart(df_m["faida_halisi"].reset_index(drop=True))
-
-    # --- MENU 10: OWNER ADMIN DASHBOARD ---
-    elif menu_idx == 9 and is_owner:
-        st.header("👑 Jaguar System TZ — Owner Admin Dashboard")
-        df_users = soma_jedwali(cur, "SELECT id, jina_duka AS Shop, email AS Email, username AS Username, tarehe_kujiunga AS Joined FROM watumiaji ORDER BY id DESC")
-        df_all_sales = soma_jedwali(cur, "SELECT COUNT(*) AS miamala, COALESCE(SUM(jumla_bei),0) AS jumla_mauzo FROM miamala")
-        a1, a2, a3 = st.columns(3)
-        a1.metric("Total Registered Shops", len(df_users))
-        a2.metric("Total Transactions", int(df_all_sales.iloc[0]["miamala"]))
-        a3.metric("Total Gross Volume", f"{float(df_all_sales.iloc[0]['jumla_mauzo']):,.0f}")
-        st.dataframe(df_users, use_container_width=True, hide_index=True)
-        st.download_button("📥 Export All Businesses (Excel)", data=badili_kuwa_excel(df_users), file_name="Jaguar_All_Shops.xlsx")
 
     conn.close()
