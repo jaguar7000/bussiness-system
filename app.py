@@ -208,11 +208,17 @@ st.markdown(f"""
         border: 1.5px solid #475569 !important;
         border-radius: 8px !important;
     }}
+        /* Ujumbe baada ya kujaza taarifa: Background Nyeusi & Maandishi ya Gold */
     [data-testid="stAlert"] {{
         background-color: #000000 !important;
-        color: #FFFFFF !important;
-        border: 1.5px solid #F59E0B !important;
+        border: 1.5px solid #FFD700 !important;
+        border-radius: 10px !important;
     }}
+    [data-testid="stAlert"] p, [data-testid="stAlert"] div, [data-testid="stAlert"] span {{
+        color: #FFD700 !important;
+        font-weight: 700 !important;
+    }}
+
     [data-testid="stDataFrame"], [data-testid="stTable"] {{
         background-color: #000000 !important;
         color: #FFFFFF !important;
@@ -465,7 +471,22 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
-    st.sidebar.markdown(f"<div class='shop-blink-title'>🏪 {duka_bg}</div>", unsafe_allow_html=True)
+    rangi_herufi = ["#FF3B30", "#FFD700", "#34C759", "#38BDF8", "#F472B6", "#FB923C", "#A855F7", "#2DD4BF"]
+    herufi_html = ""
+    for idx, ch in enumerate(duka_bg):
+        if ch == " ":
+            herufi_html += "<span style='display:inline-block; width:8px;'></span>"
+        else:
+            rangi = rangi_herufi[idx % len(rangi_herufi)]
+            delay = (idx % 10) * 0.12
+            herufi_html += f"<span style='display:inline-block; color:{rangi} !important; animation: wakaZima 1.5s infinite ease-in-out {delay}s; font-size:19px; font-weight:900; letter-spacing:1.5px;'>{ch}</span>"
+
+    st.sidebar.markdown(f"""
+    <div style="background-color:#000000; border:1.5px solid #FFD700; border-radius:10px; padding:10px 12px; margin-bottom:8px;">
+        <span style="font-size:20px; margin-right:6px;">🏪</span>{herufi_html}
+    </div>
+    """, unsafe_allow_html=True)
+
     st.sidebar.caption(f"🕒 {muda_kamili}")
 
     menu_idx = st.sidebar.radio(f"{duka_bg} {T['menu_suf']}", range(len(T["menus"])), format_func=lambda i: T["menus"][i])
