@@ -169,6 +169,11 @@ st.markdown(f"""
     [data-testid="stDecoration"] {{
         display: none !important;
     }}
+    /* Ondoa kitufe cha GitHub, Penseli (Edit) na Toolbar ya juu kulia */
+    [data-testid="stToolbar"], .stAppDeployButton, #MainMenu {{
+        display: none !important;
+        visibility: hidden !important;
+    }}
 
 
     /* 2. Sidebar (Rangi 2 zenye mvuto) & Kitufe cha Logout chenye rangi ya menu */
