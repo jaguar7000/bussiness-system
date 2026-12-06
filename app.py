@@ -2,6 +2,7 @@ import streamlit as st
 import psycopg2
 import pandas as pd
 import io
+import os
 import random
 import hashlib
 import smtplib
@@ -13,9 +14,10 @@ from fpdf import FPDF
 st.set_page_config(page_title="Jaguar System TZ", page_icon="🐆", layout="wide")
 
 # --- 1. MIPANGILIO YA DATABASE & EMAIL OTP (KUPITIA SECRETS) ---
-DATABASE_URL = st.secrets["DATABASE_URL"]
-SENDER_EMAIL = st.secrets["SENDER_EMAIL"]
-SENDER_PASSWORD = st.secrets["SENDER_PASSWORD"]
+DATABASE_URL = os.environ.get("DATABASE_URL") or st.secrets["DATABASE_URL"]
+SENDER_EMAIL = os.environ.get("SENDER_EMAIL") or st.secrets["SENDER_EMAIL"]
+SENDER_PASSWORD = os.environ.get("SENDER_PASSWORD") or st.secrets["SENDER_PASSWORD"]
+
 
 def pata_wakati_tz():
     tz_eat = timezone(timedelta(hours=3))
