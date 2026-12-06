@@ -5,7 +5,6 @@ import ctypes
 import os
 import random
 import hashlib
-import traceback
 from datetime import datetime
 
 # --- 1. INJINI YA MAHESABU (C++ MTANDAONI / PYTHON WINDOWS) ---
@@ -43,12 +42,11 @@ else:
         return float(faidaGhafi - jumlaMatumizi)
 
 # --- 2. UNGANISHA NA SUPABASE (POSTGRESQL) ---
-# WEKA LINK YAKO YA SUPABASE YENYE PASSWORD YAKO HAPA CHINI:
+# WEKA LINK YAKO YA SUPABASE YENYE PASSWORD YAKO NA PORT 6543 HAPA CHINI:
 DATABASE_URL = "postgresql://postgres.hccrencibaijkeaxxncs:biashara2026@aws-0-eu-west-1.pooler.supabase.com:5432/postgres"
 
 def get_conn():
     return psycopg2.connect(DATABASE_URL, connect_timeout=10)
-
 
 def soma_jedwali(cur, query, params=()):
     cur.execute(query, params)
@@ -98,23 +96,20 @@ if st.session_state.user_id is None:
             username_in = st.text_input("Username", key="login_user")
             password_in = st.text_input("Password", type="password", key="login_pass")
             if st.button("Ingia Kwenye Akaunti", type="primary", use_container_width=True):
-                try:
-                    conn = get_conn()
-                    cur = conn.cursor()
-                    cur.execute(
-                        "SELECT id, jina_duka FROM watumiaji WHERE username = %s AND password_hash = %s",
-                        (username_in.strip(), hash_password(password_in))
-                    )
-                    user_row = cur.fetchone()
-                    conn.close()
-                    if user_row:
-                        st.session_state.user_id = user_row[0]
-                        st.session_state.jina_duka = user_row[1]
-                        st.rerun()
-                    else:
-                        st.error("Username au Password si sahihi!")
-                except Exception as e:
-                    st.error(f"Tatizo la Kuingia: {e}")
+                conn = get_conn()
+                cur = conn.cursor()
+                cur.execute(
+                    "SELECT id, jina_duka FROM watumiaji WHERE username = %s AND password_hash = %s",
+                    (username_in.strip(), hash_password(password_in))
+                )
+                user_row = cur.fetchone()
+                conn.close()
+                if user_row:
+                    st.session_state.user_id = user_row[0]
+                    st.session_state.jina_duka = user_row[1]
+                    st.rerun()
+                else:
+                    st.error("Username au Password si sahihi!")
 
         with tab_signup:
             jina_duka_new = st.text_input("Jina la Biashara / Duka Lako")
@@ -167,58 +162,62 @@ else:
         st.session_state.jina_duka = ""
         st.rerun()
 
-    try:
-        conn = get_conn()
-        cur = conn.cursor()
+    conn = get_conn()
+    cur = conn.cursor()
 
-        # --- MENU 1: FANYA MAUZO ---
-        if menu == "1. Fanya Mauzo (Cash / Mkopo)":
-            st.header("🛒 Fanya Mauzo")
-            df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
-            if df_stock.empty:
-                st.info("Hakuna bidhaa kwenye stock yako. Ongeza bidhaa kwanza kwenye Menu 2!")
+    # --- MENU 1: FANYA MAUZO ---
+    if menu == "1. Fanya Mauzo (Cash / Mkopo)":
+        st.header("🛒 Fanya Mauzo")
+        df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
+        if df_stock.empty:
+            st.info("Hakuna bidhaa kwenye stock yako. Ongeza bidhaa kwanza kwenye Menu 2!")
+        else:
+            chaguo_bidhaa = st.selectbox("Chagua Bidhaa", df_stock["kodi"] + " - " + df_stock["jina"])
+            kodi_chaguliwa = chaguo_bidhaa.split(" - ")[0]
+            row = df_stock[df_stock["kodi"] == kodi_chaguliwa].iloc[0]
+
+            st.info(f"Bei ya Kuuzia: Tsh {float(row['bei_kuuzia']):,.0f}/= | Zilizopo Stoo: {row['idadi_stock']}")
+            idadi = st.number_input("Idadi unayouza", min_value=1, max_value=int(row["idadi_stock"]), step=1)
+            
+            jumla_bei = hesabuJumlaBei(float(row["bei_kuuzia"]), int(idadi))
+            faida = hesabuFaida(float(row["bei_kuuzia"]), float(row["bei_kununua"]), int(idadi))
+            st.subheader(f"Jumla ya Kulipa: Tsh {jumla_bei:,.0f}/=")
+
+            mteja = st.text_input("Jina la Mteja")
+            simu = st.text_input("Namba ya Simu (mfano 0712345678)")
+            aina = st.radio("Aina ya Malipo", ["Analipa Yote (Cash/Simu)", "Anakopa / Analipa Nusu"])
+
+            if aina == "Analipa Yote (Cash/Simu)":
+                lipwa = jumla_bei
+                tarehe_kulipa = "Hakuna"
             else:
-                chaguo_bidhaa = st.selectbox("Chagua Bidhaa", df_stock["kodi"] + " - " + df_stock["jina"])
-                kodi_chaguliwa = chaguo_bidhaa.split(" - ")[0]
-                row = df_stock[df_stock["kodi"] == kodi_chaguliwa].iloc[0]
+                lipwa = st.number_input("Kiasi alichotanguliza (Tsh)", min_value=0.0, max_value=jumla_bei)
+                tarehe_kulipa = st.text_input("Tarehe ya Kulipa Deni (mfano 30/12/2026)")
 
-                st.info(f"Bei ya Kuuzia: Tsh {float(row['bei_kuuzia']):,.0f}/= | Zilizopo Stoo: {row['idadi_stock']}")
-                idadi = st.number_input("Idadi unayouza", min_value=1, max_value=int(row["idadi_stock"]), step=1)
-                
-                jumla_bei = hesabuJumlaBei(float(row["bei_kuuzia"]), int(idadi))
-                faida = hesabuFaida(float(row["bei_kuuzia"]), float(row["bei_kununua"]), int(idadi))
-                st.subheader(f"Jumla ya Kulipa: Tsh {jumla_bei:,.0f}/=")
+            if st.button("✅ Kamilisha Mauzo", type="primary"):
+                deni = hesabuDeni(jumla_bei, lipwa)
+                hali = "HADAIWI" if deni == 0 else "ANADAIWA (BADO)"
+                cur.execute("SELECT COUNT(*) FROM miamala WHERE user_id = %s", (uid,))
+                risiti = f"INV-{1001 + cur.fetchone()[0]}"
 
-                mteja = st.text_input("Jina la Mteja")
-                simu = st.text_input("Namba ya Simu (mfano 0712345678)")
-                aina = st.radio("Aina ya Malipo", ["Analipa Yote (Cash/Simu)", "Anakopa / Analipa Nusu"])
+                cur.execute("""
+                    INSERT INTO miamala (user_id, risiti, siku, tarehe, jina_mteja, simu_mteja, jina_bidhaa, idadi, 
+                    jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+                """, (uid, risiti, siku_leo, tarehe_leo, mteja, simu, row["jina"], idadi, jumla_bei, faida, lipwa, deni, hali, tarehe_kulipa))
 
-                if aina == "Analipa Yote (Cash/Simu)":
-                    lipwa = jumla_bei
-                    tarehe_kulipa = "Hakuna"
-                else:
-                    lipwa = st.number_input("Kiasi alichotanguliza (Tsh)", min_value=0.0, max_value=jumla_bei)
-                    tarehe_kulipa = st.text_input("Tarehe ya Kulipa Deni (mfano 30/12/2026)")
+                cur.execute("UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s", (idadi, uid, kodi_chaguliwa))
+                conn.commit()
+                st.success(f"Mauzo yamekamilika! Risiti: {risiti}")
+                if deni > 0:
+                    st.warning(f"SMS KWA {simu}: Habari {mteja}, unadaiwa Tsh {deni:,.0f}/= kwa ununuzi wa {row['jina']}. Lipa kabla ya {tarehe_kulipa}.")
 
-                if st.button("✅ Kamilisha Mauzo", type="primary"):
-                    deni = hesabuDeni(jumla_bei, lipwa)
-                    hali = "HADAIWI" if deni == 0 else "ANADAIWA (BADO)"
-                    cur.execute("SELECT COUNT(*) FROM miamala WHERE user_id = %s", (uid,))
-                    risiti = f"INV-{1001 + cur.fetchone()[0]}"
-
-                    cur.execute("""
-                        INSERT INTO miamala (user_id, risiti, siku, tarehe, jina_mteja, simu_mteja, jina_bidhaa, idadi, 
-                        jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni)
-                        VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
-                    """, (uid, risiti, siku_leo, tarehe_leo, mteja, simu, row["jina"], idadi, jumla_bei, faida, lipwa, deni, hali, tarehe_kulipa))
-
-                    cur.execute("UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s", (idadi, uid, kodi_chaguliwa))
-                    conn.commit()
-                    st.success(f"Mauzo yamekamilika! Risiti: {risiti}")
-                    if deni > 0:
-                        st.warning(f"SMS KWA {simu}: Habari {mteja}, unadaiwa Tsh {deni:,.0f}/= kwa ununuzi wa {row['jina']}. Lipa kabla ya {tarehe_kulipa}.")
-
-        # --- MENU 2: ONGEZA BIDHAA ---
-        elif menu == "2. Ongeza Bidhaa Kwenye Stock":
-            st.header("📦 Ongeza Bidhaa Mpya")
-            jina = st.text_input("Jina la Bidhaa")
+    # --- MENU 2: ONGEZA BIDHAA ---
+    elif menu == "2. Ongeza Bidhaa Kwenye Stock":
+        st.header("📦 Ongeza Bidhaa Mpya")
+        jina = st.text_input("Jina la Bidhaa")
+        nunua = st.number_input("Bei ya Kununua (Tsh)", min_value=0.0)
+        uza = st.number_input("Bei ya Kuuzia (Tsh)", min_value=0.0)
+        idadi = st.number_input("Idadi Stoo", min_value=1, step=1)
+        if st.button("💾 Hifadhi Bidhaa", type="primary"):
+            if not jina:
