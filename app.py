@@ -396,7 +396,7 @@ else:
             df_m["jumla_bei"] = df_m["jumla_bei"].astype(float)
             df_m["faida_halisi"] = df_m["faida_halisi"].astype(float)
 
-                       st.subheader(T["top_prod"])
+            st.subheader(T["top_prod"])
             top_df = df_m.groupby("jina_bidhaa", as_index=False).agg({"idadi": "sum", "jumla_bei": "sum", "faida_halisi": "sum"}).sort_values(by="idadi", ascending=False)
             st.bar_chart(top_df.set_index("jina_bidhaa")["idadi"])
             st.dataframe(top_df.rename(columns={"jina_bidhaa": "Product", "idadi": "Units Sold", "faida_halisi": "Profit"}), use_container_width=True)
