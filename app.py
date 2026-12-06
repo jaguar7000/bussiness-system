@@ -385,7 +385,7 @@ else:
 
         # --- JINA LA BIASHARA LINALOTEMBEA KWENYE BACKGROUND (WATERMARK) ---
     
-        duka_bg = st.session_state.jina_duka.upper()
+    duka_bg = st.session_state.jina_duka.upper()
     mstari_mrefu = (f"{duka_bg}  •  ") * 12
 
     st.markdown(f"""
