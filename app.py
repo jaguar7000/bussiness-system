@@ -161,6 +161,15 @@ st.markdown(f"""
         background: {main_bg} !important;
         color: #FFFFFF !important;
     }}
+        /* Ondoa upau mweupe wa juu wa Streamlit */
+    [data-testid="stHeader"] {{
+        background-color: rgba(0, 0, 0, 0) !important;
+        color: #FFFFFF !important;
+    }}
+    [data-testid="stDecoration"] {{
+        display: none !important;
+    }}
+
 
     /* 2. Sidebar (Rangi 2 zenye mvuto) & Kitufe cha Logout chenye rangi ya menu */
     [data-testid="stSidebar"] {{
