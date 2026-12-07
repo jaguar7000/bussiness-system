@@ -13,11 +13,10 @@ from fpdf import FPDF
 
 st.set_page_config(page_title="Jaguar System TZ", page_icon="🐆", layout="wide")
 
-# --- 1. MIPANGILIO YA DATABASE & EMAIL OTP (KUPITIA SECRETS) ---
+# --- 1. MIPANGILIO YA DATABASE & EMAIL OTP ---
 DATABASE_URL = os.environ.get("DATABASE_URL") or st.secrets["DATABASE_URL"]
 SENDER_EMAIL = os.environ.get("SENDER_EMAIL") or st.secrets["SENDER_EMAIL"]
 SENDER_PASSWORD = os.environ.get("SENDER_PASSWORD") or st.secrets["SENDER_PASSWORD"]
-
 
 def pata_wakati_tz():
     tz_eat = timezone(timedelta(hours=3))
@@ -126,7 +125,7 @@ def onyesha_powered_by():
             animation: wakaZima 1.6s infinite ease-in-out;
         }
     </style>
-    <div style="display:flex; align-items:center; gap:6px; padding:8px 10px; border-radius:10px; background:#000000; border:1px solid #f59e0b; margin-bottom:12px;">
+    <div style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:10px; background:#000000; border:1px solid #f59e0b; margin-bottom:8px;">
         <span style="font-size:16px;">🐆</span>
         <div>
             <div style="font-size:9px; color:#cbd5e1; font-weight:700; letter-spacing:1px;">POWERED BY</div>
@@ -156,27 +155,17 @@ main_bg = "#000000" if st.session_state.dark_mode else "linear-gradient(135deg, 
 
 st.markdown(f"""
 <style>
-    /* 1. Main Background */
     .stApp {{
         background: {main_bg} !important;
         color: #FFFFFF !important;
     }}
-        /* Ondoa upau mweupe wa juu wa Streamlit */
     [data-testid="stHeader"] {{
         background-color: rgba(0, 0, 0, 0) !important;
-        color: #FFFFFF !important;
     }}
-    [data-testid="stDecoration"] {{
-        display: none !important;
-    }}
-    /* Ondoa kitufe cha GitHub, Penseli (Edit) na Toolbar ya juu kulia */
-    [data-testid="stToolbar"], .stAppDeployButton, #MainMenu {{
+    [data-testid="stDecoration"], [data-testid="stToolbar"], .stAppDeployButton, #MainMenu {{
         display: none !important;
         visibility: hidden !important;
     }}
-
-
-    /* 2. Sidebar (Rangi 2 zenye mvuto) & Kitufe cha Logout chenye rangi ya menu */
     [data-testid="stSidebar"] {{
         background: linear-gradient(180deg, #0F172A 0%, #0F766E 100%) !important;
         border-right: 2px solid #F59E0B !important;
@@ -191,15 +180,13 @@ st.markdown(f"""
         border: 1.5px solid #F59E0B !important;
         border-radius: 8px !important;
     }}
-
-    /* 3. Karatasi ya Kujaza Taarifa: Katikati, Haifuniki Page Nzima, Background Nyeusi & Herufi Nyeupe */
     [data-testid="stMainBlockContainer"] {{
-        max-width: 850px !important;
-        margin: 1.5rem auto !important;
+        max-width: 880px !important;
+        margin: 0.8rem auto !important;
         background-color: #050505 !important;
         border: 1.5px solid #334155 !important;
         border-radius: 18px !important;
-        padding: 2rem 2.2rem !important;
+        padding: 1.4rem 1.5rem !important;
         box-shadow: 0 15px 45px rgba(0,0,0,0.95) !important;
         position: relative !important;
         z-index: 2 !important;
@@ -212,7 +199,6 @@ st.markdown(f"""
     [data-testid="stMainBlockContainer"] span {{
         color: #FFFFFF !important;
     }}
-    /* Visanduku vyote viwe na Background Nyeusi na Maandishi Meupe */
     [data-testid="stMainBlockContainer"] input, 
     [data-testid="stMainBlockContainer"] textarea,
     [data-testid="stNumberInput"] input,
@@ -224,7 +210,6 @@ st.markdown(f"""
         border: 1.5px solid #475569 !important;
         border-radius: 8px !important;
     }}
-        /* Ujumbe baada ya kujaza taarifa: Background Nyeusi & Maandishi ya Gold */
     [data-testid="stAlert"] {{
         background-color: #000000 !important;
         border: 1.5px solid #FFD700 !important;
@@ -234,14 +219,12 @@ st.markdown(f"""
         color: #FFD700 !important;
         font-weight: 700 !important;
     }}
-
     [data-testid="stDataFrame"], [data-testid="stTable"] {{
         background-color: #000000 !important;
         color: #FFFFFF !important;
         border: 1px solid #334155 !important;
         border-radius: 10px !important;
     }}
-    /* Option ya Lugha iwe na rangi ya Kijivu */
     div[data-baseweb="select"] > div {{
         background-color: #4B5563 !important;
         color: #FFFFFF !important;
@@ -256,11 +239,11 @@ LANG = {
         "user": "Username", "pass": "Password", "login_btn": "Sign In",
         "shop_name": "Business / Shop Name", "email": "Email Address",
         "conf_pass": "Confirm Password", "signup_btn": "Create Account",
-        "logout": "🚪 Logout", "menu_suf": "NAVIGATION:",
+        "logout": "🚪 Logout", "menu_suf": "MENU:",
         "menus": [
-            "1. Make a Sale & PDF Receipt", "2. Add Product to Stock", "3. View Stock & Excel Export",
+            "1. Make a Sale & PDF Receipt", "2. Add / Restock Product", "3. Stock & Capital Valuation (Old vs New)",
             "4. Customers, Debts & Payment Logs", "5. Pay Customer Debt & Send SMS", "6. Debt Reminder SMS",
-            "7. Record Daily Expenses", "8. Daily Sales & Profit Report (Excel)", "9. AI Market Prediction & Signals"
+            "7. Record Daily Expenses", "8. Capital, Daily Profit & Product Cost Report", "9. AI Market Prediction & Signals"
         ]
     },
     "Kiswahili": {
@@ -268,11 +251,11 @@ LANG = {
         "user": "Username", "pass": "Password", "login_btn": "Ingia Kwenye Akaunti",
         "shop_name": "Jina la Biashara / Duka", "email": "Barua Pepe (Email)",
         "conf_pass": "Thibitisha Password", "signup_btn": "Fungua Akaunti",
-        "logout": "🚪 Toka (Logout)", "menu_suf": "MENU KUU:",
+        "logout": "🚪 Toka (Logout)", "menu_suf": "MENU:",
         "menus": [
-            "1. Fanya Mauzo & Risiti ya PDF", "2. Ongeza Bidhaa Kwenye Stock", "3. Angalia Stock & Pakua Excel",
+            "1. Fanya Mauzo & Risiti ya PDF", "2. Ongeza Bidhaa / Stock Mpya", "3. Mtaji & Stock (Ya Zamani vs Mpya)",
             "4. Wateja, Madeni & Muda wa Malipo", "5. Lipa Deni la Mteja & Tuma SMS", "6. SMS za Ukumbusho",
-            "7. Rekodi Matumizi ya Kila Siku", "8. Ripoti ya Mauzo ya Siku & Faida (Excel)", "9. Utabiri wa Soko & Dalili za Faida"
+            "7. Rekodi Matumizi ya Kila Siku", "8. Ripoti ya Mtaji, Faida & Gharama za Bidhaa", "9. Utabiri wa Soko & Dalili za Faida"
         ]
     },
     "हिन्दी (Hindi)": {
@@ -282,9 +265,9 @@ LANG = {
         "conf_pass": "पासवर्ड की पुष्टि करें", "signup_btn": "पंजीकृत करें",
         "logout": "🚪 लॉगआउट", "menu_suf": "मेनू:",
         "menus": [
-            "1. बिक्री और PDF रसीद", "2. स्टॉक जोड़ें", "3. स्टॉक और Excel",
+            "1. बिक्री और PDF रसीद", "2. नया स्टॉक जोड़ें", "3. पूंजी और स्टॉक (पुराना बनाम नया)",
             "4. ग्राहक और उधार विवरण", "5. उधार चुकाएं और SMS", "6. उधार SMS",
-            "7. दैनिक खर्च दर्ज करें", "8. दैनिक बिक्री और लाभ रिपोर्ट", "9. AI बाजार भविष्यवाणी"
+            "7. दैनिक खर्च दर्ज करें", "8. पूंजी, दैनिक लाभ और उत्पाद लागत रिपोर्ट", "9. AI बाजार भविष्यवाणी"
         ]
     },
     "العربية (Arabic)": {
@@ -294,9 +277,9 @@ LANG = {
         "conf_pass": "تأكيد كلمة المرور", "signup_btn": "تسجيل",
         "logout": "🚪 خروج", "menu_suf": "القائمة:",
         "menus": [
-            "1. المبيعات وإيصال PDF", "2. إضافة منتج", "3. المخزون و Excel",
+            "1. المبيعات وإيصال PDF", "2. إضافة أو تجديد المخزون", "3. رأس المال والمخزون (القديم والجديد)",
             "4. العملاء وسجل الدفعات", "5. سداد دين وإرسال SMS", "6. رسائل تذكير",
-            "7. المصروفات اليومية", "8. تقرير المبيعات اليومية والأرباح", "9. توقعات السوق والربح"
+            "7. المصروفات اليومية", "8. تقرير رأس المال والأرباح وتكلفة المنتجات", "9. توقعات السوق والربح"
         ]
     },
     "中文 (Chinese)": {
@@ -306,9 +289,9 @@ LANG = {
         "conf_pass": "确认密码", "signup_btn": "注册账号",
         "logout": "🚪 退出", "menu_suf": "菜单:",
         "menus": [
-            "1. 销售与PDF小票", "2. 添加商品", "3. 库存与Excel导出",
-            "4. 客户欠款与付款时间记录", "5. 客户还款与短信通知", "6. 催款短信",
-            "7. 记录每日支出", "8. 每日销售与盈亏报表", "9. AI市场与利润预测"
+            "1. 销售与PDF小票", "2. 添加新商品/补货", "3. 资本与库存对比(旧库存vs新库存)",
+            "4. 客户欠款与付款记录", "5. 客户还款与短信", "6. 催款短信",
+            "7. 记录每日支出", "8. 资本、每日利润与商品成本报表", "9. AI市场与利润预测"
         ]
     },
     "Français (French)": {
@@ -318,25 +301,19 @@ LANG = {
         "conf_pass": "Confirmer", "signup_btn": "Créer un compte",
         "logout": "🚪 Déconnexion", "menu_suf": "MENU :",
         "menus": [
-            "1. Vente & Reçu PDF", "2. Ajouter Produit", "3. Stock & Export Excel",
+            "1. Vente & Reçu PDF", "2. Ajouter / Réapprovisionner Stock", "3. Capital & Stock (Ancien vs Nouveau)",
             "4. Clients, Dettes & Horodatage", "5. Payer Dette & Envoyer SMS", "6. SMS Rappel",
-            "7. Dépenses Quotidiennes", "8. Rapport Journalier & Profits", "9. Prédiction Marché IA"
+            "7. Dépenses Quotidiennes", "8. Rapport Capital, Profits & Coûts Produits", "9. Prédiction Marché IA"
         ]
     }
 }
 
-siku_leo, tarehe_leo, muda_kamili = pata_wakati_tz()
-if "lang" not in st.session_state: st.session_state.lang = "English"
-if "user_id" not in st.session_state:
-    st.session_state.user_id = None
-    st.session_state.jina_duka = ""
-    st.session_state.username = ""
-
-
 with st.sidebar:
     onyesha_powered_by()
 
-hdr_space, hdr_r1, hdr_r2 = st.columns([3, 1.3, 1])
+hdr_l, hdr_r1, hdr_r2 = st.columns([2.5, 1.4, 1])
+with hdr_l:
+    onyesha_powered_by()
 with hdr_r1:
     st.session_state.lang = st.selectbox("🌐 Language", list(LANG.keys()), index=list(LANG.keys()).index(st.session_state.lang), label_visibility="collapsed")
 with hdr_r2:
@@ -445,13 +422,6 @@ else:
             75%  {{ color: #F472B6; text-shadow: 0 0 10px #F472B6; }}
             100% {{ transform: translateX(-50%); color: #FB923C; text-shadow: 0 0 10px #FB923C; }}
         }}
-        @keyframes blinkRangiDuka {{
-            0%   {{ color: #FACC15; opacity: 1; text-shadow: 0 0 10px #FACC15; }}
-            25%  {{ color: #38BDF8; opacity: 0.35; text-shadow: none; }}
-            50%  {{ color: #4ADE80; opacity: 1; text-shadow: 0 0 10px #4ADE80; }}
-            75%  {{ color: #F472B6; opacity: 0.35; text-shadow: none; }}
-            100% {{ color: #FB923C; opacity: 1; text-shadow: 0 0 10px #FB923C; }}
-        }}
         .bg-wall {{
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             overflow: hidden; pointer-events: none; z-index: 0;
@@ -464,15 +434,11 @@ else:
         .form-top-banner {{
             overflow: hidden; white-space: nowrap;
             background: #000000; border: 1.5px solid #F59E0B; border-radius: 10px;
-            padding: 10px 0; margin-bottom: 18px;
+            padding: 10px 0; margin-bottom: 12px;
         }}
         .form-top-text {{
             display: inline-block; font-size: 20px; font-weight: 900; letter-spacing: 2px;
             animation: tembeaBanner 18s linear infinite;
-        }}
-        .shop-blink-title {{
-            font-size: 20px; font-weight: 900; letter-spacing: 1.2px; padding: 6px 2px;
-            animation: blinkRangiDuka 2.5s infinite ease-in-out;
         }}
     </style>
     <div class="bg-wall">
@@ -487,28 +453,30 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
+    # Herufi za Rangi Zinazo-blink Kwenye Jina la Biashara (Sidebar)
     rangi_herufi = ["#FF3B30", "#FFD700", "#34C759", "#38BDF8", "#F472B6", "#FB923C", "#A855F7", "#2DD4BF"]
-    herufi_html = ""
-    for idx, ch in enumerate(duka_bg):
-        if ch == " ":
-            herufi_html += "<span style='display:inline-block; width:8px;'></span>"
-        else:
-            rangi = rangi_herufi[idx % len(rangi_herufi)]
-            delay = (idx % 10) * 0.12
-            herufi_html += f"<span style='display:inline-block; color:{rangi} !important; animation: wakaZima 1.5s infinite ease-in-out {delay}s; font-size:19px; font-weight:900; letter-spacing:1.5px;'>{ch}</span>"
-
-    st.sidebar.markdown(f"""
-    <div style="background-color:#000000; border:1.5px solid #FFD700; border-radius:10px; padding:10px 12px; margin-bottom:8px;">
-        <span style="font-size:20px; margin-right:6px;">🏪</span>{herufi_html}
-    </div>
-    """, unsafe_allow_html=True)
-
+    herufi_html = "".join(
+        "<span style='display:inline-block; width:8px;'></span>" if ch == " "
+        else f"<span style='display:inline-block; color:{rangi_herufi[i % len(rangi_herufi)]} !important; animation: wakaZima 1.5s infinite ease-in-out {(i % 10)*0.12}s; font-size:18px; font-weight:900; letter-spacing:1.2px;'>{ch}</span>"
+        for i, ch in enumerate(duka_bg)
+    )
+    st.sidebar.markdown(f"<div style='background:#000; border:1.5px solid #FFD700; border-radius:10px; padding:10px; margin-bottom:8px;'>🏪 {herufi_html}</div>", unsafe_allow_html=True)
     st.sidebar.caption(f"🕒 {muda_kamili}")
 
-    menu_idx = st.sidebar.radio(f"{duka_bg} {T['menu_suf']}", range(len(T["menus"])), format_func=lambda i: T["menus"][i])
+    # MENU INAYOONEKANA KWENYE SIMU NA KOMPYUTA (BILA DESKTOP MODE)
+    nav_c1, nav_c2 = st.columns([3.5, 1])
+    with nav_c1:
+        menu_idx = st.selectbox(f"📌 {duka_bg} {T['menu_suf']}", range(len(T["menus"])), format_func=lambda i: T["menus"][i])
+    with nav_c2:
+        st.write("")
+        if st.button(T["logout"], use_container_width=True):
+            st.session_state.user_id = None
+            st.session_state.jina_duka = ""
+            st.session_state.username = ""
+            st.rerun()
 
-    st.sidebar.divider()
-    if st.sidebar.button(T["logout"], use_container_width=True):
+    st.sidebar.info("💡 Unaweza kuchagua Menu 1–9 moja kwa moja juu ya ukurasa hata ukiwa kwenye simu!")
+    if st.sidebar.button(T["logout"], key="side_logout", use_container_width=True):
         st.session_state.user_id = None
         st.session_state.jina_duka = ""
         st.session_state.username = ""
@@ -551,7 +519,6 @@ else:
                     hali = "PAID" if deni == 0 else ("PARTIAL PAID" if lipwa > 0 else "UNPAID")
                     cur.execute("SELECT COALESCE(MAX(id), 0) FROM miamala")
                     risiti = f"INV-{uid}-{1001 + cur.fetchone()[0]}"
-
                     cur.execute("INSERT INTO miamala (user_id, risiti, siku, tarehe, muda, jina_mteja, simu_mteja, jina_bidhaa, idadi, jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)", (uid, risiti, siku_leo, tarehe_leo, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, faida, lipwa, deni, hali, tarehe_deni))
                     cur.execute("UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s", (idadi, uid, kodi_sel))
                     conn.commit()
@@ -564,36 +531,70 @@ else:
                     pdf_bytes = tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, lipwa, deni, hali)
                     st.download_button("📄 Download Receipt (PDF)", data=pdf_bytes, file_name=f"{risiti}.pdf", mime="application/pdf")
 
-    # --- MENU 2: ADD STOCK ---
+
+       # --- MENU 2: ADD NEW PRODUCT OR RESTOCK OLD PRODUCT ---
     elif menu_idx == 1:
         st.header(T["menus"][1])
-        jina = st.text_input("Product Name", placeholder="Andika jina la bidhaa...")
-        nunua_txt = st.text_input("Buying Price", placeholder="mfano: 25,000")
-        uza_txt = st.text_input("Selling Price", placeholder="mfano: 30,000")
-        idadi = st.number_input("Quantity", min_value=1, step=1)
-        if st.button("💾 Save Product", type="primary"):
-            nunua = soma_kiasi(nunua_txt)
-            uza = soma_kiasi(uza_txt)
-            if not jina.strip() or uza <= 0:
-                st.warning("Tafadhali jaza jina la bidhaa na bei sahihi!")
+        aina_stock = st.radio("Chagua Aina ya Stock:", ["🆕 Bidhaa Mpya Kabisa (New Product)", "🔄 Ongeza Mzigo Kwenye Bidhaa Iliyopo (Restock)"])
+
+        if aina_stock.startswith("🆕"):
+            jina = st.text_input("Product Name", placeholder="Andika jina la bidhaa mpya...")
+            nunua_txt = st.text_input("Buying Price (Unit Cost)", placeholder="mfano: 25,000")
+            uza_txt = st.text_input("Selling Price", placeholder="mfano: 30,000")
+            idadi = st.number_input("Initial Stock Quantity", min_value=1, step=1)
+            if st.button("💾 Save New Product & Capital", type="primary"):
+                nunua = soma_kiasi(nunua_txt)
+                uza = soma_kiasi(uza_txt)
+                if not jina.strip() or uza <= 0:
+                    st.warning("Tafadhali jaza jina la bidhaa na bei sahihi!")
+                else:
+                    cur.execute("SELECT COALESCE(MAX(id), 0) FROM stock")
+                    kodi = f"PRD-{uid}-{101 + cur.fetchone()[0]}"
+                    cur.execute("INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock, opening_stock, added_stock) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)", (uid, kodi, jina.strip(), nunua, uza, idadi, 0, idadi))
+                    conn.commit()
+                    st.success(f"Bidhaa {jina.strip()} ({kodi}) imehifadhiwa! Mtaji: Tsh {nunua * idadi:,.0f}/=")
+        else:
+            df_old = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s ORDER BY id", (uid,))
+            if df_old.empty:
+                st.info("Bado huna bidhaa za zamani. Chagua 'Bidhaa Mpya Kabisa' kwanza!")
             else:
-               cur.execute("SELECT COALESCE(MAX(id), 0) FROM stock")
-               kodi = f"PRD-{uid}-{101 + cur.fetchone()[0]}"
+                chaguo_old = st.selectbox("Chagua Bidhaa Iliyopo", df_old["kodi"] + " - " + df_old["jina"])
+                kodi_old = chaguo_old.split(" - ")[0]
+                r_old = df_old[df_old["kodi"] == kodi_old].iloc[0]
+                stock_zamani = int(r_old["idadi_stock"])
+                st.info(f"Stock ya Zamani Iliyobaki: **{stock_zamani}** | Bei ya Kununua: **Tsh {float(r_old['bei_kununua']):,.0f}**")
+                mzigo_mpya = st.number_input("Idadi ya Stock Mpya Unayoongeza", min_value=1, step=1)
+                bei_mpya_txt = st.text_input("Bei Mpya ya Kununua (acha tupu kama haijabadilika)", placeholder=f"{float(r_old['bei_kununua']):,.0f}")
+                if st.button("🔄 Hifadhi Stock Mpya", type="primary"):
+                    bei_mpya = soma_kiasi(bei_mpya_txt) if bei_mpya_txt.strip() else float(r_old["bei_kununua"])
+                    cur.execute("""
+                        UPDATE stock 
+                        SET opening_stock = %s,
+                            added_stock = %s,
+                            idadi_stock = idadi_stock + %s,
+                            bei_kununua = %s
+                        WHERE user_id = %s AND kodi = %s
+                    """, (stock_zamani, mzigo_mpya, mzigo_mpya, bei_mpya, uid, kodi_old))
+                    conn.commit()
+                    st.success(f"Stock imesasishwa! Ya Zamani: {stock_zamani} + Mpya: {mzigo_mpya} = Jumla Iliyopo: {stock_zamani + mzigo_mpya}")
 
-               cur.execute("INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock) VALUES (%s,%s,%s,%s,%s,%s)", (uid, kodi, jina.strip(), nunua, uza, idadi))
-               conn.commit()
-               st.success(f"Product {jina.strip()} ({kodi}) saved!")
-
-    # --- MENU 3: VIEW STOCK ---
+    # --- MENU 3: STOCK & CAPITAL VALUATION (OLD VS NEW) ---
     elif menu_idx == 2:
         st.header(T["menus"][2])
-        df = soma_jedwali(cur, "SELECT kodi AS Code, jina AS Product, bei_kununua AS Cost, bei_kuuzia AS Price, idadi_stock AS Stock FROM stock WHERE user_id = %s ORDER BY id", (uid,))
+        df = soma_jedwali(cur, "SELECT kodi AS Code, jina AS Product, bei_kununua AS Unit_Cost, bei_kuuzia AS Sell_Price, COALESCE(opening_stock, 0) AS Old_Stock, COALESCE(added_stock, 0) AS New_Stock, idadi_stock AS Current_Stock FROM stock WHERE user_id = %s ORDER BY id", (uid,))
         if df.empty:
             st.info("No products in stock yet.")
         else:
-            df["Status"] = df["stock"].apply(lambda x: "⚠️ LOW STOCK" if int(x) <= 5 else "✅ Available")
+            df["Capital_Value"] = df["unit_cost"].astype(float) * df["current_stock"].astype(int)
+            df["Expected_Profit"] = (df["sell_price"].astype(float) - df["unit_cost"].astype(float)) * df["current_stock"].astype(int)
+            df["Status"] = df["current_stock"].apply(lambda x: "⚠️ LOW STOCK" if int(x) <= 5 else "✅ Available")
+
+            c1, c2 = st.columns(2)
+            c1.metric("💰 Total Stock Capital (Mtaji)", f"Tsh {df['Capital_Value'].sum():,.0f}")
+            c2.metric("📈 Expected Profit from Stock", f"Tsh {df['Expected_Profit'].sum():,.0f}")
+
             st.dataframe(df, use_container_width=True, hide_index=True)
-            st.download_button("📥 Download Stock Report (Excel)", data=badili_kuwa_excel(df), file_name="Stock_Report.xlsx")
+            st.download_button("📥 Download Stock & Capital Report (Excel)", data=badili_kuwa_excel(df), file_name="Stock_Capital_Report.xlsx")
 
     # --- MENU 4: CUSTOMERS, DEBTS & TIMESTAMP LOGS ---
     elif menu_idx == 3:
@@ -605,7 +606,6 @@ else:
             st.dataframe(df, use_container_width=True, hide_index=True)
             st.error(f"TOTAL UNCOLLECTED DEBTS: {float(df['balance'].astype(float).sum()):,.0f}")
             st.download_button("📥 Download Customer Ledger (Excel)", data=badili_kuwa_excel(df), file_name="Customer_Ledger.xlsx")
-
 
     # --- MENU 5: PAY DEBT & SEND SMS ---
     elif menu_idx == 4:
@@ -636,6 +636,7 @@ else:
                     wa_link = tengeneza_link_whatsapp(row["simu_mteja"], sms_confirm)
                     if wa_link:
                         st.link_button(f"📲 Tuma Uthibitisho WhatsApp kwa {row['jina_mteja']}", wa_link)
+
 
     # --- MENU 6: SMS REMINDERS ---
     elif menu_idx == 5:
@@ -671,39 +672,53 @@ else:
         if not df_exp.empty:
             st.dataframe(df_exp, use_container_width=True, hide_index=True)
 
-    # --- MENU 8: DAILY SALES & PROFIT REPORT ---
+    # --- MENU 8: CAPITAL, DAILY PROFIT & PRODUCT COST REPORT ---
     elif menu_idx == 7:
         st.header(T["menus"][7])
         df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id DESC", (uid,))
         df_e = soma_jedwali(cur, "SELECT * FROM matumizi WHERE user_id = %s ORDER BY id DESC", (uid,))
+        df_s = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s", (uid,))
+
+        mtaji_stock_sasa = float((df_s["bei_kununua"].astype(float) * df_s["idadi_stock"].astype(int)).sum()) if not df_s.empty else 0.0
+        gharama_bidhaa_zilizouzwa = float((df_m["jumla_bei"].astype(float) - df_m["faida_halisi"].astype(float)).sum()) if not df_m.empty else 0.0
+        mtaji_wote_uliowekwa = mtaji_stock_sasa + gharama_bidhaa_zilizouzwa
+
         df_m_leo = df_m[df_m["tarehe"] == tarehe_leo] if not df_m.empty else pd.DataFrame()
         df_e_leo = df_e[df_e["tarehe"] == tarehe_leo] if not df_e.empty else pd.DataFrame()
+
         mauzo_leo = float(df_m_leo["jumla_bei"].astype(float).sum()) if not df_m_leo.empty else 0.0
-        pesa_leo = float(df_m_leo["kiasi_kilicholipwa"].astype(float).sum()) if not df_m_leo.empty else 0.0
+        gharama_bidhaa_leo = float((df_m_leo["jumla_bei"].astype(float) - df_m_leo["faida_halisi"].astype(float)).sum()) if not df_m_leo.empty else 0.0
         matumizi_leo = float(df_e_leo["kiasi"].astype(float).sum()) if not df_e_leo.empty else 0.0
         faida_leo = hesabuFaidaKuu(float(df_m_leo["faida_halisi"].astype(float).sum()) if not df_m_leo.empty else 0.0, matumizi_leo)
-        st.subheader(f"📅 Today's Summary ({siku_leo}, {tarehe_leo})")
+
+        st.subheader("💼 Capital & Today's Financial Overview")
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Total Invested Capital", f"Tsh {mtaji_wote_uliowekwa:,.0f}")
+        c2.metric("Current Stock Value", f"Tsh {mtaji_stock_sasa:,.0f}")
+        c3.metric("Sold Goods Cost (COGS)", f"Tsh {gharama_bidhaa_zilizouzwa:,.0f}")
+
         t1, t2, t3, t4 = st.columns(4)
         t1.metric("Today's Sales", f"{mauzo_leo:,.0f}")
-        t2.metric("Today's Cash In", f"{pesa_leo:,.0f}")
+        t2.metric("Today's Goods Cost", f"{gharama_bidhaa_leo:,.0f}")
         t3.metric("Today's Expenses", f"{matumizi_leo:,.0f}")
         t4.metric("Today's Net Profit", f"{faida_leo:,.0f}")
+
         st.divider()
+        st.subheader("📦 Daily Cost & Profit Per Product")
         if not df_m.empty:
+            df_m["idadi"] = df_m["idadi"].astype(int)
             df_m["jumla_bei"] = df_m["jumla_bei"].astype(float)
-            df_m["kiasi_kilicholipwa"] = df_m["kiasi_kilicholipwa"].astype(float)
             df_m["faida_halisi"] = df_m["faida_halisi"].astype(float)
-            daily_sales = df_m.groupby(["siku", "tarehe"], as_index=False).agg(Total_Sales=("jumla_bei", "sum"), Cash_Collected=("kiasi_kilicholipwa", "sum"), Gross_Profit=("faida_halisi", "sum"))
-            if not df_e.empty:
-                df_e["kiasi"] = df_e["kiasi"].astype(float)
-                daily_exp = df_e.groupby("tarehe", as_index=False).agg(Daily_Expenses=("kiasi", "sum"))
-                daily_report = pd.merge(daily_sales, daily_exp, on="tarehe", how="left").fillna(0)
-            else:
-                daily_report = daily_sales.copy()
-                daily_report["Daily_Expenses"] = 0.0
-            daily_report["Net_Profit"] = daily_report["Gross_Profit"] - daily_report["Daily_Expenses"]
-            st.dataframe(daily_report, use_container_width=True, hide_index=True)
-            st.download_button("📥 Download Daily Report (Excel)", data=badili_kuwa_excel(daily_report), file_name="Daily_Report.xlsx")
+            df_m["Product_Cost"] = df_m["jumla_bei"] - df_m["faida_halisi"]
+
+            prod_daily = df_m.groupby(["tarehe", "jina_bidhaa"], as_index=False).agg(
+                Qty_Sold=("idadi", "sum"),
+                Purchase_Cost=("Product_Cost", "sum"),
+                Total_Sales=("jumla_bei", "sum"),
+                Product_Profit=("faida_halisi", "sum")
+            )
+            st.dataframe(prod_daily, use_container_width=True, hide_index=True)
+            st.download_button("📥 Download Product Daily Cost & Profit (Excel)", data=badili_kuwa_excel(prod_daily), file_name="Product_Daily_Profit.xlsx")
 
     # --- MENU 9: AI MARKET PREDICTION ---
     elif menu_idx == 8:
