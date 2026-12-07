@@ -307,6 +307,7 @@ LANG = {
         ]
     }
 }
+siku_leo, tarehe_leo, muda_kamili = pata_wakati_tz()
 if "lang" not in st.session_state:
     st.session_state.lang = "English"
 if "user_id" not in st.session_state:
