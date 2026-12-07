@@ -307,6 +307,12 @@ LANG = {
         ]
     }
 }
+if "lang" not in st.session_state:
+    st.session_state.lang = "English"
+if "user_id" not in st.session_state:
+    st.session_state.user_id = None
+    st.session_state.jina_duka = ""
+    st.session_state.username = ""
 
 with st.sidebar:
     onyesha_powered_by()
