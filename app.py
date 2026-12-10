@@ -327,6 +327,7 @@ LANG = {
         "n7_sales": "Ventes prévues (7 jours)", "n30_sales": "Ventes prévues (30 jours)", "n30_prof": "Bénéfice prévu (30 jours)",
         "signals": "📈 Signaux de tendance des bénéfices"
     }
+    }
 }
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = True
