@@ -308,6 +308,7 @@ LANG = {
         "fcast": "🔮 Prévisions du marché sur 30 jours", "n7": "Ventes prévues (7 jours)", "n30": "Ventes prévues (30 jours)",
         "n30_p": "Bénéfice prévu (30 jours)", "sig": "📈 Signaux de tendance des bénéfices"
     }
+    }
 }
 if "lang" not in st.session_state:
     st.session_state.lang = "English"
