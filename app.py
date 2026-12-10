@@ -398,10 +398,6 @@ def pata_wakati_tz():
     return siku, tarehe, f"{siku}, {tarehe} | {T['time_lbl']} {saa}"
 
 siku_leo, tarehe_leo, muda_kamili = pata_wakati_tz()
-
-
-
-
 else:
     uid = st.session_state.user_id
     duka_bg = st.session_state.jina_duka.upper()
