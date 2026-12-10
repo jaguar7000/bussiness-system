@@ -356,22 +356,67 @@ def onyesha_powered_by():
 
 st.markdown("""
 <style>
-    .stApp { background-color: #000000 !important; color: #FFFFFF !important; }
-    [data-testid="stHeader"], [data-testid="stDecoration"], [data-testid="stToolbar"], .stAppDeployButton, #MainMenu { display: none !important; }
-    [data-testid="stSidebar"] { background-color: #050505 !important; border-right: 2px solid #F59E0B !important; }
-    [data-testid="stSidebar"] * { color: #FFFFFF !important; }
+        /* Main Background ibaki vile vile (kijivu/giza la gradient) */
+    .stApp { 
+        background: linear-gradient(135deg, #111827 0%, #1F2937 50%, #374151 100%) !important; 
+        color: #FFFFFF !important; 
+    }
+    [data-testid="stHeader"], [data-testid="stDecoration"], [data-testid="stToolbar"], .stAppDeployButton, #MainMenu { 
+        display: none !important; 
+    }
+    [data-testid="stSidebar"] { 
+        background-color: #050505 !important; 
+        border-right: 2px solid #F59E0B !important; 
+    }
+    [data-testid="stSidebar"] * { 
+        color: #FFFFFF !important; 
+    }
     .stButton > button, [data-testid="stSidebar"] button, [data-testid="stDownloadButton"] > button {
-        background-color: #000000 !important; color: #FFFFFF !important; border: 1.5px solid #F59E0B !important; border-radius: 8px !important; font-weight: 700 !important;
+        background-color: #000000 !important; 
+        color: #FFFFFF !important; 
+        border: 1.5px solid #F59E0B !important; 
+        border-radius: 8px !important; 
+        font-weight: 700 !important;
     }
+    /* Ukurasa wa katikati wenye details za mtu kujaza uwe BLACK (#000000) */
     [data-testid="stMainBlockContainer"] {
-        max-width: 880px !important; margin: 0.8rem auto !important; background-color: #000000 !important; border: 1.5px solid #334155 !important; border-radius: 18px !important; padding: 1.4rem 1.5rem !important;
+        max-width: 880px !important; 
+        margin: 0.8rem auto !important; 
+        background-color: #000000 !important; 
+        border: 1.5px solid #334155 !important; 
+        border-radius: 18px !important; 
+        padding: 1.4rem 1.5rem !important;
+        position: relative !important;
+        z-index: 2 !important;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9) !important;
     }
-    [data-testid="stMainBlockContainer"] * { color: #FFFFFF !important; }
-    input, textarea { background-color: #000000 !important; color: #FFFFFF !important; border: 1.5px solid #475569 !important; }
-    [data-testid="stAlert"] { background-color: #000000 !important; border: 1.5px solid #FFD700 !important; }
-    [data-testid="stAlert"] * { color: #FFD700 !important; }
-    [data-testid="stDataFrame"], [data-testid="stTable"], table { background-color: #000000 !important; color: #FFFFFF !important; }
-    div[data-baseweb="select"] > div { background-color: #111827 !important; color: #FFFFFF !important; border: 1px solid #F59E0B !important; }
+    [data-testid="stMainBlockContainer"] * { 
+        color: #FFFFFF !important; 
+    }
+    input, textarea { 
+        background-color: #000000 !important; 
+        color: #FFFFFF !important; 
+        border: 1.5px solid #475569 !important; 
+    }
+    /* Visanduku vya ujumbe (bei ya bidhaa & idadi iliyopo) viwe na background nyeusi */
+    [data-testid="stAlert"], [data-testid="stAlert"] > div { 
+        background-color: #000000 !important; 
+        border: 1.5px solid #FFD700 !important; 
+        border-radius: 10px !important;
+    }
+    [data-testid="stAlert"] p, [data-testid="stAlert"] span, [data-testid="stAlert"] div { 
+        color: #FFD700 !important; 
+        font-weight: 700 !important;
+    }
+    [data-testid="stDataFrame"], [data-testid="stTable"], table { 
+        background-color: #000000 !important; 
+        color: #FFFFFF !important; 
+    }
+    div[data-baseweb="select"] > div { 
+        background-color: #111827 !important; 
+        color: #FFFFFF !important; 
+        border: 1px solid #F59E0B !important; 
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -505,6 +550,38 @@ if st.session_state.user_id is None:
 if st.session_state.user_id is not None:
     uid = st.session_state.user_id
     duka_bg = st.session_state.jina_duka.upper()
+        mstari_mrefu = (f"{duka_bg}  •  ") * 12
+    st.markdown(f"""
+    <style>
+        @keyframes rangiBlurBg {{
+            0%   {{ transform: translateX(0%); color: #FACC15; }}
+            25%  {{ color: #38BDF8; }}
+            50%  {{ color: #4ADE80; }}
+            75%  {{ color: #F472B6; }}
+            100% {{ transform: translateX(-50%); color: #FB923C; }}
+        }}
+        .bg-wall {{
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            overflow: hidden; pointer-events: none; z-index: 0;
+            display: flex; flex-direction: column; justify-content: space-around;
+        }}
+        .bg-row {{
+            white-space: nowrap; font-size: 40px; font-weight: 900; letter-spacing: 6px;
+            opacity: 0.25;
+            filter: blur(2.5px);
+            -webkit-filter: blur(2.5px);
+            animation: rangiBlurBg 22s linear infinite;
+        }}
+    </style>
+    <div class="bg-wall">
+        <div class="bg-row">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 28s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 20s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 26s;">{mstari_mrefu}</div>
+        <div class="bg-row" style="animation-duration: 24s;">{mstari_mrefu}</div>
+    </div>
+    """, unsafe_allow_html=True)
+
     mstari_mrefu = (f"{duka_bg}  •  ") * 12
     mstari_juu = (f"🏪 {duka_bg}  •  ") * 10
 
@@ -576,8 +653,7 @@ if st.session_state.user_id is not None:
             st.session_state.auth_page = None
             st.rerun()
 
-    st.sidebar.info(T["nav_tip"])
-    if st.sidebar.button(T["logout"], key="side_logout", use_container_width=True):
+        if st.sidebar.button(T["logout"], key="side_logout", use_container_width=True):
         st.session_state.user_id = None
         st.session_state.jina_duka = ""
         st.session_state.username = ""
