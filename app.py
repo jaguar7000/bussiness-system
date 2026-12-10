@@ -412,11 +412,43 @@ st.markdown("""
         background-color: #000000 !important; 
         color: #FFFFFF !important; 
     }
-    div[data-baseweb="select"] > div { 
-        background-color: #111827 !important; 
-        color: #FFFFFF !important; 
-        border: 1px solid #F59E0B !important; 
+        /* Sanduku la dropdown (Language, Menu, Product) na kimshale chake viwe Black */
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="select"] > div > div,
+    [data-testid="stSelectbox"] div[role="button"] {
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+        border: 1.5px solid #F59E0B !important;
+        border-radius: 8px !important;
     }
+    /* Kimshale cha kushuka chini (Dropdown Arrow) kiwe cheupe/dhahabu kwenye black background */
+    div[data-baseweb="select"] svg,
+    [data-testid="stSelectbox"] svg {
+        background-color: #000000 !important;
+        fill: #FFD700 !important;
+        color: #FFD700 !important;
+        border-radius: 4px !important;
+    }
+    /* Orodha ikifunguka (Dropdown Menu list) nayo iwe Black */
+    ul[data-baseweb="menu"],
+    ul[data-baseweb="menu"] li {
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+    }
+    ul[data-baseweb="menu"] li:hover {
+        background-color: #1F2937 !important;
+        color: #FFD700 !important;
+    }
+    /* Vimishale vya kuongeza/kupunguza idadi (+ na - kwenye Quantity) viwe Black */
+    [data-testid="stNumberInput"] button {
+        background-color: #000000 !important;
+        color: #FFD700 !important;
+        border: 1px solid #F59E0B !important;
+    }
+    [data-testid="stNumberInput"] button svg {
+        fill: #FFD700 !important;
+    }
+
 </style>
 """, unsafe_allow_html=True)
 
