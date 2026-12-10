@@ -550,9 +550,9 @@ if st.session_state.user_id is None:
 if st.session_state.user_id is not None:
     uid = st.session_state.user_id
     duka_bg = st.session_state.jina_duka.upper()
-        mstari_mrefu = (f"{duka_bg}  •  ") * 12
+    mstari_mrefu = (f"{duka_bg}  •  ") * 12
     st.markdown(f"""
-    <style>
+        <style>
         @keyframes rangiBlurBg {{
             0%   {{ transform: translateX(0%); color: #FACC15; }}
             25%  {{ color: #38BDF8; }}
