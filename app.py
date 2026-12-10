@@ -328,9 +328,6 @@ LANG = {
         "signals": "📈 Signaux de tendance des bénéfices"
     }
 }
-
-
-
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = True
 if "lang" not in st.session_state:
