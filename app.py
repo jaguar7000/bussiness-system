@@ -654,11 +654,11 @@ if st.session_state.user_id is not None:
             st.rerun()
 
         if st.sidebar.button(T["logout"], key="side_logout", use_container_width=True):
-        st.session_state.user_id = None
-        st.session_state.jina_duka = ""
-        st.session_state.username = ""
-        st.session_state.auth_page = None
-        st.rerun()
+            st.session_state.user_id = None
+            st.session_state.jina_duka = ""
+            st.session_state.username = ""
+            st.session_state.auth_page = None
+            st.rerun()
 
     conn = get_conn()
     cur = conn.cursor()
