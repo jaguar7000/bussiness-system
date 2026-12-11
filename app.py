@@ -730,7 +730,7 @@ if st.session_state.user_id is not None:
                 if st.button(T["tour_next"], use_container_width=True):
                     st.session_state.tour_step += 1
                     st.rerun()
-                        else:
+                else:
                 if st.button(T["tour_done"], use_container_width=True):
                     st.session_state.show_tour = False
                     st.rerun()
