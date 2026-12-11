@@ -911,7 +911,7 @@ if st.session_state.user_id is not None:
             st.session_state.show_tour = True
             st.session_state.tour_step = 0
             st.rerun()
-        if st.button(T["logout"], key="side_out", use_container_width=True):
+        if st.button(T["logout"],   key="side_out",  use_container_width=True):
             st.session_state.user_id = None
             st.session_state.jina_duka = ""
             st.session_state.username = ""
@@ -950,7 +950,7 @@ if st.session_state.user_id is not None:
             st.session_state.tour_step = 0
             st.rerun()
     with mob_c4:
-        if st.button(T["logout"], key="mob_out", use_container_width=True):
+        if st.button(T["logout"],   key="mob_out",  use_container_width=True):
             st.session_state.user_id = None
             st.session_state.jina_duka = ""
             st.session_state.username = ""
