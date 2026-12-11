@@ -114,29 +114,29 @@ LANG = {
         "login_err": "Invalid Username or Password!", "fill_all": "Please fill in all fields!",
         "pass_err": "Passwords do not match!", "logout": "🚪 Logout", "menu_suf": "NAVIGATION MENU",
         "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "time_w": "Time",
-        "theme_lbl": "Theme", "themes": ["🌙 Dark Theme", "☀️ White Theme", "📱 Device Theme"],
-        "help_btn": "❓ Help & User Guide", "help_title": "📖 Jaguar System TZ - Complete User Guide",
-        "help_intro": "Welcome! Below is a complete guide on how every section of your business system works:",
+        "themes": ["🌙 Dark Theme", "☀️ White Theme", "📱 Device Theme"],
+        "help_btn": "❓ Help & Guide", "help_title": "📖 Jaguar System TZ - Complete User Guide",
+        "help_intro": "Below is a complete guide on how every button and menu works:",
         "help_items": [
-            ("1. Make a Sale & PDF Receipt", "Select a product from stock, enter quantity and customer details, choose Full or Partial payment, and generate a downloadable PDF receipt and WhatsApp SMS."),
-            ("2. Add / Restock Product", "Register brand-new products with buying/selling prices or add new stock to existing items (automatically calculates average unit cost)."),
-            ("3. Stock & Capital Valuation", "View your current inventory value, old vs. newly added stock, and expected profit."),
-            ("4. Customers, Debts & Payment Logs", "Track all customer transactions, paid amounts, and remaining balances, and export to Excel."),
-            ("5. Pay Customer Debt & Send SMS", "Record debt repayments from customers and send instant confirmation via SMS or WhatsApp."),
-            ("6. Debt Reminder SMS", "View all debtors with due dates and send one-click WhatsApp payment reminders."),
-            ("7. Record Daily Expenses", "Log daily shop expenses (rent, transport, electricity) so they are deducted from gross profit."),
-            ("8. Capital, Daily Profit & Cost Report", "See total invested capital, today's sales, cost of goods sold, expenses, and net profit."),
-            ("9. AI Market Prediction & Signals", "View top-selling products, 7-day and 30-day sales/profit forecasts, and profit trend signals.")
+            ("1. Make a Sale & PDF Receipt", "Select product, enter quantity & customer details, choose Full/Partial payment, and download PDF receipt or send WhatsApp SMS."),
+            ("2. Add / Restock Product", "Register new products with buying/selling prices or add new stock to existing products."),
+            ("3. Stock & Capital Valuation", "View inventory table with old vs. new stock, capital value, and expected profit."),
+            ("4. Customers, Debts & Payment Logs", "View customer ledger table with dates, paid amounts, and balances, and export to Excel."),
+            ("5. Pay Customer Debt & Send SMS", "Record debt repayments and send instant confirmation via SMS or WhatsApp."),
+            ("6. Debt Reminder SMS", "View debtors table with due dates and send WhatsApp reminders."),
+            ("7. Record Daily Expenses", "Log daily expenses with dates so they are deducted from gross profit."),
+            ("8. Capital, Daily Profit & Cost Report", "View complete financial summary table by date, capital, sales, costs, and net profit."),
+            ("9. AI Market Prediction & Signals", "View daily sales/profit table, top products chart, and 7-day / 30-day AI forecast.")
         ],
-        "tour_btn": "🧭 Restart Guiding Tour",
-        "tour_title": "🎉 Welcome to Jaguar System TZ! Quick Guiding Tour",
+        "tour_btn": "🧭 Guiding Tour",
+        "tour_title": "🎉 Guiding Tour - Button & Menu Pointers",
         "tour_steps": [
-            ("Step 1 of 4: Left Navigation Menu", "Use the left sidebar menu at any time to switch between Sales, Stock, Debts, Expenses, Reports, and AI Predictions."),
-            ("Step 2 of 4: Language & Theme (Top Right)", "At the top right corner, you can switch between 6 languages and choose Dark, White, or your Device's automatic theme."),
-            ("Step 3 of 4: Start by Adding Stock (Menu 2)", "Before making your first sale, open '2. Add / Restock Product' on the left to enter your shop products, buying prices, and selling prices."),
-            ("Step 4 of 4: Help & Logout (Bottom Left)", "Need assistance anytime? Click 'Help & User Guide' at the bottom left above the 'Logout' button. You are ready to begin!")
+            ("⬅️ POINTER 1: Navigation Menu (Left Side / Top Bar on Mobile)", "Look at the Menu Bar on the left (or top bar on mobile). Click any button 1–9 to open Sales, Stock, Debts, Expenses, Reports, or AI Predictions."),
+            ("↗️ POINTER 2: Language & Theme Switcher (Top Right Corner)", "Look at the top-right corner outside the main box. Use the dropdown arrows there to switch among 6 languages or change between Dark, White, and Device themes."),
+            ("⬇️ POINTER 3: Add Products First (Menu 2 Button)", "Click '2. Add / Restock Product' first to enter your shop items, buying cost, and selling price before making your first sale."),
+            ("↙️ POINTER 4: Help, Guiding Tour & Logout (Bottom Left / Top Bar)", "Look above the 'Logout' button on the left (or on the mobile bar) to open 'Help & Guide' or 'Guiding Tour' anytime you need instructions.")
         ],
-        "tour_next": "Next ➡️", "tour_prev": "⬅️ Back", "tour_done": "✅ Finish Tour & Start", "tour_skip": "Skip Tour",
+        "tour_next": "Next ➡️", "tour_prev": "⬅️ Back", "tour_done": "✅ Finish Tour", "tour_skip": "Close Tour",
         "send_otp": "📩 Send OTP", "otp_sent": "OTP Sent to your email!", "reset_btn": "✅ Reset Password",
         "menus": [
             "1. Make a Sale & PDF Receipt", "2. Add / Restock Product", "3. Stock & Capital Valuation (Old vs New)",
@@ -158,12 +158,12 @@ LANG = {
         "no_debt": "🎉 All customers have cleared their debts!", "sel_rec": "Select Customer Receipt",
         "rem_debt": "Remaining Debt", "pay_debt": "✅ Confirm Debt Payment & Generate SMS",
         "exp_desc": "Expense Description", "exp_amt": "Amount Spent", "save_exp": "💾 Save Daily Expense",
-        "rec_exp": "📋 Recent Daily Expenses", "cap_ov": "💼 Capital & Today's Financial Overview",
+        "rec_exp": "📋 Recent Daily Expenses", "cap_ov": "💼 Capital & Daily Financial Summary Table",
         "tot_cap": "Total Invested Capital", "cur_stk": "Current Stock Value", "cogs": "Sold Goods Cost (COGS)",
-        "td_sales": "Today's Sales", "td_cogs": "Today's Goods Cost", "td_exp": "Today's Expenses", "td_prof": "Today's Net Profit",
-        "d_prod": "📦 Daily Cost & Profit Per Product", "top_p": "🔥 Top Selling Products",
+        "td_sales": "Sales", "td_cogs": "Goods Cost", "td_exp": "Expenses", "td_prof": "Net Profit",
+        "d_prod": "📦 Daily Cost & Profit Per Product (Table)", "top_p": "🔥 Top Selling Products",
         "fcast": "🔮 Next 30 Days Market Forecast", "n7": "Next 7 Days Sales", "n30": "Next 30 Days Sales",
-        "n30_p": "Next 30 Days Profit", "sig": "📈 Profit Trend Signals"
+        "n30_p": "Next 30 Days Profit", "sig": "📈 Profit Trend Signals & Daily Records"
     },
     "Kiswahili": {
         "btn_reg": "📝 Jisajili (Mtumiaji Mpya)", "btn_log": "🔐 Ingia (Tayari una akaunti)",
@@ -173,30 +173,30 @@ LANG = {
         "login_err": "Username au Password si sahihi!", "fill_all": "Tafadhali jaza nafasi zote!",
         "pass_err": "Password hazifanani!", "logout": "🚪 Toka (Logout)", "menu_suf": "ORODHA YA MENU",
         "days": ["Jumatatu", "Jumanne", "Jumatano", "Alhamisi", "Ijumaa", "Jumamosi", "Jumapili"], "time_w": "Saa",
-        "theme_lbl": "Mwonekano (Theme)", "themes": ["🌙 Dark Theme (Giza)", "☀️ White Theme (Nyeupe)", "📱 Theme ya Kifaa (Device)"],
-        "help_btn": "❓ Msaada & Mwongozo (Help)", "help_title": "📖 Jaguar System TZ - Mwongozo Kamili wa Matumizi",
-        "help_intro": "Karibu! Hapa chini ni maelekezo ya kina ya jinsi kila sehemu ya mfumo wako inavyofanya kazi:",
+        "themes": ["🌙 Dark Theme (Giza)", "☀️ White Theme (Nyeupe)", "📱 Theme ya Kifaa (Device)"],
+        "help_btn": "❓ Msaada (Help)", "help_title": "📖 Jaguar System TZ - Mwongozo Kamili wa Matumizi",
+        "help_intro": "Hapa chini ni maelekezo ya kina ya kazi ya kila kitufe na kila menu:",
         "help_items": [
-            ("1. Fanya Mauzo & Risiti ya PDF", "Chagua bidhaa iliyopo kwenye stock, jaza idadi na taarifa za mteja, chagua malipo kamili au mkopo, kisha pakua risiti ya PDF au tuma ujumbe WhatsApp."),
-            ("2. Ongeza Bidhaa / Stock Mpya", "Sajili bidhaa mpya kabisa pamoja na bei ya kununua na kuuza, au ongeza mzigo mpya kwenye bidhaa zilizopo."),
-            ("3. Mtaji & Stock (Ya Zamani vs Mpya)", "Angalia thamani ya mzigo wako uliopo dukani, mzigo wa zamani dhidi ya mpya, na faida inayotarajiwa."),
-            ("4. Wateja, Madeni & Muda wa Malipo", "Fuatilia miamala yote ya wateja, kiasi walicholipa na madeni yaliyobaki, na pakua ripoti ya Excel."),
-            ("5. Lipa Deni la Mteja & Tuma SMS", "Pokea marejesho ya madeni kutoka kwa wateja wanaodaiwa na uwatumie risiti ya uthibitisho kwa SMS au WhatsApp."),
-            ("6. SMS za Ukumbusho", "Ona orodha ya wadaiwa wote na tarehe zao za kulipa, kisha uwatumie ujumbe wa ukumbusho WhatsApp kwa kubofya mara moja."),
-            ("7. Rekodi Matumizi ya Kila Siku", "Andika matumizi yote ya duka (kodi, nauli, umeme) ili yakatwe kwenye faida ghafi na kupata faida halisi."),
-            ("8. Ripoti ya Mtaji, Faida & Gharama", "Ona jumla ya mtaji uliowekwa, mauzo ya leo, gharama ya bidhaa zilizouzwa, matumizi, na faida halisi ya leo."),
-            ("9. Utabiri wa Soko & Dalili za Faida", "Ona bidhaa zinazouzika zaidi, utabiri wa mauzo na faida kwa siku 7 na 30 zijazo, na mwelekeo wa biashara.")
+            ("1. Fanya Mauzo & Risiti ya PDF", "Chagua bidhaa, jaza idadi na taarifa za mteja, chagua malipo kamili/mkopo, kisha pakua risiti ya PDF au tuma WhatsApp."),
+            ("2. Ongeza Bidhaa / Stock Mpya", "Sajili bidhaa mpya na bei zake, au ongeza mzigo mpya kwenye bidhaa zilizopo."),
+            ("3. Mtaji & Stock (Ya Zamani vs Mpya)", "Ona jedwali (table) la thamani ya mzigo uliopo, mzigo wa zamani dhidi ya mpya, na faida tarajiwa."),
+            ("4. Wateja, Madeni & Muda wa Malipo", "Ona jedwali la wateja wote, tarehe, kiasi walicholipa na madeni yaliyobaki, na pakua Excel."),
+            ("5. Lipa Deni la Mteja & Tuma SMS", "Pokea marejesho ya madeni na utume uthibitisho wa SMS au WhatsApp papo hapo."),
+            ("6. SMS za Ukumbusho", "Ona jedwali la wadaiwa wote na tarehe zao za kulipa, kisha utume ukumbusho WhatsApp."),
+            ("7. Rekodi Matumizi ya Kila Siku", "Andika matumizi ya duka na tarehe zake ili yakatwe kwenye faida."),
+            ("8. Ripoti ya Mtaji, Faida & Gharama", "Ona jedwali (table) kamili la mtaji, mauzo, gharama, matumizi na faida ya kila tarehe."),
+            ("9. Utabiri wa Soko & Dalili za Faida", "Ona jedwali la mauzo kwa tarehe, chati za bidhaa bora, na utabiri wa AI wa siku 7 na 30.")
         ],
-        "tour_btn": "🧭 Rudia Mwongozo wa Kwanza (Tour)",
-        "tour_title": "🎉 Karibu Jaguar System TZ! Mwongozo wa Haraka",
+        "tour_btn": "🧭 Guiding Tour",
+        "tour_title": "🎉 Mwongozo wa Mishale - Kazi za Kila Kitufe",
         "tour_steps": [
-            ("Hatua ya 1 kati ya 4: Menu Kuu Upande wa Kushoto", "Tumia orodha iliyopo upande wa kushoto muda wowote kubadili kati ya Mauzo, Stock, Madeni, Matumizi, Ripoti, na Utabiri wa AI."),
-            ("Hatua ya 2 kati ya 4: Lugha na Mwonekano (Juu Kulia)", "Upande wa juu kulia unaweza kubadili kati ya lugha 6 na kuchagua rangi ya mfumo (Dark, White, au Theme ya simu/kompyuta yako)."),
-            ("Hatua ya 3 kati ya 4: Anza kwa Kuweka Bidhaa (Menu 2)", "Kabla ya kufanya mauzo ya kwanza, fungua '2. Ongeza Bidhaa / Stock Mpya' kushoto ili kusajili bidhaa zako na bei zake."),
-            ("Hatua ya 4 kati ya 4: Msaada na Kutoka (Chini Kushoto)", "Ukikwama popote, bofya 'Msaada & Mwongozo (Help)' chini kushoto juu ya kitufe cha 'Toka (Logout)'. Sasa uko tayari!")
+            ("⬅️ MSHALE 1: Menu Kuu (Kushoto / Juu Kwenye Simu)", "Angalia orodha ya Menu 1–9 upande wa kushoto (au juu kwenye simu). Bofya kitufe chochote kufungua Mauzo, Stock, Madeni, Matumizi, au Ripoti."),
+            ("↗️ MSHALE 2: Lugha na Theme (Juu Kulia Nje ya Ukurasa)", "Angalia kona ya juu kulia. Tumia vimshale vya kuchagua kubadili kati ya lugha 6 au kubadili Dark, White, na Theme ya kifaa chako."),
+            ("⬇️ MSHALE 3: Anza na Menu 2 (Ongeza Bidhaa)", "Bofya '2. Ongeza Bidhaa / Stock Mpya' kwanza ili uweke bidhaa zako na bei zake kabla ya kuanza kuuza."),
+            ("↙️ MSHALE 4: Help, Guiding Tour & Logout (Chini Kushoto / Juu Kwenye Simu)", "Angalia juu ya kitufe cha 'Toka (Logout)' upande wa kushoto (au juu kwenye simu) kubofya 'Msaada (Help)' au 'Guiding Tour' muda wowote.")
         ],
-        "tour_next": "Mbele ➡️", "tour_prev": "⬅️ Nyuma", "tour_done": "✅ Maliza Mwongozo & Anza", "tour_skip": "Ruka Mwongozo",
-        "send_otp": "📩 Tuma OTP", "otp_sent": "Namba ya siri (OTP) imetumwa kwenye email yako!", "reset_btn": "✅ Badili Password",
+        "tour_next": "Mbele ➡️", "tour_prev": "⬅️ Nyuma", "tour_done": "✅ Maliza Mwongozo", "tour_skip": "Funga",
+        "send_otp": "📩 Tuma OTP", "otp_sent": "OTP imetumwa kwenye email yako!", "reset_btn": "✅ Badili Password",
         "menus": [
             "1. Fanya Mauzo & Risiti ya PDF", "2. Ongeza Bidhaa / Stock Mpya", "3. Mtaji & Stock (Ya Zamani vs Mpya)",
             "4. Wateja, Madeni & Muda wa Malipo", "5. Lipa Deni la Mteja & Tuma SMS", "6. SMS za Ukumbusho",
@@ -217,14 +217,14 @@ LANG = {
         "no_debt": "🎉 Wateja wote wamelipa madeni yao!", "sel_rec": "Chagua Risiti ya Mteja",
         "rem_debt": "Deni Lililobaki", "pay_debt": "✅ Thibitisha Malipo ya Deni & Tuma SMS",
         "exp_desc": "Maelezo ya Matumizi", "exp_amt": "Kiasi Kilichotumika", "save_exp": "💾 Hifadhi Matumizi ya Leo",
-        "rec_exp": "📋 Matumizi ya Hivi Karibuni", "cap_ov": "💼 Muhtasari wa Mtaji na Fedha za Leo",
+        "rec_exp": "📋 Matumizi ya Hivi Karibuni", "cap_ov": "💼 Jedwali la Mtaji na Fedha Kwa Tarehe",
         "tot_cap": "Mtaji Wote Uliowekwa", "cur_stk": "Thamani ya Stock Iliyopo", "cogs": "Gharama ya Bidhaa Zilizouzwa",
-        "td_sales": "Mauzo ya Leo", "td_cogs": "Gharama ya Bidhaa za Leo", "td_exp": "Matumizi ya Leo", "td_prof": "Faida Halisi ya Leo",
-        "d_prod": "📦 Gharama na Faida ya Kila Bidhaa Kwa Siku", "top_p": "🔥 Bidhaa Zinazouzika Zaidi",
+        "td_sales": "Mauzo", "td_cogs": "Gharama ya Bidhaa", "td_exp": "Matumizi", "td_prof": "Faida Halisi",
+        "d_prod": "📦 Jedwali la Gharama na Faida ya Kila Bidhaa Kwa Tarehe", "top_p": "🔥 Bidhaa Zinazouzika Zaidi",
         "fcast": "🔮 Utabiri wa Soko Kwa Siku 30 Zijazo", "n7": "Mauzo Siku 7 Zijazo", "n30": "Mauzo Siku 30 Zijazo",
-        "n30_p": "Faida Siku 30 Zijazo", "sig": "📈 Dalili za Mwelekeo wa Faida"
+        "n30_p": "Faida Siku 30 Zijazo", "sig": "📈 Dalili za Mwelekeo wa Faida & Rekodi za Kila Siku"
     },
-        "हिन्दी (Hindi)": {
+    "हिन्दी (Hindi)": {
         "btn_reg": "📝 नया खाता बनाएं (नया उपयोगकर्ता)", "btn_log": "🔐 लॉगिन (पहले से खाता है)",
         "reset_tab": "🔑 पासवर्ड रीसेट (OTP)", "user": "यूज़रनेम", "pass": "पासवर्ड", "login_btn": "लॉगिन करें",
         "shop_name": "दुकान का नाम", "email": "ईमेल", "conf_pass": "पासवर्ड की पुष्टि करें",
@@ -232,29 +232,29 @@ LANG = {
         "login_err": "अमान्य यूज़रनेम या पासवर्ड!", "fill_all": "कृपया सभी फ़ील्ड भरें!",
         "pass_err": "पासवर्ड मेल नहीं खाते!", "logout": "🚪 लॉगआउट", "menu_suf": "मुख्य मेनू",
         "days": ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"], "time_w": "समय",
-        "theme_lbl": "थीम", "themes": ["🌙 डार्क थीम", "☀️ व्हाइट थीम", "📱 डिवाइस थीम"],
+        "themes": ["🌙 डार्क थीम", "☀️ व्हाइट थीम", "📱 डिवाइस थीम"],
         "help_btn": "❓ सहायता और गाइड (Help)", "help_title": "📖 Jaguar System TZ - पूर्ण उपयोगकर्ता मार्गदर्शिका",
-        "help_intro": "स्वागत है! नीचे आपके व्यवसाय सिस्टम के प्रत्येक भाग के काम करने का तरीका दिया गया है:",
+        "help_intro": "नीचे प्रत्येक बटन और मेनू के काम करने का पूरा तरीका दिया गया है:",
         "help_items": [
-            ("1. बिक्री और PDF रसीद", "स्टॉक से उत्पाद चुनें, मात्रा और ग्राहक विवरण दर्ज करें, पूर्ण या आंशिक भुगतान चुनें, और PDF रसीद या WhatsApp संदेश भेजें।"),
+            ("1. बिक्री और PDF रसीद", "उत्पाद चुनें, मात्रा और ग्राहक विवरण दर्ज करें, पूर्ण/आंशिक भुगतान चुनें, और PDF रसीद या WhatsApp संदेश भेजें।"),
             ("2. नया स्टॉक जोड़ें", "खरीद और बिक्री मूल्य के साथ नए उत्पाद जोड़ें या मौजूदा उत्पादों में नया स्टॉक जोड़ें।"),
-            ("3. पूंजी और स्टॉक मूल्यांकन", "अपने वर्तमान स्टॉक का मूल्य, पुराना बनाम नया स्टॉक, और अपेक्षित लाभ देखें।"),
-            ("4. ग्राहक और उधार विवरण", "सभी ग्राहक लेनदेन, भुगतान की गई राशि और शेष उधार को ट्रैक करें और Excel में डाउनलोड करें।"),
-            ("5. उधार चुकाएं और SMS", "ग्राहकों से उधार भुगतान दर्ज करें और SMS या WhatsApp द्वारा तुरंत पुष्टि भेजें।"),
-            ("6. उधार SMS रिमाइंडर", "देय तिथियों के साथ सभी उधारकर्ताओं को देखें और एक क्लिक में WhatsApp रिमाइंडर भेजें।"),
-            ("7. दैनिक खर्च दर्ज करें", "दैनिक दुकान के खर्च (किराया, बिजली, परिवहन) दर्ज करें ताकि शुद्ध लाभ की गणना हो सके।"),
-            ("8. पूंजी, दैनिक लाभ और लागत रिपोर्ट", "कुल निवेशित पूंजी, आज की बिक्री, बेचे गए माल की लागत, खर्च और आज का शुद्ध लाभ देखें।"),
-            ("9. AI बाजार भविष्यवाणी", "सबसे अधिक बिकने वाले उत्पाद, 7 और 30 दिनों की बिक्री/लाभ का पूर्वानुमान और लाभ के संकेत देखें।")
+            ("3. पूंजी और स्टॉक मूल्यांकन", "पुराने बनाम नए स्टॉक, पूंजी मूल्य और अपेक्षित लाभ की तालिका देखें।"),
+            ("4. ग्राहक और उधार विवरण", "तिथियों, भुगतान की गई राशि और शेष उधार की ग्राहक खाता तालिका देखें और Excel में डाउनलोड करें।"),
+            ("5. उधार चुकाएं और SMS", "उधार भुगतान दर्ज करें और SMS या WhatsApp द्वारा तुरंत पुष्टि भेजें।"),
+            ("6. उधार SMS रिमाइंडर", "देय तिथियों के साथ उधारकर्ताओं की तालिका देखें और WhatsApp रिमाइंडर भेजें।"),
+            ("7. दैनिक खर्च दर्ज करें", "तिथियों के साथ दैनिक खर्च दर्ज करें ताकि उन्हें सकल लाभ से घटाया जा सके।"),
+            ("8. पूंजी, दैनिक लाभ और लागत रिपोर्ट", "तिथि के अनुसार पूरी वित्तीय सारांश तालिका, पूंजी, बिक्री, लागत और शुद्ध लाभ देखें।"),
+            ("9. AI बाजार भविष्यवाणी", "दैनिक बिक्री/लाभ तालिका, शीर्ष उत्पाद चार्ट और 7-दिन / 30-दिन का AI पूर्वानुमान देखें।")
         ],
-        "tour_btn": "🧭 गाइडिंग टूर फिर से शुरू करें",
-        "tour_title": "🎉 Jaguar System TZ में आपका स्वागत है! त्वरित गाइड",
+        "tour_btn": "🧭 गाइडिंग टूर",
+        "tour_title": "🎉 गाइडिंग टूर - बटन और मेनू संकेतक",
         "tour_steps": [
-            ("चरण 1/4: बायां नेविगेशन मेनू", "बिक्री, स्टॉक, उधार, खर्च, रिपोर्ट और AI भविष्यवाणी के बीच स्विच करने के लिए बाएं साइडबार मेनू का उपयोग करें।"),
-            ("चरण 2/4: भाषा और थीम (ऊपर दाएं)", "ऊपरी दाएं कोने में, आप 6 भाषाओं के बीच स्विच कर सकते हैं और डार्क, व्हाइट या डिवाइस थीम चुन सकते हैं।"),
-            ("चरण 3/4: स्टॉक जोड़ने से शुरुआत करें (मेनू 2)", "अपनी पहली बिक्री करने से पहले, अपने उत्पादों और कीमतों को दर्ज करने के लिए बाईं ओर '2. नया स्टॉक जोड़ें' खोलें।"),
-            ("चरण 4/4: सहायता और लॉगआउट (नीचे बाएं)", "किसी भी समय सहायता चाहिए? 'लॉगआउट' बटन के ठीक ऊपर नीचे बाईं ओर 'सहायता और गाइड' पर क्लिक करें।")
+            ("⬅️ संकेतक 1: नेविगेशन मेनू (बाएं / मोबाइल पर शीर्ष बार)", "बाईं ओर (या मोबाइल पर शीर्ष बार पर) मेनू बार देखें। बिक्री, स्टॉक, उधार, खर्च या रिपोर्ट खोलने के लिए किसी भी बटन 1–9 पर क्लिक करें।"),
+            ("↗️ संकेतक 2: भाषा और थीम स्विचर (ऊपरी दायां कोना)", "मुख्य बॉक्स के बाहर ऊपरी-दाएं कोने को देखें। 6 भाषाओं के बीच स्विच करने या डार्क, व्हाइट और डिवाइस थीम बदलने के लिए वहां दिए गए ड्रॉपडाउन तीरों का उपयोग करें।"),
+            ("⬇️ संकेतक 3: पहले उत्पाद जोड़ें (मेनू 2 बटन)", "अपनी पहली बिक्री करने से पहले अपनी दुकान के आइटम, खरीद लागत और बिक्री मूल्य दर्ज करने के लिए पहले '2. नया स्टॉक जोड़ें' पर क्लिक करें।"),
+            ("↙️ संकेतक 4: सहायता, गाइडिंग टूर और लॉगआउट (नीचे बाएं / शीर्ष बार)", "निर्देशों की आवश्यकता होने पर किसी भी समय 'सहायता और गाइड' या 'गाइडिंग टूर' खोलने के लिए बाईं ओर 'लॉगआउट' बटन के ऊपर (या मोबाइल बार पर) देखें।")
         ],
-        "tour_next": "आगे ➡️", "tour_prev": "⬅️ पीछे", "tour_done": "✅ टूर पूरा करें और शुरू करें", "tour_skip": "टूर छोड़ें",
+        "tour_next": "आगे ➡️", "tour_prev": "⬅️ पीछे", "tour_done": "✅ टूर पूरा करें", "tour_skip": "बंद करें",
         "send_otp": "📩 OTP भेजें", "otp_sent": "आपके ईमेल पर OTP भेज दिया गया है!", "reset_btn": "✅ पासवर्ड रीसेट करें",
         "menus": [
             "1. बिक्री और PDF रसीद", "2. नया स्टॉक जोड़ें", "3. पूंजी और स्टॉक (पुराना बनाम नया)",
@@ -276,12 +276,12 @@ LANG = {
         "no_debt": "🎉 सभी ग्राहकों ने अपना उधार चुका दिया है!", "sel_rec": "ग्राहक रसीद चुनें",
         "rem_debt": "शेष उधार", "pay_debt": "✅ उधार भुगतान की पुष्टि करें और SMS भेजें",
         "exp_desc": "खर्च का विवरण", "exp_amt": "खर्च की गई राशि", "save_exp": "💾 दैनिक खर्च सहेजें",
-        "rec_exp": "📋 हाल के दैनिक खर्च", "cap_ov": "💼 पूंजी और आज का वित्तीय विवरण",
+        "rec_exp": "📋 हाल के दैनिक खर्च", "cap_ov": "💼 पूंजी और दैनिक वित्तीय सारांश तालिका",
         "tot_cap": "कुल निवेशित पूंजी", "cur_stk": "वर्तमान स्टॉक मूल्य", "cogs": "बेचे गए माल की लागत (COGS)",
-        "td_sales": "आज की बिक्री", "td_cogs": "आज के माल की लागत", "td_exp": "आज का खर्च", "td_prof": "आज का शुद्ध लाभ",
-        "d_prod": "📦 प्रति उत्पाद दैनिक लागत और लाभ", "top_p": "🔥 सर्वाधिक बिकने वाले उत्पाद",
+        "td_sales": "बिक्री", "td_cogs": "माल की लागत", "td_exp": "खर्च", "td_prof": "शुद्ध लाभ",
+        "d_prod": "📦 प्रति उत्पाद दैनिक लागत और लाभ (तालिका)", "top_p": "🔥 सर्वाधिक बिकने वाले उत्पाद",
         "fcast": "🔮 अगले 30 दिनों का बाजार पूर्वानुमान", "n7": "अगले 7 दिनों की बिक्री", "n30": "अगले 30 दिनों की बिक्री",
-        "n30_p": "अगले 30 दिनों का लाभ", "sig": "📈 लाभ प्रवृत्ति संकेत"
+        "n30_p": "अगले 30 दिनों का लाभ", "sig": "📈 लाभ प्रवृत्ति संकेत और दैनिक रिकॉर्ड"
     },
     "العربية (Arabic)": {
         "btn_reg": "📝 إنشاء حساب (مستخدم جديد)", "btn_log": "🔐 تسجيل الدخول (لديك حساب بالفعل)",
@@ -291,29 +291,29 @@ LANG = {
         "login_err": "اسم المستخدم أو كلمة المرور غير صحيحة!", "fill_all": "يرجى ملء جميع الحقول!",
         "pass_err": "كلمات المرور غير متطابقة!", "logout": "🚪 خروج", "menu_suf": "القائمة الرئيسية",
         "days": ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"], "time_w": "الوقت",
-        "theme_lbl": "المظهر", "themes": ["🌙 المظهر الداكن", "☀️ المظهر الفاتح", "📱 مظهر الجهاز"],
-        "help_btn": "❓ المساعدة والدليل (Help)", "help_title": "📖 Jaguar System TZ - دليل المستخدم الكامل",
-        "help_intro": "مرحبًا بك! فيما يلي شرح كامل لكيفية عمل كل قسم في نظام عملك:",
+        "themes": ["🌙 المظهر الداكن", "☀️ المظهر الفاتح", "📱 مظهر الجهاز"],
+        "help_btn": "❓ المساعدة والدليل", "help_title": "📖 Jaguar System TZ - دليل المستخدم الكامل",
+        "help_intro": "فيما يلي شرح كامل لكيفية عمل كل زر وقائمة في النظام:",
         "help_items": [
-            ("1. المبيعات وإيصال PDF", "اختر منتجًا من المخزون، وأدخل الكمية وبيانات العميل، واختر الدفع الكامل أو الجزئي، وأنشئ إيصال PDF أو رسالة واتساب."),
+            ("1. المبيعات وإيصال PDF", "اختر المنتج، وأدخل الكمية وبيانات العميل، واختر الدفع الكامل أو الجزئي، وقم بتنزيل إيصال PDF أو إرسال رسالة واتساب."),
             ("2. إضافة أو تجديد المخزون", "سجّل منتجات جديدة بأسعار الشراء والبيع أو أضف مخزونًا جديدًا للمنتجات الحالية."),
-            ("3. رأس المال والمخزون", "اعرض قيمة مخزونك الحالي، والمخزون القديم مقابل الجديد، والربح المتوقع."),
-            ("4. العملاء وسجل الدفعات", "تتبع جميع معاملات العملاء والمبالغ المدفوعة والديون المتبقية وقم بتصديرها إلى Excel."),
-            ("5. سداد دين وإرسال SMS", "سجّل مدفوعات الديون من العملاء وأرسل تأكيدًا فوريًا عبر الرسائل القصيرة أو واتساب."),
-            ("6. رسائل تذكير الديون", "اعرض جميع المدينين وتواريخ الاستحقاق وأرسل تذكيرات الدفع عبر واتساب بنقرة واحدة."),
-            ("7. المصروفات اليومية", "سجّل مصروفات المتجر اليومية (الإيجار، الكهرباء، النقل) لخصمها من إجمالي الربح."),
-            ("8. تقرير رأس المال والأرباح والتكلفة", "اطلع على إجمالي رأس المال المستثمر ومبيعات اليوم وتكلفة البضائع والمصروفات وصافي الربح."),
-            ("9. توقعات السوق والربح بالذكاء الاصطناعي", "اعرض المنتجات الأكثر مبيعًا وتوقعات المبيعات والأرباح لـ 7 و30 يومًا القادمة.")
+            ("3. رأس المال والمخزون", "اعرض جدول المخزون بالكمية القديمة والجديدة وقيمة رأس المال والربح المتوقع."),
+            ("4. العملاء وسجل الدفعات", "اعرض جدول سجل العملاء بالتواريخ والمبالغ المدفوعة والديون المتبقية، وقم بالتصدير إلى Excel."),
+            ("5. سداد دين وإرسال SMS", "سجّل مدفوعات الديون وأرسل تأكيدًا فوريًا عبر الرسائل القصيرة أو واتساب."),
+            ("6. رسائل تذكير الديون", "اعرض جدول المدينين وتواريخ الاستحقاق وأرسل تذكيرات الدفع عبر واتساب."),
+            ("7. المصروفات اليومية", "سجّل المصروفات اليومية بالتواريخ ليتم خصمها من إجمالي الربح."),
+            ("8. تقرير رأس المال والأرباح والتكلفة", "اعرض جدول الملخص المالي الكامل حسب التاريخ ورأس المال والمبيعات والتكاليف وصافي الربح."),
+            ("9. توقعات السوق والربح", "اعرض جدول المبيعات والأرباح اليومية، ومخطط المنتجات الأكثر مبيعًا، وتوقعات 7 و30 يومًا.")
         ],
-        "tour_btn": "🧭 إعادة الجولة الإرشادية",
-        "tour_title": "🎉 مرحبًا بك في Jaguar System TZ! جولة سريعة",
+        "tour_btn": "🧭 الجولة الإرشادية",
+        "tour_title": "🎉 الجولة الإرشادية - مؤشرات الأزرار والقوائم",
         "tour_steps": [
-            ("الخطوة 1 من 4: قائمة التنقل اليسرى", "استخدم القائمة الجانبية اليسرى في أي وقت للتنقل بين المبيعات والمخزون والديون والمصروفات والتقارير."),
-            ("الخطوة 2 من 4: اللغة والمظهر (أعلى اليمين)", "في الزاوية العلوية اليمنى، يمكنك التبديل بين 6 لغات واختيار المظهر الداكن أو الفاتح أو مظهر جهازك."),
-            ("الخطوة 3 من 4: ابدأ بإضافة المخزون (القائمة 2)", "قبل إجراء أول عملية بيع، افتح '2. إضافة أو تجديد المخزون' على اليسار لإدخال منتجاتك وأسعارها."),
-            ("الخطوة 4 من 4: المساعدة والخروج (أسفل اليسار)", "هل تحتاج إلى مساعدة؟ انقر على 'المساعدة والدليل' في أسفل اليسار فوق زر 'خروج'. أنت جاهز للبدء!")
+            ("⬅️ المؤشر 1: قائمة التنقل (اليسار / الشريط العلوي على الهاتف)", "انظر إلى شريط القائمة على اليسار (أو الشريط العلوي على الهاتف). انقر فوق أي زر 1–9 لفتح المبيعات أو المخزون أو الديون أو المصروفات أو التقارير."),
+            ("↗️ المؤشر 2: مبدل اللغة والمظهر (الزاوية العلوية اليمنى)", "انظر إلى الزاوية العلوية اليمنى خارج الصندوق الرئيسي. استخدم الأسهم المنسدلة للتبديل بين 6 لغات أو التغيير بين المظهر الداكن والفاتح ومظهر الجهاز."),
+            ("⬇️ المؤشر 3: أضف المنتجات أولاً (زر القائمة 2)", "انقر فوق '2. إضافة أو تجديد المخزون' أولاً لإدخال منتجات متجرك وسعر الشراء وسعر البيع قبل إجراء أول عملية بيع."),
+            ("↙️ المؤشر 4: المساعدة والجولة والخروج (أسفل اليسار / الشريط العلوي)", "انظر فوق زر 'خروج' على اليسار (أو على شريط الهاتف) لفتح 'المساعدة والدليل' أو 'الجولة الإرشادية' في أي وقت تحتاج فيه إلى تعليمات.")
         ],
-        "tour_next": "التالي ➡️", "tour_prev": "⬅️ السابق", "tour_done": "✅ إنهاء الجولة والبدء", "tour_skip": "تخطي الجولة",
+        "tour_next": "التالي ➡️", "tour_prev": "⬅️ السابق", "tour_done": "✅ إنهاء الجولة", "tour_skip": "إغلاق",
         "send_otp": "📩 إرسال رمز OTP", "otp_sent": "تم إرسال الرمز إلى بريدك الإلكتروني!", "reset_btn": "✅ إعادة تعيين كلمة المرور",
         "menus": [
             "1. المبيعات وإيصال PDF", "2. إضافة أو تجديد المخزون", "3. رأس المال والمخزون (القديم والجديد)",
@@ -335,12 +335,12 @@ LANG = {
         "no_debt": "🎉 جميع العملاء سددوا ديونهم!", "sel_rec": "اختر إيصال العميل",
         "rem_debt": "الدين المتبقي", "pay_debt": "✅ تأكيد سداد الدين وإرسال SMS",
         "exp_desc": "وصف المصروف", "exp_amt": "المبلغ المنفق", "save_exp": "💾 حفظ المصروف اليومي",
-        "rec_exp": "📋 المصروفات اليومية الأخيرة", "cap_ov": "💼 نظرة عامة على رأس المال والمالية اليوم",
+        "rec_exp": "📋 المصروفات اليومية الأخيرة", "cap_ov": "💼 جدول الملخص المالي ورأس المال حسب التاريخ",
         "tot_cap": "إجمالي رأس المال المستثمر", "cur_stk": "قيمة المخزون الحالي", "cogs": "تكلفة البضائع المباعة",
-        "td_sales": "مبيعات اليوم", "td_cogs": "تكلفة بضائع اليوم", "td_exp": "مصروفات اليوم", "td_prof": "صافي ربح اليوم",
-        "d_prod": "📦 التكلفة والربح اليومي لكل منتج", "top_p": "🔥 المنتجات الأكثر مبيعًا",
+        "td_sales": "المبيعات", "td_cogs": "تكلفة البضائع", "td_exp": "المصروفات", "td_prof": "صافي الربح",
+        "d_prod": "📦 جدول التكلفة والربح اليومي لكل منتج", "top_p": "🔥 المنتجات الأكثر مبيعًا",
         "fcast": "🔮 توقعات السوق لـ 30 يومًا القادمة", "n7": "مبيعات 7 أيام القادمة", "n30": "مبيعات 30 يومًا القادمة",
-        "n30_p": "أرباح 30 يومًا القادمة", "sig": "📈 إشارات اتجاه الربح"
+        "n30_p": "أرباح 30 يومًا القادمة", "sig": "📈 إشارات اتجاه الربح والسجلات اليومية"
     },
     "中文 (Chinese)": {
         "btn_reg": "📝 注册（新用户）", "btn_log": "🔐 登录（已有账号）",
@@ -350,29 +350,29 @@ LANG = {
         "login_err": "用户名或密码错误！", "fill_all": "请填写所有字段！",
         "pass_err": "两次输入的密码不一致！", "logout": "🚪 退出登录", "menu_suf": "功能菜单",
         "days": ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"], "time_w": "时间",
-        "theme_lbl": "主题", "themes": ["🌙 深色主题", "☀️ 浅色主题", "📱 跟随设备主题"],
-        "help_btn": "❓ 帮助与使用指南", "help_title": "📖 Jaguar System TZ - 完整使用指南",
-        "help_intro": "欢迎使用！以下是本商业系统各个功能模块的详细说明：",
+        "themes": ["🌙 深色主题", "☀️ 浅色主题", "📱 跟随设备主题"],
+        "help_btn": "❓ 帮助与指南", "help_title": "📖 Jaguar System TZ - 完整使用指南",
+        "help_intro": "以下是每个按钮和菜单功能的完整说明：",
         "help_items": [
-            ("1. 销售与PDF小票", "从库存中选择商品，输入数量和客户信息，选择全额或部分付款，生成可下载的PDF小票和WhatsApp通知。"),
-            ("2. 添加新商品/补货", "录入全新商品的进价和售价，或为现有商品补充新库存（自动计算平均成本）。"),
-            ("3. 资本与库存评估", "查看当前库存总价值、旧库存与新补货对比以及预期利润。"),
-            ("4. 客户欠款与付款记录", "追踪所有客户交易、已付金额和剩余欠款，并支持导出Excel报表。"),
-            ("5. 客户还款与短信", "记录客户还款金额，并通过短信或WhatsApp发送即时收款确认。"),
-            ("6. 催款短信提醒", "查看所有欠款客户及还款日期，一键发送WhatsApp催款提醒。"),
-            ("7. 记录每日支出", "记录店铺日常开支（房租、水电、运费等），自动从毛利润中扣除。"),
-            ("8. 资本、每日利润与成本报表", "查看总投入资本、今日销售额、已售商品成本、今日支出及净利润。"),
-            ("9. AI市场与利润预测", "查看热销商品排行、未来7天和30天销售额与利润预测以及趋势信号。")
+            ("1. 销售与PDF小票", "选择商品，输入数量和客户信息，选择全额或部分付款，下载PDF小票或发送WhatsApp短信。"),
+            ("2. 添加新商品/补货", "录入新商品的进价和售价，或为现有商品补充新库存。"),
+            ("3. 资本与库存评估", "查看新旧库存对比、资本价值和预期利润表格。"),
+            ("4. 客户欠款与付款记录", "查看包含日期、已付金额和余额的客户账目表格，并导出为Excel。"),
+            ("5. 客户还款与短信", "记录客户还款并立即通过短信或WhatsApp发送确认。"),
+            ("6. 催款短信提醒", "查看包含还款日期的欠款人表格并发送WhatsApp提醒。"),
+            ("7. 记录每日支出", "记录带日期的每日开支，以便从毛利润中扣除。"),
+            ("8. 资本、每日利润与成本报表", "按日期查看完整的财务汇总表、资本、销售额、成本和净利润。"),
+            ("9. AI市场与利润预测", "查看每日销售/利润表、热销商品图表以及7天/30天AI预测。")
         ],
-        "tour_btn": "🧭 重新开始新手引导",
-        "tour_title": "🎉 欢迎使用 Jaguar System TZ！快速操作引导",
+        "tour_btn": "🧭 新手引导",
+        "tour_title": "🎉 新手引导 - 按钮与菜单指示",
         "tour_steps": [
-            ("第 1/4 步：左侧导航菜单", "随时使用左侧边栏菜单在销售、库存、欠款、支出、报表和AI预测之间切换。"),
-            ("第 2/4 步：语言与主题（右上角）", "在页面右上角，您可以切换6种语言，并选择深色、浅色或跟随设备的主题。"),
-            ("第 3/4 步：从添加库存开始（菜单 2）", "在进行第一笔销售前，请先点击左侧“2. 添加新商品/补货”录入您的商品和价格。"),
-            ("第 4/4 步：帮助与退出（左下角）", "随时需要帮助？点击左下角“退出登录”按钮上方的“帮助与使用指南”。现在开始吧！")
+            ("⬅️ 指示 1：导航菜单（左侧 / 手机顶部栏）", "请看左侧（或手机顶部）的菜单栏。点击任意按钮 1–9 即可打开销售、库存、欠款、支出或报表。"),
+            ("↗️ 指示 2：语言与主题切换（右上角）", "请看主框外部的右上角。使用下拉箭头在6种语言之间切换，或更改深色、浅色和设备主题。"),
+            ("⬇️ 指示 3：先添加商品（菜单 2 按钮）", "在进行第一笔销售前，请先点击“2. 添加新商品/补货”录入您的商品、进价和售价。"),
+            ("↙️ 指示 4：帮助、引导与退出（左下角 / 顶部栏）", "随时需要帮助时，请看左侧“退出登录”按钮上方（或手机顶部栏）点击“帮助与指南”或“新手引导”。")
         ],
-        "tour_next": "下一步 ➡️", "tour_prev": "⬅️ 上一步", "tour_done": "✅ 完成引导并开始", "tour_skip": "跳过引导",
+        "tour_next": "下一步 ➡️", "tour_prev": "⬅️ 上一步", "tour_done": "✅ 完成引导", "tour_skip": "关闭",
         "send_otp": "📩 发送验证码 (OTP)", "otp_sent": "验证码已发送至您的邮箱！", "reset_btn": "✅ 重置密码",
         "menus": [
             "1. 销售与PDF小票", "2. 添加新商品/补货", "3. 资本与库存对比(旧库存vs新库存)",
@@ -394,12 +394,12 @@ LANG = {
         "no_debt": "🎉 所有客户已结清欠款！", "sel_rec": "选择客户小票",
         "rem_debt": "剩余欠款", "pay_debt": "✅ 确认还款并生成短信",
         "exp_desc": "支出说明", "exp_amt": "支出金额", "save_exp": "💾 保存今日支出",
-        "rec_exp": "📋 近期每日支出", "cap_ov": "💼 资本与今日财务概览",
+        "rec_exp": "📋 近期每日支出", "cap_ov": "💼 按日期汇总的资本与财务表格",
         "tot_cap": "总投入资本", "cur_stk": "当前库存价值", "cogs": "已售商品成本 (COGS)",
-        "td_sales": "今日销售额", "td_cogs": "今日商品成本", "td_exp": "今日支出", "td_prof": "今日净利润",
-        "d_prod": "📦 每日各商品成本与利润", "top_p": "🔥 热销商品排行",
+        "td_sales": "销售额", "td_cogs": "商品成本", "td_exp": "支出", "td_prof": "净利润",
+        "d_prod": "📦 每日各商品成本与利润（表格）", "top_p": "🔥 热销商品排行",
         "fcast": "🔮 未来30天市场预测", "n7": "未来7天预计销售额", "n30": "未来30天预计销售额",
-        "n30_p": "未来30天预计利润", "sig": "📈 利润趋势信号"
+        "n30_p": "未来30天预计利润", "sig": "📈 利润趋势信号与每日记录"
     },
     "Français (French)": {
         "btn_reg": "📝 S'inscrire (Nouvel utilisateur)", "btn_log": "🔐 Connexion (Déjà un compte)",
@@ -409,29 +409,29 @@ LANG = {
         "login_err": "Nom d'utilisateur ou mot de passe invalide !", "fill_all": "Veuillez remplir tous les champs !",
         "pass_err": "Les mots de passe ne correspondent pas !", "logout": "🚪 Déconnexion", "menu_suf": "MENU PRINCIPAL",
         "days": ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], "time_w": "Heure",
-        "theme_lbl": "Thème", "themes": ["🌙 Thème Sombre", "☀️ Thème Clair", "📱 Thème de l'appareil"],
-        "help_btn": "❓ Aide & Guide (Help)", "help_title": "📖 Jaguar System TZ - Guide Complet d'Utilisation",
-        "help_intro": "Bienvenue ! Voici comment fonctionne chaque section de votre système de gestion :",
+        "themes": ["🌙 Thème Sombre", "☀️ Thème Clair", "📱 Thème de l'appareil"],
+        "help_btn": "❓ Aide & Guide", "help_title": "📖 Jaguar System TZ - Guide Complet d'Utilisation",
+        "help_intro": "Voici un guide complet sur le fonctionnement de chaque bouton et menu :",
         "help_items": [
-            ("1. Vente & Reçu PDF", "Sélectionnez un produit en stock, entrez la quantité et le client, choisissez le paiement intégral ou partiel, et générez un reçu PDF ou SMS WhatsApp."),
-            ("2. Ajouter / Réapprovisionner Stock", "Enregistrez de nouveaux produits avec prix d'achat/vente ou ajoutez du stock aux articles existants."),
-            ("3. Capital & Stock", "Consultez la valeur actuelle de votre stock, l'ancien vs le nouveau stock, et le bénéfice attendu."),
-            ("4. Clients, Dettes & Horodatage", "Suivez toutes les transactions clients, les montants payés et les soldes restants, et exportez vers Excel."),
-            ("5. Payer Dette & Envoyer SMS", "Enregistrez les remboursements de dettes des clients et envoyez une confirmation instantanée par SMS ou WhatsApp."),
-            ("6. SMS Rappel", "Affichez tous les débiteurs avec les dates d'échéance et envoyez des rappels WhatsApp en un clic."),
-            ("7. Dépenses Quotidiennes", "Enregistrez les dépenses quotidiennes de la boutique (loyer, électricité, transport) pour calculer le bénéfice net."),
-            ("8. Rapport Capital, Profits & Coûts", "Visualisez le capital total investi, les ventes du jour, le coût des marchandises vendues, les dépenses et le bénéfice net."),
-            ("9. Prédiction Marché IA", "Découvrez les produits les plus vendus, les prévisions sur 7 et 30 jours, et les tendances de profit.")
+            ("1. Vente & Reçu PDF", "Sélectionnez le produit, entrez la quantité et le client, choisissez le paiement intégral/partiel, et téléchargez le reçu PDF ou envoyez un SMS WhatsApp."),
+            ("2. Ajouter / Réapprovisionner Stock", "Enregistrez de nouveaux produits avec prix d'achat/vente ou ajoutez du stock aux produits existants."),
+            ("3. Capital & Stock", "Consultez le tableau d'inventaire avec l'ancien vs le nouveau stock, la valeur du capital et le bénéfice attendu."),
+            ("4. Clients, Dettes & Horodatage", "Consultez le tableau du grand livre client avec dates, montants payés et soldes, et exportez vers Excel."),
+            ("5. Payer Dette & Envoyer SMS", "Enregistrez les remboursements de dettes et envoyez une confirmation instantanée par SMS ou WhatsApp."),
+            ("6. SMS Rappel", "Consultez le tableau des débiteurs avec les dates d'échéance et envoyez des rappels WhatsApp."),
+            ("7. Dépenses Quotidiennes", "Enregistrez les dépenses quotidiennes avec dates afin qu'elles soient déduites du bénéfice brut."),
+            ("8. Rapport Capital, Profits & Coûts", "Consultez le tableau récapitulatif financier complet par date, capital, ventes, coûts et bénéfice net."),
+            ("9. Prédiction Marché IA", "Consultez le tableau des ventes/profits quotidiens, le graphique des meilleurs produits et les prévisions IA à 7 et 30 jours.")
         ],
-        "tour_btn": "🧭 Relancer la visite guidée",
-        "tour_title": "🎉 Bienvenue sur Jaguar System TZ ! Visite Rapide",
+        "tour_btn": "🧭 Visite Guidée",
+        "tour_title": "🎉 Visite Guidée - Indicateurs des Boutons et Menus",
         "tour_steps": [
-            ("Étape 1 sur 4 : Menu de navigation à gauche", "Utilisez le menu latéral gauche à tout moment pour naviguer entre les Ventes, le Stock, les Dettes, les Dépenses et les Rapports."),
-            ("Étape 2 sur 4 : Langue et Thème (En haut à droite)", "Dans le coin supérieur droit, changez parmi 6 langues et choisissez le thème Sombre, Clair ou celui de votre appareil."),
-            ("Étape 3 sur 4 : Commencez par ajouter du stock (Menu 2)", "Avant votre première vente, ouvrez '2. Ajouter / Réapprovisionner Stock' à gauche pour enregistrer vos produits."),
-            ("Étape 4 sur 4 : Aide et Déconnexion (En bas à gauche)", "Besoin d'aide ? Cliquez sur 'Aide & Guide' en bas à gauche juste au-dessus du bouton 'Déconnexion'. Vous êtes prêt !")
+            ("⬅️ INDICATEUR 1 : Menu de Navigation (Gauche / Barre Supérieure sur Mobile)", "Regardez la barre de menu à gauche (ou en haut sur mobile). Cliquez sur n'importe quel bouton 1–9 pour ouvrir Ventes, Stock, Dettes, Dépenses ou Rapports."),
+            ("↗️ INDICATEUR 2 : Sélecteur de Langue et Thème (Coin Supérieur Droit)", "Regardez dans le coin supérieur droit en dehors de la boîte principale. Utilisez les flèches déroulantes pour changer parmi 6 langues ou entre les thèmes Sombre, Clair et Appareil."),
+            ("⬇️ INDICATEUR 3 : Ajoutez d'Abord des Produits (Bouton Menu 2)", "Cliquez d'abord sur '2. Ajouter / Réapprovisionner Stock' pour saisir les articles de votre boutique, le prix d'achat et le prix de vente avant votre première vente."),
+            ("↙️ INDICATEUR 4 : Aide, Visite Guidée & Déconnexion (Bas Gauche / Barre Supérieure)", "Regardez au-dessus du bouton 'Déconnexion' à gauche (ou sur la barre mobile) pour ouvrir 'Aide & Guide' ou 'Visite Guidée' à tout moment.")
         ],
-        "tour_next": "Suivant ➡️", "tour_prev": "⬅️ Retour", "tour_done": "✅ Terminer & Commencer", "tour_skip": "Passer la visite",
+        "tour_next": "Suivant ➡️", "tour_prev": "⬅️ Retour", "tour_done": "✅ Terminer", "tour_skip": "Fermer",
         "send_otp": "📩 Envoyer OTP", "otp_sent": "Code OTP envoyé à votre adresse email !", "reset_btn": "✅ Réinitialiser le mot de passe",
         "menus": [
             "1. Vente & Reçu PDF", "2. Ajouter / Réapprovisionner Stock", "3. Capital & Stock (Ancien vs Nouveau)",
@@ -453,14 +453,15 @@ LANG = {
         "no_debt": "🎉 Tous les clients ont réglé leurs dettes !", "sel_rec": "Sélectionner le reçu client",
         "rem_debt": "Dette restante", "pay_debt": "✅ Confirmer le paiement & Envoyer SMS",
         "exp_desc": "Description de la dépense", "exp_amt": "Montant dépensé", "save_exp": "💾 Enregistrer la dépense",
-        "rec_exp": "📋 Dépenses quotidiennes récentes", "cap_ov": "💼 Aperçu du capital et des finances d'aujourd'hui",
+        "rec_exp": "📋 Dépenses quotidiennes récentes", "cap_ov": "💼 Tableau Récapitulatif du Capital et des Finances par Date",
         "tot_cap": "Capital total investi", "cur_stk": "Valeur du stock actuel", "cogs": "Coût des marchandises vendues",
-        "td_sales": "Ventes d'aujourd'hui", "td_cogs": "Coût des marchandises aujourd'hui", "td_exp": "Dépenses d'aujourd'hui", "td_prof": "Bénéfice net d'aujourd'hui",
-        "d_prod": "📦 Coût et bénéfice quotidiens par produit", "top_p": "🔥 Produits les plus vendus",
+        "td_sales": "Ventes", "td_cogs": "Coût des marchandises", "td_exp": "Dépenses", "td_prof": "Bénéfice net",
+        "d_prod": "📦 Tableau des Coûts et Bénéfices Quotidiens par Produit", "top_p": "🔥 Produits les plus vendus",
         "fcast": "🔮 Prévisions du marché sur 30 jours", "n7": "Ventes prévues (7 jours)", "n30": "Ventes prévues (30 jours)",
-        "n30_p": "Bénéfice prévu (30 jours)", "sig": "📈 Signaux de tendance des bénéfices"
+        "n30_p": "Bénéfice prévu (30 jours)", "sig": "📈 Signaux de tendance des bénéfices et registres quotidiens"
     }
 }
+
 # --- SESSION STATES ---
 if "lang" not in st.session_state:
     st.session_state.lang = "English"
@@ -494,221 +495,6 @@ def pata_wakati_tz():
     return siku, tarehe, f"{siku}, {tarehe} | {T['time_w']} {saa}"
 
 siku_leo, tarehe_leo, muda_kamili = pata_wakati_tz()
-
-# --- TOP RIGHT CONTROLS: LANGUAGE (6) & THEME (DARK / WHITE / DEVICE) ---
-sp_left, top_right_col = st.columns([2.2, 1.8])
-with top_right_col:
-    tr_lang, tr_theme = st.columns(2)
-    with tr_lang:
-        sel_lang = st.selectbox(
-            "🌐 Language",
-            list(LANG.keys()),
-            index=list(LANG.keys()).index(st.session_state.lang),
-            label_visibility="collapsed"
-        )
-        if sel_lang != st.session_state.lang:
-            st.session_state.lang = sel_lang
-            st.rerun()
-    with tr_theme:
-        sel_theme = st.selectbox(
-            "🎨 Theme",
-            range(len(T["themes"])),
-            index=st.session_state.theme_idx,
-            format_func=lambda i: T["themes"][i],
-            label_visibility="collapsed"
-        )
-        if sel_theme != st.session_state.theme_idx:
-            st.session_state.theme_idx = sel_theme
-            st.rerun()
-
-T = LANG[st.session_state.lang]
-
-# --- DYNAMIC THEME CSS (0: DARK, 1: WHITE, 2: DEVICE/SYSTEM) ---
-dark_vars = """
-    --bg-app: linear-gradient(135deg, #111827 0%, #1F2937 50%, #374151 100%);
-    --bg-card: #000000;
-    --bg-sidebar: #050505;
-    --text-main: #FFFFFF;
-    --text-muted: #CBD5E1;
-    --border-card: #334155;
-    --accent: #F59E0B;
-    --gold-txt: #FFD700;
-    --input-bg: #000000;
-    --hover-bg: #1F2937;
-"""
-
-light_vars = """
-    --bg-app: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 50%, #CBD5E1 100%);
-    --bg-card: #FFFFFF;
-    --bg-sidebar: #F8FAFC;
-    --text-main: #0F172A;
-    --text-muted: #475569;
-    --border-card: #CBD5E1;
-    --accent: #D97706;
-    --gold-txt: #B45309;
-    --input-bg: #FFFFFF;
-    --hover-bg: #F1F5F9;
-"""
-
-if st.session_state.theme_idx == 0:
-    theme_css = f":root {{ {dark_vars} }}"
-elif st.session_state.theme_idx == 1:
-    theme_css = f":root {{ {light_vars} }}"
-else:
-    theme_css = f"""
-    :root {{ {light_vars} }}
-    @media (prefers-color-scheme: dark) {{
-        :root {{ {dark_vars} }}
-    }}
-    """
-
-st.markdown(f"""
-<style>
-    {theme_css}
-    @keyframes wakaZima {{
-        0%, 100% {{ opacity: 1; text-shadow: 0 0 8px currentColor; }}
-        50%      {{ opacity: 0.45; text-shadow: none; }}
-    }}
-    .jgr-let {{ display: inline-block; font-size: 13px; font-weight: 900; letter-spacing: 1px; animation: wakaZima 1.6s infinite ease-in-out; }}
-    .stApp {{
-        background: var(--bg-app) !important;
-        color: var(--text-main) !important;
-    }}
-    [data-testid="stDecoration"], [data-testid="stToolbar"], .stAppDeployButton, #MainMenu {{
-        display: none !important;
-    }}
-    [data-testid="stHeader"] {{
-        background: transparent !important;
-    }}
-    [data-testid="stSidebar"] {{
-        background-color: var(--bg-sidebar) !important;
-        border-right: 2px solid var(--accent) !important;
-    }}
-    [data-testid="stSidebar"] * {{
-        color: var(--text-main) !important;
-    }}
-    .stButton > button, [data-testid="stSidebar"] button, [data-testid="stDownloadButton"] > button {{
-        background-color: var(--bg-card) !important;
-        color: var(--text-main) !important;
-        border: 1.5px solid var(--accent) !important;
-        border-radius: 8px !important;
-        font-weight: 700 !important;
-    }}
-    .stButton > button:hover, [data-testid="stSidebar"] button:hover {{
-        background-color: var(--hover-bg) !important;
-        border-color: var(--gold-txt) !important;
-    }}
-    [data-testid="stMainBlockContainer"] {{
-        max-width: 960px !important;
-        margin: 0.5rem auto !important;
-        background-color: var(--bg-card) !important;
-        border: 1.5px solid var(--border-card) !important;
-        border-radius: 18px !important;
-        padding: 1.4rem 1.6rem !important;
-        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25) !important;
-    }}
-    [data-testid="stMainBlockContainer"] * {{
-        color: var(--text-main) !important;
-    }}
-    input, textarea {{
-        background-color: var(--input-bg) !important;
-        color: var(--text-main) !important;
-        border: 1.5px solid var(--border-card) !important;
-    }}
-    [data-testid="stAlert"], [data-testid="stAlert"] > div {{
-        background-color: var(--bg-card) !important;
-        border: 1.5px solid var(--accent) !important;
-        border-radius: 10px !important;
-    }}
-    [data-testid="stAlert"] p, [data-testid="stAlert"] span, [data-testid="stAlert"] div {{
-        color: var(--gold-txt) !important;
-        font-weight: 700 !important;
-    }}
-    div[data-baseweb="select"] > div,
-    div[data-baseweb="select"] > div > div,
-    [data-testid="stSelectbox"] div[role="button"] {{
-        background-color: var(--input-bg) !important;
-        color: var(--text-main) !important;
-        border: 1.5px solid var(--accent) !important;
-        border-radius: 8px !important;
-    }}
-    div[data-baseweb="select"] svg,
-    [data-testid="stSelectbox"] svg {{
-        fill: var(--gold-txt) !important;
-        color: var(--gold-txt) !important;
-    }}
-    ul[data-baseweb="menu"],
-    ul[data-baseweb="menu"] li {{
-        background-color: var(--bg-card) !important;
-        color: var(--text-main) !important;
-    }}
-    ul[data-baseweb="menu"] li:hover {{
-        background-color: var(--hover-bg) !important;
-        color: var(--gold-txt) !important;
-    }}
-    [data-testid="stNumberInput"] button {{
-        background-color: var(--bg-card) !important;
-        color: var(--gold-txt) !important;
-        border: 1px solid var(--accent) !important;
-    }}
-    @keyframes tembeaBannerSafi {{
-        0%   {{ transform: translateX(100%); }}
-        100% {{ transform: translateX(-100%); }}
-    }}
-    .shop-center-banner {{
-        width: 100%;
-        overflow: hidden;
-        white-space: nowrap;
-        background: var(--bg-card);
-        border: 2px solid var(--accent);
-        border-radius: 12px;
-        padding: 12px 0;
-        margin-bottom: 16px;
-        text-align: center;
-    }}
-    .shop-center-text {{
-        display: inline-block;
-        font-size: 24px;
-        font-weight: 900;
-        letter-spacing: 2px;
-        color: var(--gold-txt) !important;
-        filter: none !important;
-        -webkit-filter: none !important;
-        animation: tembeaBannerSafi 14s linear infinite;
-    }}
-</style>
-""", unsafe_allow_html=True)
-
-def onyesha_powered_by():
-    st.markdown("""
-    <div style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:10px; background:#000000; border:1px solid #f59e0b; margin-bottom:8px;">
-        <span style="font-size:16px;">🐆</span>
-        <div>
-            <div style="font-size:9px; color:#cbd5e1 !important; font-weight:700; letter-spacing:1px;">POWERED BY</div>
-            <div>
-                <span class="jgr-let" style="color:#FF3B30 !important; animation-delay:0.0s;">J</span>
-                <span class="jgr-let" style="color:#FF9500 !important; animation-delay:0.1s;">A</span>
-                <span class="jgr-let" style="color:#FFCC00 !important; animation-delay:0.2s;">G</span>
-                <span class="jgr-let" style="color:#34C759 !important; animation-delay:0.3s;">U</span>
-                <span class="jgr-let" style="color:#00C7BE !important; animation-delay:0.4s;">A</span>
-                <span class="jgr-let" style="color:#32ADE6 !important; animation-delay:0.5s;">R</span>
-                <span style="display:inline-block; width:4px;"></span>
-                <span class="jgr-let" style="color:#007AFF !important; animation-delay:0.6s;">S</span>
-                <span class="jgr-let" style="color:#5856D6 !important; animation-delay:0.7s;">Y</span>
-                <span class="jgr-let" style="color:#AF52DE !important; animation-delay:0.8s;">S</span>
-                <span class="jgr-let" style="color:#FF2D55 !important; animation-delay:0.9s;">T</span>
-                <span class="jgr-let" style="color:#FFD60A !important; animation-delay:1.0s;">E</span>
-                <span class="jgr-let" style="color:#30D158 !important; animation-delay:1.1s;">M</span>
-                <span style="display:inline-block; width:4px;"></span>
-                <span class="jgr-let" style="color:#38BDF8 !important; animation-delay:1.2s;">T</span>
-                <span class="jgr-let" style="color:#F472B6 !important; animation-delay:1.3s;">Z</span>
-            </div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with st.sidebar:
-    onyesha_powered_by()
 if st.session_state.user_id is None:
     st.caption(f"🕒 {muda_kamili} (EAT)")
 
@@ -845,26 +631,40 @@ if st.session_state.user_id is None:
 if st.session_state.user_id is not None:
     uid = st.session_state.user_id
     duka_bg = st.session_state.jina_duka.upper()
+    mstari_bg = (f"{duka_bg}  •  ") * 15
+    mstari_banner = (f"🏪 {duka_bg}  •  ") * 12
 
-    # --- LEFT SIDEBAR: MENU 1-9, HELP (ABOVE LOGOUT), LOGOUT (BOTTOM) ---
+    # --- BACKGROUND WALL (MARA NYINGI, RANGI TOFAUTI, BILA BLUR, KWENYE DARK & WHITE THEME) ---
+    st.markdown(f"""
+    <div class="bg-wall">
+        <div class="bg-row">{mstari_bg}</div>
+        <div class="bg-row" style="animation-duration: 28s;">{mstari_bg}</div>
+        <div class="bg-row" style="animation-duration: 21s;">{mstari_bg}</div>
+        <div class="bg-row" style="animation-duration: 25s;">{mstari_bg}</div>
+        <div class="bg-row" style="animation-duration: 19s;">{mstari_bg}</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # --- LEFT SIDEBAR (DESKTOP): MENU 1-9, HELP & TOUR JUU KIDOGO YA LOGOUT CHINI ---
     with st.sidebar:
         st.caption(f"🕒 {muda_kamili}")
         st.markdown(f"**📌 {T['menu_suf']}**")
         for i, m_label in enumerate(T["menus"]):
             btn_type = "primary" if (not st.session_state.show_help and st.session_state.active_menu == i) else "secondary"
-            if st.button(m_label, key=f"nav_menu_{i}", use_container_width=True, type=btn_type):
+            if st.button(m_label, key=f"side_m_{i}", use_container_width=True, type=btn_type):
                 st.session_state.active_menu = i
                 st.session_state.show_help = False
                 st.rerun()
 
         st.divider()
-        # Help Option juu kidogo ya Logout upande wa kushoto
-        if st.button(T["help_btn"], key="side_help_btn", use_container_width=True):
+        if st.button(T["help_btn"], key="side_help", use_container_width=True):
             st.session_state.show_help = True
             st.rerun()
-
-        # Logout Button chini upande wa kushoto
-        if st.button(T["logout"], key="side_logout_btn", use_container_width=True):
+        if st.button(T["tour_btn"], key="side_tour", use_container_width=True):
+            st.session_state.show_tour = True
+            st.session_state.tour_step = 0
+            st.rerun()
+        if st.button(T["logout"], key="side_out", use_container_width=True):
             st.session_state.user_id = None
             st.session_state.jina_duka = ""
             st.session_state.username = ""
@@ -873,14 +673,48 @@ if st.session_state.user_id is not None:
             st.session_state.show_tour = False
             st.rerun()
 
-    # --- TOP CENTER: JINA LA BIASHARA LINALOTEMBEA BILA BLUR ---
+    # --- TOP CENTER BANNER: JINA LA BIASHARA LINALOTEMBEA MARA NYINGI BILA BLUR ---
     st.markdown(f"""
     <div class="shop-center-banner">
-        <div class="shop-center-text">🏪 {duka_bg} &nbsp;&nbsp;•&nbsp;&nbsp; 🏪 {duka_bg}</div>
+        <div class="shop-center-text">{mstari_banner}</div>
     </div>
     """, unsafe_allow_html=True)
 
-    # --- GUIDING TOUR KWA MTUMIAJI MPYA ---
+    # --- MOBILE & QUICK BAR (INAONEKANA MOJA KWA MOJA KWENYE SIMU BILA KUFUNGUA SIDEBAR) ---
+    mob_c1, mob_c2, mob_c3, mob_c4 = st.columns([2.2, 0.9, 0.9, 0.8])
+    with mob_c1:
+        sel_m = st.selectbox(
+            "📌 Menu",
+            range(len(T["menus"])),
+            index=st.session_state.active_menu,
+            format_func=lambda i: T["menus"][i],
+            key="mob_menu_sel",
+            label_visibility="collapsed"
+        )
+        if sel_m != st.session_state.active_menu:
+            st.session_state.active_menu = sel_m
+            st.session_state.show_help = False
+            st.rerun()
+    with mob_c2:
+        if st.button(T["help_btn"], key="mob_help", use_container_width=True):
+            st.session_state.show_help = True
+            st.rerun()
+    with mob_c3:
+        if st.button(T["tour_btn"], key="mob_tour", use_container_width=True):
+            st.session_state.show_tour = True
+            st.session_state.tour_step = 0
+            st.rerun()
+    with mob_c4:
+        if st.button(T["logout"], key="mob_out", use_container_width=True):
+            st.session_state.user_id = None
+            st.session_state.jina_duka = ""
+            st.session_state.username = ""
+            st.session_state.auth_page = None
+            st.session_state.show_help = False
+            st.session_state.show_tour = False
+            st.rerun()
+
+    # --- GUIDING TOUR YENYE MISHALE (POINTERS) ---
     if st.session_state.show_tour:
         steps = T["tour_steps"]
         curr = st.session_state.tour_step
@@ -896,7 +730,7 @@ if st.session_state.user_id is not None:
                 if st.button(T["tour_next"], use_container_width=True):
                     st.session_state.tour_step += 1
                     st.rerun()
-            else:
+                        else:
                 if st.button(T["tour_done"], use_container_width=True):
                     st.session_state.show_tour = False
                     st.rerun()
@@ -910,12 +744,6 @@ if st.session_state.user_id is not None:
     if st.session_state.show_help:
         st.header(T["help_title"])
         st.write(T["help_intro"])
-        if st.button(T["tour_btn"]):
-            st.session_state.show_help = False
-            st.session_state.show_tour = True
-            st.session_state.tour_step = 0
-            st.rerun()
-        st.divider()
         for title_h, desc_h in T["help_items"]:
             with st.expander(f"**{title_h}**", expanded=True):
                 st.write(desc_h)
@@ -1022,7 +850,7 @@ if st.session_state.user_id is not None:
                             )
                             conn.commit()
                             st.success(f"✅ {stock_zamani} + {mzigo_mpya} = {stock_zamani + mzigo_mpya}")
-            # --- MENU 3: STOCK & CAPITAL VALUATION ---
+            # --- MENU 3: STOCK & CAPITAL VALUATION (TABLE) ---
             elif menu_idx == 2:
                 st.header(T["menus"][2])
                 df = soma_jedwali(
@@ -1035,33 +863,45 @@ if st.session_state.user_id is not None:
                 else:
                     df["Capital_Value"] = df["unit_cost"].astype(float) * df["current_stock"].astype(int)
                     df["Expected_Profit"] = (df["sell_price"].astype(float) - df["unit_cost"].astype(float)) * df["current_stock"].astype(int)
-                    c1, c2 = st.columns(2)
-                    c1.metric(T["cur_stk"], f"{df['Capital_Value'].sum():,.0f}")
-                    c2.metric(T["td_prof"], f"{df['Expected_Profit'].sum():,.0f}")
+                    summary_df = pd.DataFrame([{
+                        T["cur_stk"]: f"{df['Capital_Value'].sum():,.0f}",
+                        T["td_prof"]: f"{df['Expected_Profit'].sum():,.0f}"
+                    }])
+                    st.table(summary_df)
                     st.dataframe(df, use_container_width=True, hide_index=True)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(df), file_name="Stock_Capital_Report.xlsx")
 
-            # --- MENU 4: CUSTOMERS, DEBTS & PAYMENT LOGS ---
+            # --- MENU 4: CUSTOMERS, DEBTS & PAYMENT LOGS (TABLE) ---
             elif menu_idx == 3:
                 st.header(T["menus"][3])
                 df = soma_jedwali(
                     cur,
-                    "SELECT risiti AS Receipt, COALESCE(muda, tarehe) AS Payment_Time, jina_mteja AS Customer, simu_mteja AS Phone, jina_bidhaa AS Item, jumla_bei AS Total, kiasi_kilicholipwa AS Paid, deni_lililobaki AS Balance, hali_ya_mteja AS Status FROM miamala WHERE user_id = %s ORDER BY id DESC",
+                    "SELECT risiti AS Receipt, tarehe AS Date, COALESCE(muda, tarehe) AS Payment_Time, jina_mteja AS Customer, simu_mteja AS Phone, jina_bidhaa AS Item, idadi AS Qty, jumla_bei AS Total, kiasi_kilicholipwa AS Paid, deni_lililobaki AS Balance, hali_ya_mteja AS Status FROM miamala WHERE user_id = %s ORDER BY id DESC",
                     (uid,)
                 )
                 if df.empty:
                     st.info(T["no_debt"])
                 else:
+                    tot_df = pd.DataFrame([{
+                        T["td_sales"]: f"{float(df['total'].astype(float).sum()):,.0f}",
+                        T["amt_paid"]: f"{float(df['paid'].astype(float).sum()):,.0f}",
+                        T["rem_debt"]: f"{float(df['balance'].astype(float).sum()):,.0f}"
+                    }])
+                    st.table(tot_df)
                     st.dataframe(df, use_container_width=True, hide_index=True)
-                    st.error(f"{T['rem_debt']}: {float(df['balance'].astype(float).sum()):,.0f}")
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(df), file_name="Customer_Ledger.xlsx")
             # --- MENU 5: PAY DEBT & SEND SMS ---
             elif menu_idx == 4:
                 st.header(T["menus"][4])
-                df_w = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s AND deni_lililobaki > 0", (uid,))
+                df_w = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s AND deni_lililobaki > 0 ORDER BY id DESC", (uid,))
                 if df_w.empty:
                     st.info(T["no_debt"])
                 else:
+                    st.dataframe(
+                        df_w[["risiti", "tarehe", "jina_mteja", "simu_mteja", "jina_bidhaa", "jumla_bei", "kiasi_kilicholipwa", "deni_lililobaki", "tarehe_kulipa_deni"]],
+                        use_container_width=True,
+                        hide_index=True
+                    )
                     chaguo = st.selectbox(T["sel_rec"], df_w["risiti"] + " - " + df_w["jina_mteja"])
                     r_sel = chaguo.split(" - ")[0]
                     row = df_w[df_w["risiti"] == r_sel].iloc[0]
@@ -1086,21 +926,27 @@ if st.session_state.user_id is not None:
                             if wa_link:
                                 st.link_button(f"📲 WhatsApp -> {row['jina_mteja']}", wa_link)
 
-            # --- MENU 6: SMS REMINDERS ---
+            # --- MENU 6: SMS REMINDERS (TABLE + WHATSAPP) ---
             elif menu_idx == 5:
                 st.header(T["menus"][5])
-                df_w = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s AND deni_lililobaki > 0", (uid,))
+                df_w = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s AND deni_lililobaki > 0 ORDER BY id DESC", (uid,))
                 if df_w.empty:
                     st.info(T["no_debt"])
                 else:
+                    st.dataframe(
+                        df_w[["risiti", "tarehe", "jina_mteja", "simu_mteja", "jina_bidhaa", "deni_lililobaki", "tarehe_kulipa_deni"]],
+                        use_container_width=True,
+                        hide_index=True
+                    )
+                    st.divider()
                     for _, r in df_w.iterrows():
                         msg = f"{r['jina_mteja']}: {T['rem_debt']} {float(r['deni_lililobaki']):,.0f} ({r['risiti']}) - {r['tarehe_kulipa_deni']} ({st.session_state.jina_duka})"
-                        st.text_area(f"{r['jina_mteja']} ({r['simu_mteja']})", msg, height=80)
+                        st.text_area(f"{r['jina_mteja']} ({r['simu_mteja']}) - {r['tarehe']}", msg, height=75)
                         wa_link = tengeneza_link_whatsapp(r["simu_mteja"], msg)
                         if wa_link:
                             st.link_button(f"📲 WhatsApp -> {r['jina_mteja']}", wa_link)
 
-            # --- MENU 7: DAILY EXPENSES ---
+            # --- MENU 7: DAILY EXPENSES (TABLE WITH DATE) ---
             elif menu_idx == 6:
                 st.header(T["menus"][6])
                 maelezo = st.text_input(T["exp_desc"])
@@ -1120,13 +966,13 @@ if st.session_state.user_id is not None:
                 st.subheader(T["rec_exp"])
                 df_exp = soma_jedwali(
                     cur,
-                    "SELECT vocha AS Voucher, COALESCE(muda, tarehe) AS Time, maelezo AS Description, kiasi AS Amount FROM matumizi WHERE user_id = %s ORDER BY id DESC",
+                    "SELECT vocha AS Voucher, tarehe AS Date, COALESCE(muda, tarehe) AS Time, maelezo AS Description, kiasi AS Amount FROM matumizi WHERE user_id = %s ORDER BY id DESC",
                     (uid,)
                 )
                 if not df_exp.empty:
                     st.dataframe(df_exp, use_container_width=True, hide_index=True)
-
-            # --- MENU 8: CAPITAL, DAILY PROFIT & PRODUCT COST REPORT ---
+                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_exp), file_name="Daily_Expenses.xlsx")
+            # --- MENU 8: CAPITAL, DAILY PROFIT & PRODUCT COST REPORT (TABLES WITH DATES) ---
             elif menu_idx == 7:
                 st.header(T["menus"][7])
                 df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id DESC", (uid,))
@@ -1137,25 +983,39 @@ if st.session_state.user_id is not None:
                 gharama_bidhaa_zilizouzwa = float((df_m["jumla_bei"].astype(float) - df_m["faida_halisi"].astype(float)).sum()) if not df_m.empty else 0.0
                 mtaji_wote_uliowekwa = mtaji_stock_sasa + gharama_bidhaa_zilizouzwa
 
-                df_m_leo = df_m[df_m["tarehe"] == tarehe_leo] if not df_m.empty else pd.DataFrame()
-                df_e_leo = df_e[df_e["tarehe"] == tarehe_leo] if not df_e.empty else pd.DataFrame()
-
-                mauzo_leo = float(df_m_leo["jumla_bei"].astype(float).sum()) if not df_m_leo.empty else 0.0
-                gharama_bidhaa_leo = float((df_m_leo["jumla_bei"].astype(float) - df_m_leo["faida_halisi"].astype(float)).sum()) if not df_m_leo.empty else 0.0
-                matumizi_leo = float(df_e_leo["kiasi"].astype(float).sum()) if not df_e_leo.empty else 0.0
-                faida_leo = hesabuFaidaKuu(float(df_m_leo["faida_halisi"].astype(float).sum()) if not df_m_leo.empty else 0.0, matumizi_leo)
-
                 st.subheader(T["cap_ov"])
-                c1, c2, c3 = st.columns(3)
-                c1.metric(T["tot_cap"], f"{mtaji_wote_uliowekwa:,.0f}")
-                c2.metric(T["cur_stk"], f"{mtaji_stock_sasa:,.0f}")
-                c3.metric(T["cogs"], f"{gharama_bidhaa_zilizouzwa:,.0f}")
+                cap_table = pd.DataFrame([{
+                    "Date": tarehe_leo,
+                    T["tot_cap"]: f"{mtaji_wote_uliowekwa:,.0f}",
+                    T["cur_stk"]: f"{mtaji_stock_sasa:,.0f}",
+                    T["cogs"]: f"{gharama_bidhaa_zilizouzwa:,.0f}"
+                }])
+                st.table(cap_table)
 
-                t1, t2, t3, t4 = st.columns(4)
-                t1.metric(T["td_sales"], f"{mauzo_leo:,.0f}")
-                t2.metric(T["td_cogs"], f"{gharama_bidhaa_leo:,.0f}")
-                t3.metric(T["td_exp"], f"{matumizi_leo:,.0f}")
-                t4.metric(T["td_prof"], f"{faida_leo:,.0f}")
+                # Table ya Mauzo, Gharama, Matumizi na Faida kwa Kila Tarehe
+                tarehe_zote = sorted(
+                    list(set((df_m["tarehe"].tolist() if not df_m.empty else []) + (df_e["tarehe"].tolist() if not df_e.empty else []))),
+                    reverse=True
+                )
+                if tarehe_zote:
+                    rows_daily = []
+                    for t_day in tarehe_zote:
+                        m_day = df_m[df_m["tarehe"] == t_day] if not df_m.empty else pd.DataFrame()
+                        e_day = df_e[df_e["tarehe"] == t_day] if not df_e.empty else pd.DataFrame()
+                        s_val = float(m_day["jumla_bei"].astype(float).sum()) if not m_day.empty else 0.0
+                        c_val = float((m_day["jumla_bei"].astype(float) - m_day["faida_halisi"].astype(float)).sum()) if not m_day.empty else 0.0
+                        e_val = float(e_day["kiasi"].astype(float).sum()) if not e_day.empty else 0.0
+                        p_val = hesabuFaidaKuu(float(m_day["faida_halisi"].astype(float).sum()) if not m_day.empty else 0.0, e_val)
+                        rows_daily.append({
+                            "Date": t_day,
+                            T["td_sales"]: f"{s_val:,.0f}",
+                            T["td_cogs"]: f"{c_val:,.0f}",
+                            T["td_exp"]: f"{e_val:,.0f}",
+                            T["td_prof"]: f"{p_val:,.0f}"
+                        })
+                    df_daily_summary = pd.DataFrame(rows_daily)
+                    st.dataframe(df_daily_summary, use_container_width=True, hide_index=True)
+                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_daily_summary), file_name="Daily_Financial_Summary.xlsx", key="dl_m8_sum")
 
                 st.divider()
                 st.subheader(T["d_prod"])
@@ -1170,11 +1030,11 @@ if st.session_state.user_id is not None:
                         Purchase_Cost=("Product_Cost", "sum"),
                         Total_Sales=("jumla_bei", "sum"),
                         Product_Profit=("faida_halisi", "sum")
-                    )
+                    ).rename(columns={"tarehe": "Date", "jina_bidhaa": "Product"})
                     st.dataframe(prod_daily, use_container_width=True, hide_index=True)
-                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(prod_daily), file_name="Product_Daily_Profit.xlsx")
+                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(prod_daily), file_name="Product_Daily_Profit.xlsx", key="dl_m8_prod")
 
-            # --- MENU 9: AI MARKET PREDICTION ---
+            # --- MENU 9: AI MARKET PREDICTION (TABLES WITH DATES + GRAPHS) ---
             elif menu_idx == 8:
                 st.header(T["menus"][8])
                 df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id ASC", (uid,))
@@ -1184,14 +1044,16 @@ if st.session_state.user_id is not None:
                     df_m["idadi"] = df_m["idadi"].astype(int)
                     df_m["jumla_bei"] = df_m["jumla_bei"].astype(float)
                     df_m["faida_halisi"] = df_m["faida_halisi"].astype(float)
+
                     st.subheader(T["top_p"])
                     top_df = df_m.groupby("jina_bidhaa", as_index=False).agg(
                         Units_Sold=("idadi", "sum"),
                         Revenue=("jumla_bei", "sum"),
                         Profit=("faida_halisi", "sum")
-                    ).sort_values(by="Units_Sold", ascending=False)
-                    st.bar_chart(top_df.set_index("jina_bidhaa")["Units_Sold"])
+                    ).sort_values(by="Units_Sold", ascending=False).rename(columns={"jina_bidhaa": "Product"})
+                    st.bar_chart(top_df.set_index("Product")["Units_Sold"])
                     st.dataframe(top_df, use_container_width=True, hide_index=True)
+
                     st.divider()
                     st.subheader(T["fcast"])
                     mauzo_siku = df_m.groupby("tarehe", sort=False)["jumla_bei"].sum().values
@@ -1212,10 +1074,14 @@ if st.session_state.user_id is not None:
                         utabiri_30 = (df_m["jumla_bei"].sum() / max(siku_z, 1)) * 30
                         faida_30 = (df_m["faida_halisi"].sum() / max(siku_z, 1)) * 30
 
-                    p1, p2, p3 = st.columns(3)
-                    p1.metric(T["n7"], f"{utabiri_7:,.0f}")
-                    p2.metric(T["n30"], f"{utabiri_30:,.0f}")
-                    p3.metric(T["n30_p"], f"{faida_30:,.0f}")
+                    fcast_table = pd.DataFrame([{
+                        "Forecast_Date": tarehe_leo,
+                        T["n7"]: f"{utabiri_7:,.0f}",
+                        T["n30"]: f"{utabiri_30:,.0f}",
+                        T["n30_p"]: f"{faida_30:,.0f}"
+                    }])
+                    st.table(fcast_table)
+
                     st.divider()
                     st.subheader(T["sig"])
                     if len(df_m) >= 2:
@@ -1229,7 +1095,17 @@ if st.session_state.user_id is not None:
                             st.error(f"🔴 {pct:.1f}%")
                         else:
                             st.info(f"🟡 {pct:+.1f}%")
-                        st.line_chart(df_m["faida_halisi"].reset_index(drop=True))
+
+                    daily_ai_df = df_m.groupby("tarehe", as_index=False).agg(
+                        Transactions=("id", "count"),
+                        Units_Sold=("idadi", "sum"),
+                        Total_Sales=("jumla_bei", "sum"),
+                        Net_Profit=("faida_halisi", "sum")
+                    ).rename(columns={"tarehe": "Date"})
+                    st.line_chart(daily_ai_df.set_index("Date")[["Total_Sales", "Net_Profit"]])
+                    st.dataframe(daily_ai_df, use_container_width=True, hide_index=True)
+                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(daily_ai_df), file_name="AI_Market_Forecast_Data.xlsx", key="dl_m9")
         finally:
             cur.close()
             conn.close()
+
