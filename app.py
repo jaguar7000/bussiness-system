@@ -131,10 +131,10 @@ LANG = {
         "tour_btn": "🧭 Guiding Tour",
         "tour_title": "🎉 Guiding Tour - Button & Menu Pointers",
         "tour_steps": [
-            ("⬅️ POINTER 1: Navigation Menu (Left Side / Top Bar on Mobile)", "Look at the Menu Bar on the left (or top bar on mobile). Click any button 1–9 to open Sales, Stock, Debts, Expenses, Reports, or AI Predictions."),
+            ("⬅️ POINTER 1: Navigation Menu (Left Side / Mobile Bar)", "Look at the Menu Bar on the left (or mobile bar at the top). Click any button 1–9 to open Sales, Stock, Debts, Expenses, Reports, or AI Predictions."),
             ("↗️ POINTER 2: Language & Theme Switcher (Top Right Corner)", "Look at the top-right corner outside the main box. Use the dropdown arrows there to switch among 6 languages or change between Dark, White, and Device themes."),
             ("⬇️ POINTER 3: Add Products First (Menu 2 Button)", "Click '2. Add / Restock Product' first to enter your shop items, buying cost, and selling price before making your first sale."),
-            ("↙️ POINTER 4: Help, Guiding Tour & Logout (Bottom Left / Top Bar)", "Look above the 'Logout' button on the left (or on the mobile bar) to open 'Help & Guide' or 'Guiding Tour' anytime you need instructions.")
+            ("↙️ POINTER 4: Help, Guiding Tour & Logout (Bottom Left / Mobile Bar)", "Look above the 'Logout' button on the left (or on the mobile bar) to open 'Help & Guide' or 'Guiding Tour' anytime you need instructions.")
         ],
         "tour_next": "Next ➡️", "tour_prev": "⬅️ Back", "tour_done": "✅ Finish Tour", "tour_skip": "Close Tour",
         "send_otp": "📩 Send OTP", "otp_sent": "OTP Sent to your email!", "reset_btn": "✅ Reset Password",
@@ -495,6 +495,256 @@ def pata_wakati_tz():
     return siku, tarehe, f"{siku}, {tarehe} | {T['time_w']} {saa}"
 
 siku_leo, tarehe_leo, muda_kamili = pata_wakati_tz()
+# --- DYNAMIC THEME CSS (0: DARK, 1: WHITE, 2: DEVICE/SYSTEM) ---
+dark_vars = """
+    --bg-app: linear-gradient(135deg, #111827 0%, #1F2937 50%, #374151 100%);
+    --bg-card: #000000;
+    --bg-sidebar: #050505;
+    --text-main: #FFFFFF;
+    --border-card: #334155;
+    --accent: #F59E0B;
+    --gold-txt: #FFD700;
+    --input-bg: #000000;
+    --hover-bg: #1F2937;
+    --pby-bg: #000000;
+    --pby-border: #F59E0B;
+    --pby-sub: #CBD5E1;
+"""
+
+light_vars = """
+    --bg-app: linear-gradient(135deg, #EFF6FF 0%, #E2E8F0 50%, #DBEAFE 100%);
+    --bg-card: #FFFFFF;
+    --bg-sidebar: #F8FAFC;
+    --text-main: #0F172A;
+    --border-card: #93C5FD;
+    --accent: #2563EB;
+    --gold-txt: #1D4ED8;
+    --input-bg: #FFFFFF;
+    --hover-bg: #EFF6FF;
+    --pby-bg: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 60%, #DBEAFE 100%);
+    --pby-border: #60A5FA;
+    --pby-sub: #1E40AF;
+"""
+
+if st.session_state.theme_idx == 0:
+    theme_css = f":root {{ {dark_vars} }}"
+elif st.session_state.theme_idx == 1:
+    theme_css = f":root {{ {light_vars} }}"
+else:
+    theme_css = f"""
+    :root {{ {light_vars} }}
+    @media (prefers-color-scheme: dark) {{
+        :root {{ {dark_vars} }}
+    }}
+    """
+
+st.markdown(f"""
+<style>
+    {theme_css}
+    @keyframes wakaZima {{
+        0%, 100% {{ opacity: 1; text-shadow: 0 0 6px currentColor; }}
+        50%      {{ opacity: 0.55; text-shadow: none; }}
+    }}
+    @keyframes rangiTofauti {{
+        0%   {{ color: #FF3B30; }}
+        20%  {{ color: #F59E0B; }}
+        40%  {{ color: #10B981; }}
+        60%  {{ color: #3B82F6; }}
+        80%  {{ color: #EC4899; }}
+        100% {{ color: #8B5CF6; }}
+    }}
+    @keyframes tembeaBannerSafi {{
+        0%   {{ transform: translateX(0%); }}
+        100% {{ transform: translateX(-50%); }}
+    }}
+    @keyframes tembeaBgWall {{
+        0%   {{ transform: translateX(0%); }}
+        100% {{ transform: translateX(-50%); }}
+    }}
+    .jgr-let {{
+        display: inline-block; font-size: 13px; font-weight: 900; letter-spacing: 1px;
+        animation: wakaZima 1.6s infinite ease-in-out;
+    }}
+    .stApp {{
+        background: var(--bg-app) !important;
+        color: var(--text-main) !important;
+    }}
+    [data-testid="stDecoration"], [data-testid="stToolbar"], .stAppDeployButton, #MainMenu {{
+        display: none !important;
+    }}
+    [data-testid="stHeader"] {{
+        background: transparent !important;
+    }}
+    [data-testid="stSidebar"] {{
+        background-color: var(--bg-sidebar) !important;
+        border-right: 2px solid var(--accent) !important;
+        z-index: 5 !important;
+    }}
+    [data-testid="stSidebar"] * {{
+        color: var(--text-main) !important;
+    }}
+    [data-testid="stMainBlockContainer"] {{
+        max-width: 960px !important;
+        margin: 0.4rem auto !important;
+        background-color: var(--bg-card) !important;
+        border: 1.5px solid var(--border-card) !important;
+        border-radius: 18px !important;
+        padding: 1.4rem 1.5rem !important;
+        position: relative !important;
+        z-index: 2 !important;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25) !important;
+    }}
+    [data-testid="stMainBlockContainer"] * {{
+        color: var(--text-main) !important;
+    }}
+    .stButton > button, [data-testid="stSidebar"] button, [data-testid="stDownloadButton"] > button {{
+        background-color: var(--bg-card) !important;
+        color: var(--text-main) !important;
+        border: 1.5px solid var(--accent) !important;
+        border-radius: 8px !important;
+        font-weight: 700 !important;
+    }}
+    .stButton > button:hover, [data-testid="stSidebar"] button:hover {{
+        background-color: var(--hover-bg) !important;
+        border-color: var(--gold-txt) !important;
+    }}
+    input, textarea {{
+        background-color: var(--input-bg) !important;
+        color: var(--text-main) !important;
+        border: 1.5px solid var(--border-card) !important;
+    }}
+    [data-testid="stAlert"], [data-testid="stAlert"] > div {{
+        background-color: var(--bg-card) !important;
+        border: 1.5px solid var(--accent) !important;
+        border-radius: 10px !important;
+    }}
+    [data-testid="stAlert"] p, [data-testid="stAlert"] span, [data-testid="stAlert"] div {{
+        color: var(--gold-txt) !important;
+        font-weight: 700 !important;
+    }}
+    div[data-baseweb="select"] > div {{
+        background-color: var(--input-bg) !important;
+        color: var(--text-main) !important;
+        border: 1.5px solid var(--accent) !important;
+        border-radius: 8px !important;
+        cursor: pointer !important;
+    }}
+    div[data-baseweb="select"] svg {{
+        fill: var(--gold-txt) !important;
+        color: var(--gold-txt) !important;
+        width: 22px !important;
+        height: 22px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }}
+    ul[data-baseweb="menu"], ul[data-baseweb="menu"] li {{
+        background-color: var(--bg-card) !important;
+        color: var(--text-main) !important;
+    }}
+    ul[data-baseweb="menu"] li:hover {{
+        background-color: var(--hover-bg) !important;
+        color: var(--gold-txt) !important;
+    }}
+    [data-testid="stNumberInput"] button {{
+        background-color: var(--bg-card) !important;
+        color: var(--gold-txt) !important;
+        border: 1px solid var(--accent) !important;
+    }}
+    .bg-wall {{
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        overflow: hidden; pointer-events: none; z-index: 0;
+        display: flex; flex-direction: column; justify-content: space-around;
+    }}
+    .bg-row {{
+        white-space: nowrap; font-size: 32px; font-weight: 900; letter-spacing: 5px;
+        opacity: 0.22;
+        filter: none !important;
+        -webkit-filter: none !important;
+        animation: tembeaBgWall 26s linear infinite, rangiTofauti 8s infinite alternate;
+    }}
+    .shop-center-banner {{
+        width: 100%; overflow: hidden; white-space: nowrap;
+        background: var(--bg-card); border: 2px solid var(--accent);
+        border-radius: 12px; padding: 12px 0; margin-bottom: 14px;
+    }}
+    .shop-center-text {{
+        display: inline-block; font-size: 22px; font-weight: 900; letter-spacing: 2px;
+        filter: none !important; -webkit-filter: none !important;
+        animation: tembeaBannerSafi 18s linear infinite, rangiTofauti 6s infinite alternate;
+    }}
+    .pby-box {{
+        display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+        border-radius: 10px; background: var(--pby-bg) !important;
+        border: 1.5px solid var(--pby-border) !important; margin-bottom: 8px;
+    }}
+    .pby-sub {{
+        font-size: 9px; color: var(--pby-sub) !important; font-weight: 800; letter-spacing: 1px;
+    }}
+</style>
+""", unsafe_allow_html=True)
+
+def onyesha_powered_by():
+    st.markdown("""
+    <div class="pby-box">
+        <span style="font-size:16px;">🐆</span>
+        <div>
+            <div class="pby-sub">POWERED BY</div>
+            <div>
+                <span class="jgr-let" style="color:#FF3B30 !important; animation-delay:0.0s;">J</span>
+                <span class="jgr-let" style="color:#F59E0B !important; animation-delay:0.1s;">A</span>
+                <span class="jgr-let" style="color:#EAB308 !important; animation-delay:0.2s;">G</span>
+                <span class="jgr-let" style="color:#16A34A !important; animation-delay:0.3s;">U</span>
+                <span class="jgr-let" style="color:#0D9488 !important; animation-delay:0.4s;">A</span>
+                <span class="jgr-let" style="color:#0284C7 !important; animation-delay:0.5s;">R</span>
+                <span style="display:inline-block; width:4px;"></span>
+                <span class="jgr-let" style="color:#2563EB !important; animation-delay:0.6s;">S</span>
+                <span class="jgr-let" style="color:#4F46E5 !important; animation-delay:0.7s;">Y</span>
+                <span class="jgr-let" style="color:#9333EA !important; animation-delay:0.8s;">S</span>
+                <span class="jgr-let" style="color:#DB2777 !important; animation-delay:0.9s;">T</span>
+                <span class="jgr-let" style="color:#D97706 !important; animation-delay:1.0s;">E</span>
+                <span class="jgr-let" style="color:#059669 !important; animation-delay:1.1s;">M</span>
+                <span style="display:inline-block; width:4px;"></span>
+                <span class="jgr-let" style="color:#0284C7 !important; animation-delay:1.2s;">T</span>
+                <span class="jgr-let" style="color:#E11D48 !important; animation-delay:1.3s;">Z</span>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+top_bar = st.container()
+with top_bar:
+    c_empty, c_controls = st.columns([2.4, 1.6])
+    with c_controls:
+        col_l, col_t = st.columns(2)
+        with col_l:
+            sel_lang = st.selectbox(
+                "🌐 Language",
+                list(LANG.keys()),
+                index=list(LANG.keys()).index(st.session_state.lang),
+                key="top_lang_box",
+                label_visibility="collapsed"
+            )
+            if sel_lang != st.session_state.lang:
+                st.session_state.lang = sel_lang
+                st.rerun()
+        with col_t:
+            sel_theme = st.selectbox(
+                "🎨 Theme",
+                range(len(T["themes"])),
+                index=st.session_state.theme_idx,
+                format_func=lambda i: T["themes"][i],
+                key="top_theme_box",
+                label_visibility="collapsed"
+            )
+            if sel_theme != st.session_state.theme_idx:
+                st.session_state.theme_idx = sel_theme
+                st.rerun()
+
+T = LANG[st.session_state.lang]
+
+with st.sidebar:
+    onyesha_powered_by()
 if st.session_state.user_id is None:
     st.caption(f"🕒 {muda_kamili} (EAT)")
 
@@ -634,7 +884,6 @@ if st.session_state.user_id is not None:
     mstari_bg = (f"{duka_bg}  •  ") * 15
     mstari_banner = (f"🏪 {duka_bg}  •  ") * 12
 
-    # --- BACKGROUND WALL (MARA NYINGI, RANGI TOFAUTI, BILA BLUR, KWENYE DARK & WHITE THEME) ---
     st.markdown(f"""
     <div class="bg-wall">
         <div class="bg-row">{mstari_bg}</div>
@@ -645,7 +894,6 @@ if st.session_state.user_id is not None:
     </div>
     """, unsafe_allow_html=True)
 
-    # --- LEFT SIDEBAR (DESKTOP): MENU 1-9, HELP & TOUR JUU KIDOGO YA LOGOUT CHINI ---
     with st.sidebar:
         st.caption(f"🕒 {muda_kamili}")
         st.markdown(f"**📌 {T['menu_suf']}**")
@@ -673,14 +921,12 @@ if st.session_state.user_id is not None:
             st.session_state.show_tour = False
             st.rerun()
 
-    # --- TOP CENTER BANNER: JINA LA BIASHARA LINALOTEMBEA MARA NYINGI BILA BLUR ---
     st.markdown(f"""
     <div class="shop-center-banner">
         <div class="shop-center-text">{mstari_banner}</div>
     </div>
     """, unsafe_allow_html=True)
 
-    # --- MOBILE & QUICK BAR (INAONEKANA MOJA KWA MOJA KWENYE SIMU BILA KUFUNGUA SIDEBAR) ---
     mob_c1, mob_c2, mob_c3, mob_c4 = st.columns([2.2, 0.9, 0.9, 0.8])
     with mob_c1:
         sel_m = st.selectbox(
@@ -713,7 +959,7 @@ if st.session_state.user_id is not None:
             st.session_state.show_help = False
             st.session_state.show_tour = False
             st.rerun()
-    # --- GUIDING TOUR YENYE MISHALE (POINTERS) ---
+
     if st.session_state.show_tour:
         steps = T["tour_steps"]
         curr = st.session_state.tour_step
@@ -739,14 +985,254 @@ if st.session_state.user_id is not None:
                 st.rerun()
         st.divider()
 
-    # --- HELP & USER GUIDE PAGE ---
+    if st.session_state.show_help:
+        st.header(T["help_title"])
+        st.write(T["help_intro"])
+if st.session_state.user_id is None:
+    st.caption(f"🕒 {muda_kamili} (EAT)")
+
+    if st.session_state.auth_page is None:
+        c1, c2 = st.columns(2)
+        with c1:
+            if st.button(T["btn_reg"], use_container_width=True):
+                st.session_state.auth_page = "Register"
+                st.rerun()
+        with c2:
+            if st.button(T["btn_log"], use_container_width=True):
+                st.session_state.auth_page = "Sign In"
+                st.rerun()
+
+    elif st.session_state.auth_page == "Register":
+        if st.button(T["btn_log"]):
+            st.session_state.auth_page = "Sign In"
+            st.rerun()
+        st.subheader(T["btn_reg"])
+        d_new = st.text_input(T["shop_name"])
+        e_new = st.text_input(T["email"])
+        u_new = st.text_input(T["user"], key="r_user")
+        p_new = st.text_input(T["pass"], type="password", key="r_pass")
+        p_cnf = st.text_input(T["conf_pass"], type="password")
+        if st.button(T["signup_btn"], use_container_width=True):
+            if not d_new or not e_new or not u_new or not p_new:
+                st.warning(T["fill_all"])
+            elif p_new != p_cnf:
+                st.error(T["pass_err"])
+            else:
+                try:
+                    conn = get_conn()
+                    cur = conn.cursor()
+                    cur.execute(
+                        "INSERT INTO watumiaji (jina_duka, email, username, password_hash) VALUES (%s, %s, %s, %s)",
+                        (d_new.strip(), e_new.strip(), u_new.strip(), hash_password(p_new))
+                    )
+                    conn.commit()
+                    cur.close()
+                    conn.close()
+                    st.session_state.reg_ok = True
+                    st.session_state.is_new_account = True
+                    st.session_state.auth_page = "Sign In"
+                    st.rerun()
+                except Exception as e:
+                    st.error(f"Error: {e}")
+
+    elif st.session_state.auth_page == "Sign In":
+        top1, top2 = st.columns(2)
+        with top1:
+            if st.button(T["btn_reg"]):
+                st.session_state.auth_page = "Register"
+                st.rerun()
+        with top2:
+            if st.button(T["reset_tab"]):
+                st.session_state.auth_page = "Reset"
+                st.rerun()
+
+        if st.session_state.get("reg_ok"):
+            st.success(T["reg_ok"])
+            st.session_state.reg_ok = False
+
+        st.subheader(T["btn_log"])
+        u_in = st.text_input(T["user"], key="l_user")
+        p_in = st.text_input(T["pass"], type="password", key="l_pass")
+        if st.button(T["login_btn"], use_container_width=True):
+            conn = get_conn()
+            try:
+                cur = conn.cursor()
+                cur.execute(
+                    "SELECT id, jina_duka, username FROM watumiaji WHERE username = %s AND password_hash = %s",
+                    (u_in.strip(), hash_password(p_in))
+                )
+                row = cur.fetchone()
+            finally:
+                cur.close()
+                conn.close()
+
+            if row:
+                st.session_state.user_id, st.session_state.jina_duka, st.session_state.username = row[0], row[1], row[2]
+                if st.session_state.get("is_new_account"):
+                    st.session_state.show_tour = True
+                    st.session_state.tour_step = 0
+                    st.session_state.is_new_account = False
+                st.rerun()
+            else:
+                st.error(T["login_err"])
+
+    elif st.session_state.auth_page == "Reset":
+        if st.button(T["btn_log"]):
+            st.session_state.auth_page = "Sign In"
+            st.rerun()
+        st.subheader(T["reset_tab"])
+        reset_email = st.text_input(T["email"])
+        if st.button(T["send_otp"]):
+            conn = get_conn()
+            try:
+                cur = conn.cursor()
+                cur.execute("SELECT id FROM watumiaji WHERE email = %s", (reset_email.strip(),))
+                if cur.fetchone():
+                    otp = str(random.randint(100000, 999999))
+                    cur.execute("UPDATE watumiaji SET otp_code = %s WHERE email = %s", (otp, reset_email.strip()))
+                    conn.commit()
+                    res = tuma_otp_email(reset_email.strip(), otp)
+                    st.success(T["otp_sent"]) if res is True else st.warning(f"OTP: {otp}")
+                else:
+                    st.error(T["login_err"])
+            finally:
+                cur.close()
+                conn.close()
+
+        otp_in = st.text_input("OTP")
+        new_p = st.text_input(T["pass"], type="password")
+        if st.button(T["reset_btn"]):
+            conn = get_conn()
+            try:
+                cur = conn.cursor()
+                cur.execute("SELECT id FROM watumiaji WHERE email = %s AND otp_code = %s", (reset_email.strip(), otp_in.strip()))
+                if cur.fetchone() and new_p:
+                    cur.execute(
+                        "UPDATE watumiaji SET password_hash = %s, otp_code = NULL WHERE email = %s",
+                        (hash_password(new_p), reset_email.strip())
+                    )
+                    conn.commit()
+                    st.session_state.reg_ok = True
+                    st.session_state.auth_page = "Sign In"
+                    st.rerun()
+                else:
+                    st.error(T["login_err"])
+            finally:
+                cur.close()
+                conn.close()
+
+if st.session_state.user_id is not None:
+    uid = st.session_state.user_id
+    duka_bg = st.session_state.jina_duka.upper()
+    mstari_bg = (f"{duka_bg}  •  ") * 15
+    mstari_banner = (f"🏪 {duka_bg}  •  ") * 12
+
+    st.markdown(f"""
+    <div class="bg-wall">
+        <div class="bg-row">{mstari_bg}</div>
+        <div class="bg-row" style="animation-duration: 28s;">{mstari_bg}</div>
+        <div class="bg-row" style="animation-duration: 21s;">{mstari_bg}</div>
+        <div class="bg-row" style="animation-duration: 25s;">{mstari_bg}</div>
+        <div class="bg-row" style="animation-duration: 19s;">{mstari_bg}</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    with st.sidebar:
+        st.caption(f"🕒 {muda_kamili}")
+        st.markdown(f"**📌 {T['menu_suf']}**")
+        for i, m_label in enumerate(T["menus"]):
+            btn_type = "primary" if (not st.session_state.show_help and st.session_state.active_menu == i) else "secondary"
+            if st.button(m_label, key=f"side_m_{i}", use_container_width=True, type=btn_type):
+                st.session_state.active_menu = i
+                st.session_state.show_help = False
+                st.rerun()
+
+        st.divider()
+        if st.button(T["help_btn"], key="side_help", use_container_width=True):
+            st.session_state.show_help = True
+            st.rerun()
+        if st.button(T["tour_btn"], key="side_tour", use_container_width=True):
+            st.session_state.show_tour = True
+            st.session_state.tour_step = 0
+            st.rerun()
+        if st.button(T["logout"], key="side_out", use_container_width=True):
+            st.session_state.user_id = None
+            st.session_state.jina_duka = ""
+            st.session_state.username = ""
+            st.session_state.auth_page = None
+            st.session_state.show_help = False
+            st.session_state.show_tour = False
+            st.rerun()
+
+    st.markdown(f"""
+    <div class="shop-center-banner">
+        <div class="shop-center-text">{mstari_banner}</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    mob_c1, mob_c2, mob_c3, mob_c4 = st.columns([2.2, 0.9, 0.9, 0.8])
+    with mob_c1:
+        sel_m = st.selectbox(
+            "📌 Menu",
+            range(len(T["menus"])),
+            index=st.session_state.active_menu,
+            format_func=lambda i: T["menus"][i],
+            key="mob_menu_sel",
+            label_visibility="collapsed"
+        )
+        if sel_m != st.session_state.active_menu:
+            st.session_state.active_menu = sel_m
+            st.session_state.show_help = False
+            st.rerun()
+    with mob_c2:
+        if st.button(T["help_btn"], key="mob_help", use_container_width=True):
+            st.session_state.show_help = True
+            st.rerun()
+    with mob_c3:
+        if st.button(T["tour_btn"], key="mob_tour", use_container_width=True):
+            st.session_state.show_tour = True
+            st.session_state.tour_step = 0
+            st.rerun()
+    with mob_c4:
+        if st.button(T["logout"], key="mob_out", use_container_width=True):
+            st.session_state.user_id = None
+            st.session_state.jina_duka = ""
+            st.session_state.username = ""
+            st.session_state.auth_page = None
+            st.session_state.show_help = False
+            st.session_state.show_tour = False
+            st.rerun()
+
+    if st.session_state.show_tour:
+        steps = T["tour_steps"]
+        curr = st.session_state.tour_step
+        st.info(f"### {T['tour_title']}\n\n**{steps[curr][0]}**\n\n{steps[curr][1]}")
+        tc1, tc2, tc3 = st.columns([1, 1, 1])
+        with tc1:
+            if curr > 0:
+                if st.button(T["tour_prev"], use_container_width=True):
+                    st.session_state.tour_step -= 1
+                    st.rerun()
+        with tc2:
+            if curr < len(steps) - 1:
+                if st.button(T["tour_next"], use_container_width=True):
+                    st.session_state.tour_step += 1
+                    st.rerun()
+            else:
+                if st.button(T["tour_done"], use_container_width=True):
+                    st.session_state.show_tour = False
+                    st.rerun()
+        with tc3:
+            if st.button(T["tour_skip"], use_container_width=True):
+                st.session_state.show_tour = False
+                st.rerun()
+        st.divider()
     if st.session_state.show_help:
         st.header(T["help_title"])
         st.write(T["help_intro"])
         for title_h, desc_h in T["help_items"]:
             with st.expander(f"**{title_h}**", expanded=True):
                 st.write(desc_h)
-
     else:
         menu_idx = st.session_state.active_menu
         conn = get_conn()
@@ -850,6 +1336,7 @@ if st.session_state.user_id is not None:
                             )
                             conn.commit()
                             st.success(f"✅ {stock_zamani} + {mzigo_mpya} = {stock_zamani + mzigo_mpya}")
+
             # --- MENU 3: STOCK & CAPITAL VALUATION (TABLE) ---
             elif menu_idx == 2:
                 st.header(T["menus"][2])
@@ -992,7 +1479,6 @@ if st.session_state.user_id is not None:
                 }])
                 st.table(cap_table)
 
-                # Table ya Mauzo, Gharama, Matumizi na Faida kwa Kila Tarehe
                 tarehe_zote = sorted(
                     list(set((df_m["tarehe"].tolist() if not df_m.empty else []) + (df_e["tarehe"].tolist() if not df_e.empty else []))),
                     reverse=True
@@ -1108,4 +1594,3 @@ if st.session_state.user_id is not None:
         finally:
             cur.close()
             conn.close()
-
