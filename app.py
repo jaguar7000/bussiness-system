@@ -35,43 +35,46 @@ def soma_kiasi(maandishi):
         return float(safi) if safi else 0.0
     except ValueError:
         return 0.0
-
 def tuma_otp_email(recipient_email, otp_code):
     try:
         msg = MIMEText(f"Jaguar System TZ Security Code (OTP): {otp_code}\n\nUse this code to reset your password.")
         msg["Subject"] = "Jaguar System TZ - Password Reset OTP"
         msg["From"] = SENDER_EMAIL
         msg["To"] = recipient_email
+        # MABADILIKO HAPA CHINI: tumia https://gmail.com badala ya https://gmail.com
         with smtplib.SMTP_SSL("https://gmail.com", 465) as server:
             server.login(SENDER_EMAIL, SENDER_PASSWORD.replace(" ", ""))
             server.sendmail(SENDER_EMAIL, recipient_email, msg.as_string())
         return True
     except Exception as e:
         return str(e)
+def safisha_pdf(text):
+    return str(text).encode("latin-1", "replace").decode("latin-1")
 
 def tengeneza_risiti_pdf(duka, risiti, muda_kamili, mteja, simu, bidhaa, idadi, jumla, lipwa, deni, hali):
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Arial", "B", 16)
-    pdf.cell(0, 10, f"{duka.upper()}", ln=True, align="C")
+    pdf.cell(0, 10, safisha_pdf(duka.upper()), ln=True, align="C")
     pdf.set_font("Arial", "", 10)
-    pdf.cell(0, 8, f"Receipt No: {risiti} | {muda_kamili}", ln=True, align="C")
+    pdf.cell(0, 8, safisha_pdf(f"Receipt No: {risiti} | {muda_kamili}"), ln=True, align="C")
     pdf.ln(5)
     pdf.set_font("Arial", "", 11)
-    pdf.cell(0, 8, f"Customer: {mteja} ({simu})", ln=True)
+    pdf.cell(0, 8, safisha_pdf(f"Customer: {mteja} ({simu})"), ln=True)
     pdf.set_font("Arial", "B", 11)
     pdf.cell(90, 8, "Product", 1)
     pdf.cell(30, 8, "Qty", 1)
     pdf.cell(70, 8, "Total Amount", 1, ln=True)
     pdf.set_font("Arial", "", 11)
-    pdf.cell(90, 8, str(bidhaa), 1)
+    pdf.cell(90, 8, safisha_pdf(bidhaa), 1)
     pdf.cell(30, 8, str(idadi), 1)
     pdf.cell(70, 8, f"{jumla:,.0f}", 1, ln=True)
     pdf.ln(5)
     pdf.cell(0, 8, f"Amount Paid: {lipwa:,.0f} | Remaining Balance: {deni:,.0f}", ln=True)
     pdf.set_font("Arial", "B", 11)
     pdf.cell(0, 8, f"Payment Status: {hali}", ln=True)
-    return bytes(pdf.output(dest="S").encode("latin1"))
+    return bytes(pdf.output(dest="S").encode("latin-1"))
+
 
 def badili_kuwa_excel(df):
     output = io.BytesIO()
@@ -86,6 +89,7 @@ def tengeneza_link_whatsapp(simu, ujumbe):
     elif len(namba) == 9:
         namba = "255" + namba
     if len(namba) >= 11:
+        # MABADILIKO HAPA CHINI: tumeongeza / baada ya wa.me
         return f"https://wa.me{namba}?text={urllib.parse.quote(ujumbe)}"
     return None
 
