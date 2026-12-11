@@ -904,21 +904,21 @@ if st.session_state.user_id is not None:
     """, unsafe_allow_html=True)
     st.divider()
 
-        if st.button(T["help_btn"], key="side_help", use_container_width=True):
-            st.session_state.show_help = True
-            st.rerun()
-        if st.button(T["tour_btn"], key="side_tour", use_container_width=True):
-            st.session_state.show_tour = True
-            st.session_state.tour_step = 0
-            st.rerun()
-        if st.button(T["logout"],   key="side_out",  use_container_width=True):
-            st.session_state.user_id = None
-            st.session_state.jina_duka = ""
-            st.session_state.username = ""
-            st.session_state.auth_page = None
-            st.session_state.show_help = False
-            st.session_state.show_tour = False
-            st.rerun()
+    if st.button(T["help_btn"], key="side_help", use_container_width=True):
+        st.session_state.show_help = True
+        st.rerun()
+    if st.button(T["tour_btn"], key="side_tour", use_container_width=True):
+        st.session_state.show_tour = True
+        st.session_state.tour_step = 0
+        st.rerun()
+    if st.button(T["logout"],   key="side_out",  use_container_width=True):
+        st.session_state.user_id = None
+        st.session_state.jina_duka = ""
+        st.session_state.username = ""
+        st.session_state.auth_page = None
+        st.session_state.show_help = False
+        st.session_state.show_tour = False
+        st.rerun()
 
     st.markdown(f"""
     <div class="shop-center-banner">
