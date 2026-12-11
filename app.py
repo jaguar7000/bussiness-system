@@ -547,10 +547,11 @@ st.markdown(f"""
     }}
     @keyframes rangiTofauti {{
         0%   {{ color: #FF3B30; }}
-        20%  {{ color: #F59E0B; }}
-        40%  {{ color: #10B981; }}
-        60%  {{ color: #3B82F6; }}
-        80%  {{ color: #EC4899; }}
+        16%  {{ color: #F59E0B; }}
+        33%  {{ color: #10B981; }}
+        50%  {{ color: #06B6D4; }}
+        66%  {{ color: #3B82F6; }}
+        83%  {{ color: #EC4899; }}
         100% {{ color: #8B5CF6; }}
     }}
     @keyframes tembeaBannerSafi {{
@@ -578,21 +579,23 @@ st.markdown(f"""
     [data-testid="stSidebar"] {{
         background-color: var(--bg-sidebar) !important;
         border-right: 2px solid var(--accent) !important;
-        z-index: 5 !important;
+        z-index: 10 !important;
     }}
     [data-testid="stSidebar"] * {{
         color: var(--text-main) !important;
     }}
+    /* Sanduku la Kati liwe SOLID (si transparent) na liendane na Theme */
     [data-testid="stMainBlockContainer"] {{
         max-width: 960px !important;
-        margin: 0.4rem auto !important;
+        margin: 0.5rem auto !important;
         background-color: var(--bg-card) !important;
-        border: 1.5px solid var(--border-card) !important;
+        opacity: 1 !important;
+        border: 2px solid var(--border-card) !important;
         border-radius: 18px !important;
-        padding: 1.4rem 1.5rem !important;
+        padding: 1.5rem 1.6rem !important;
         position: relative !important;
-        z-index: 2 !important;
-        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25) !important;
+        z-index: 5 !important;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35) !important;
     }}
     [data-testid="stMainBlockContainer"] * {{
         color: var(--text-main) !important;
@@ -613,30 +616,28 @@ st.markdown(f"""
         color: var(--text-main) !important;
         border: 1.5px solid var(--border-card) !important;
     }}
-    [data-testid="stAlert"], [data-testid="stAlert"] > div {{
-        background-color: var(--bg-card) !important;
-        border: 1.5px solid var(--accent) !important;
-        border-radius: 10px !important;
-    }}
-    [data-testid="stAlert"] p, [data-testid="stAlert"] span, [data-testid="stAlert"] div {{
+    /* Jicho la kuonyesha password (👁️) liendane na Theme */
+    [data-testid="stTextInput"] button {{
+        background-color: var(--input-bg) !important;
         color: var(--gold-txt) !important;
-        font-weight: 700 !important;
+        border: none !important;
     }}
+    [data-testid="stTextInput"] button svg {{
+        fill: var(--gold-txt) !important;
+        color: var(--gold-txt) !important;
+    }}
+    /* Vimshale vya Dropdown (Language, Theme, Selectbox) viendane na Theme */
     div[data-baseweb="select"] > div {{
         background-color: var(--input-bg) !important;
         color: var(--text-main) !important;
         border: 1.5px solid var(--accent) !important;
         border-radius: 8px !important;
-        cursor: pointer !important;
     }}
     div[data-baseweb="select"] svg {{
         fill: var(--gold-txt) !important;
         color: var(--gold-txt) !important;
-        width: 22px !important;
-        height: 22px !important;
-        opacity: 1 !important;
-        visibility: visible !important;
-        pointer-events: auto !important;
+        width: 20px !important;
+        height: 20px !important;
     }}
     ul[data-baseweb="menu"], ul[data-baseweb="menu"] li {{
         background-color: var(--bg-card) !important;
@@ -646,11 +647,21 @@ st.markdown(f"""
         background-color: var(--hover-bg) !important;
         color: var(--gold-txt) !important;
     }}
+    [data-testid="stAlert"], [data-testid="stAlert"] > div {{
+        background-color: var(--bg-card) !important;
+        border: 1.5px solid var(--accent) !important;
+        border-radius: 10px !important;
+    }}
+    [data-testid="stAlert"] p, [data-testid="stAlert"] span, [data-testid="stAlert"] div {{
+        color: var(--gold-txt) !important;
+        font-weight: 700 !important;
+    }}
     [data-testid="stNumberInput"] button {{
         background-color: var(--bg-card) !important;
         color: var(--gold-txt) !important;
         border: 1px solid var(--accent) !important;
     }}
+    /* Background Wall ya nyuma (chini ya sanduku la kati) */
     .bg-wall {{
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
         overflow: hidden; pointer-events: none; z-index: 0;
@@ -658,20 +669,18 @@ st.markdown(f"""
     }}
     .bg-row {{
         white-space: nowrap; font-size: 32px; font-weight: 900; letter-spacing: 5px;
-        opacity: 0.22;
-        filter: none !important;
-        -webkit-filter: none !important;
+        opacity: 0.25;
         animation: tembeaBgWall 26s linear infinite, rangiTofauti 8s infinite alternate;
     }}
+    /* Banner ya Juu Katikati ya Jina la Biashara linalobadilika rangi */
     .shop-center-banner {{
         width: 100%; overflow: hidden; white-space: nowrap;
-        background: var(--bg-card); border: 2px solid var(--accent);
-        border-radius: 12px; padding: 12px 0; margin-bottom: 14px;
+        background-color: var(--bg-card) !important; border: 2px solid var(--accent);
+        border-radius: 12px; padding: 12px 0; margin-bottom: 16px;
     }}
     .shop-center-text {{
         display: inline-block; font-size: 22px; font-weight: 900; letter-spacing: 2px;
-        filter: none !important; -webkit-filter: none !important;
-        animation: tembeaBannerSafi 18s linear infinite, rangiTofauti 6s infinite alternate;
+        animation: tembeaBannerSafi 18s linear infinite, rangiTofauti 5s infinite alternate;
     }}
     .pby-box {{
         display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
@@ -1142,20 +1151,20 @@ if st.session_state.user_id is not None:
         st.markdown(f"**📌 {T['menu_suf']}**")
         for i, m_label in enumerate(T["menus"]):
             btn_type = "primary" if (not st.session_state.show_help and st.session_state.active_menu == i) else "secondary"
-            if st.button(m_label, key=f"side_m_{i}", use_container_width=True, type=btn_type):
+            if st.button(m_label, key=f"nav_btn_{i}", use_container_width=True, type=btn_type):
                 st.session_state.active_menu = i
                 st.session_state.show_help = False
                 st.rerun()
 
         st.divider()
-        if st.button(T["help_btn"], key="side_help", use_container_width=True):
+        if st.button(T["help_btn"], key="nav_help_btn", use_container_width=True):
             st.session_state.show_help = True
             st.rerun()
-        if st.button(T["tour_btn"], key="side_tour", use_container_width=True):
+        if st.button(T["tour_btn"], key="nav_tour_btn", use_container_width=True):
             st.session_state.show_tour = True
             st.session_state.tour_step = 0
             st.rerun()
-        if st.button(T["logout"], key="side_out", use_container_width=True):
+        if st.button(T["logout"], key="nav_logout_btn", use_container_width=True):
             st.session_state.user_id = None
             st.session_state.jina_duka = ""
             st.session_state.username = ""
@@ -1170,7 +1179,7 @@ if st.session_state.user_id is not None:
     </div>
     """, unsafe_allow_html=True)
 
-    mob_c1, mob_c2, mob_c3, mob_c4 = st.columns([2.2, 0.9, 0.9, 0.8])
+        mob_c1, mob_c2, mob_c3, mob_c4 = st.columns([2.2, 0.9, 0.9, 0.8])
     with mob_c1:
         sel_m = st.selectbox(
             "📌 Menu",
