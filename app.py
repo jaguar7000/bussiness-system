@@ -1171,39 +1171,7 @@ if st.session_state.user_id is not None:
     </div>
     """, unsafe_allow_html=True)
 
-        mob_c1, mob_c2, mob_c3, mob_c4 = st.columns([2.2, 0.9, 0.9, 0.8])
-    with mob_c1:
-        sel_m = st.selectbox(
-            "📌 Menu",
-            range(len(T["menus"])),
-            index=st.session_state.active_menu,
-            format_func=lambda i: T["menus"][i],
-            key="mob_menu_sel",
-            label_visibility="collapsed"
-        )
-        if sel_m != st.session_state.active_menu:
-            st.session_state.active_menu = sel_m
-            st.session_state.show_help = False
-            st.rerun()
-    with mob_c2:
-        if st.button(T["help_btn"], key="mob_help", use_container_width=True):
-            st.session_state.show_help = True
-            st.rerun()
-    with mob_c3:
-        if st.button(T["tour_btn"], key="mob_tour", use_container_width=True):
-            st.session_state.show_tour = True
-            st.session_state.tour_step = 0
-            st.rerun()
-    with mob_c4:
-        if st.button(T["logout"], key="mob_out", use_container_width=True):
-            st.session_state.user_id = None
-            st.session_state.jina_duka = ""
-            st.session_state.username = ""
-            st.session_state.auth_page = None
-            st.session_state.show_help = False
-            st.session_state.show_tour = False
-            st.rerun()
-
+      
     if st.session_state.show_tour:
         steps = T["tour_steps"]
         curr = st.session_state.tour_step
