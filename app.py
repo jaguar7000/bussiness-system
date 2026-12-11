@@ -902,10 +902,8 @@ if st.session_state.user_id is not None:
         <div class="bg-row" style="animation-duration: 19s;">{mstari_bg}</div>
     </div>
     """, unsafe_allow_html=True)
+            st.divider()
 
-   
-
-        st.divider()
         if st.button(T["help_btn"], key="side_help", use_container_width=True):
             st.session_state.show_help = True
             st.rerun()
