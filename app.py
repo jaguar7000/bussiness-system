@@ -903,15 +903,7 @@ if st.session_state.user_id is not None:
     </div>
     """, unsafe_allow_html=True)
 
-    with st.sidebar:
-        st.caption(f"🕒 {muda_kamili}")
-        st.markdown(f"**📌 {T['menu_suf']}**")
-        for i, m_label in enumerate(T["menus"]):
-            btn_type = "primary" if (not st.session_state.show_help and st.session_state.active_menu == i) else "secondary"
-            if st.button(m_label, key=f"side_m_{i}", use_container_width=True, type=btn_type):
-                st.session_state.active_menu = i
-                st.session_state.show_help = False
-                st.rerun()
+   
 
         st.divider()
         if st.button(T["help_btn"], key="side_help", use_container_width=True):
