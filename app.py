@@ -713,7 +713,6 @@ if st.session_state.user_id is not None:
             st.session_state.show_help = False
             st.session_state.show_tour = False
             st.rerun()
-
     # --- GUIDING TOUR YENYE MISHALE (POINTERS) ---
     if st.session_state.show_tour:
         steps = T["tour_steps"]
@@ -725,12 +724,12 @@ if st.session_state.user_id is not None:
                 if st.button(T["tour_prev"], use_container_width=True):
                     st.session_state.tour_step -= 1
                     st.rerun()
-               with tc2:
+        with tc2:
             if curr < len(steps) - 1:
                 if st.button(T["tour_next"], use_container_width=True):
                     st.session_state.tour_step += 1
                     st.rerun()
-                        else:
+            else:
                 if st.button(T["tour_done"], use_container_width=True):
                     st.session_state.show_tour = False
                     st.rerun()
@@ -747,6 +746,7 @@ if st.session_state.user_id is not None:
         for title_h, desc_h in T["help_items"]:
             with st.expander(f"**{title_h}**", expanded=True):
                 st.write(desc_h)
+
     else:
         menu_idx = st.session_state.active_menu
         conn = get_conn()
