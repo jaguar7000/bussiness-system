@@ -820,8 +820,7 @@ with top_bar:
 
 T = LANG[st.session_state.lang]
 
-with st.sidebar:
-    onyesha_powered_by()
+
 if st.session_state.user_id is None:
     st.caption(f"🕒 {muda_kamili} (EAT)")
 
@@ -972,6 +971,7 @@ if st.session_state.user_id is not None:
     """, unsafe_allow_html=True)
 
     with st.sidebar:
+        onyesha_powered_by()
         st.caption(f"🕒 {muda_kamili}")
         st.markdown(f"**📌 {T['menu_suf']}**")
         for i, m_label in enumerate(T["menus"]):
