@@ -605,7 +605,6 @@ else:
         }
     </style>
     """, unsafe_allow_html=True)
-}
 
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = True
