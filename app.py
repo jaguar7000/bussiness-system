@@ -575,96 +575,110 @@ st.markdown(f"""
     }}
     [data-testid="stHeader"] {{
         background: transparent !important;
+        z-index: 20 !important;
     }}
     [data-testid="stSidebar"] {{
         background-color: var(--bg-sidebar) !important;
-        border-right: 2px solid var(--accent) !important;
-        z-index: 10 !important;
+        border-right: 2px solid #FFD700 !important;
+        z-index: 30 !important;
     }}
     [data-testid="stSidebar"] * {{
         color: var(--text-main) !important;
     }}
-    /* Sanduku la Kati liwe SOLID (si transparent) na liendane na Theme */
-    [data-testid="stMainBlockContainer"] {{
+    /* SANDUKU LA KATI LIWE SOLID KABISA (LISIPITISHE MAANDISHI YA NYUMA) */
+    [data-testid="stMainBlockContainer"], .block-container {{
         max-width: 960px !important;
-        margin: 0.5rem auto !important;
+        margin: 0.6rem auto !important;
         background-color: var(--bg-card) !important;
+        background: var(--bg-card) !important;
         opacity: 1 !important;
-        border: 2px solid var(--border-card) !important;
+        border: 2px solid #FFD700 !important;
         border-radius: 18px !important;
         padding: 1.5rem 1.6rem !important;
         position: relative !important;
-        z-index: 5 !important;
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35) !important;
+        z-index: 15 !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75) !important;
     }}
     [data-testid="stMainBlockContainer"] * {{
         color: var(--text-main) !important;
     }}
-    .stButton > button, [data-testid="stSidebar"] button, [data-testid="stDownloadButton"] > button {{
-        background-color: var(--bg-card) !important;
-        color: var(--text-main) !important;
-        border: 1.5px solid var(--accent) !important;
+    /* VITUFE VYOTE VIWE VYEUSI NA MIPAKA/MAANDISHI YA NJANO/NYEUPE */
+    .stButton > button, [data-testid="stSidebar"] button, [data-testid="stDownloadButton"] > button, [data-testid="stLinkButton"] > a {{
+        background-color: #000000 !important;
+        color: #FFD700 !important;
+        border: 1.5px solid #FFD700 !important;
         border-radius: 8px !important;
-        font-weight: 700 !important;
+        font-weight: 800 !important;
     }}
     .stButton > button:hover, [data-testid="stSidebar"] button:hover {{
-        background-color: var(--hover-bg) !important;
-        border-color: var(--gold-txt) !important;
+        background-color: #1F2937 !important;
+        color: #FFFFFF !important;
+        border-color: #F59E0B !important;
     }}
+    /* DROPDOWN ZOTE (LUGHA, THEME, BIDHAA) ZIWE NYEUSI NA MISHALE YA NJANO */
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="select"] > div > div {{
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+        border: 1.5px solid #FFD700 !important;
+        border-radius: 8px !important;
+    }}
+    div[data-baseweb="select"] span, div[data-baseweb="select"] div {{
+        color: #FFFFFF !important;
+    }}
+    div[data-baseweb="select"] svg {{
+        fill: #FFD700 !important;
+        color: #FFD700 !important;
+        width: 22px !important;
+        height: 22px !important;
+    }}
+    ul[data-baseweb="menu"], ul[data-baseweb="menu"] li {{
+        background-color: #000000 !important;
+        color: #FFFFFF !important;
+    }}
+    ul[data-baseweb="menu"] li:hover {{
+        background-color: #1F2937 !important;
+        color: #FFD700 !important;
+    }}
+    /* INPUTS & NUMBER BUTTONS ZIWE NYEUSI NA MISHALE YA NJANO */
     input, textarea {{
         background-color: var(--input-bg) !important;
         color: var(--text-main) !important;
-        border: 1.5px solid var(--border-card) !important;
-    }}
-    /* Jicho la kuonyesha password (👁️) liendane na Theme */
-    [data-testid="stTextInput"] button {{
-        background-color: var(--input-bg) !important;
-        color: var(--gold-txt) !important;
-        border: none !important;
-    }}
-    [data-testid="stTextInput"] button svg {{
-        fill: var(--gold-txt) !important;
-        color: var(--gold-txt) !important;
-    }}
-    /* Vimshale vya Dropdown (Language, Theme, Selectbox) viendane na Theme */
-    div[data-baseweb="select"] > div {{
-        background-color: var(--input-bg) !important;
-        color: var(--text-main) !important;
-        border: 1.5px solid var(--accent) !important;
-        border-radius: 8px !important;
-    }}
-    div[data-baseweb="select"] svg {{
-        fill: var(--gold-txt) !important;
-        color: var(--gold-txt) !important;
-        width: 20px !important;
-        height: 20px !important;
-    }}
-    ul[data-baseweb="menu"], ul[data-baseweb="menu"] li {{
-        background-color: var(--bg-card) !important;
-        color: var(--text-main) !important;
-    }}
-    ul[data-baseweb="menu"] li:hover {{
-        background-color: var(--hover-bg) !important;
-        color: var(--gold-txt) !important;
-    }}
-    [data-testid="stAlert"], [data-testid="stAlert"] > div {{
-        background-color: var(--bg-card) !important;
-        border: 1.5px solid var(--accent) !important;
-        border-radius: 10px !important;
-    }}
-    [data-testid="stAlert"] p, [data-testid="stAlert"] span, [data-testid="stAlert"] div {{
-        color: var(--gold-txt) !important;
-        font-weight: 700 !important;
+        border: 1.5px solid #FFD700 !important;
     }}
     [data-testid="stNumberInput"] button {{
-        background-color: var(--bg-card) !important;
-        color: var(--gold-txt) !important;
-        border: 1px solid var(--accent) !important;
+        background-color: #000000 !important;
+        color: #FFD700 !important;
+        border: 1px solid #FFD700 !important;
     }}
-    /* Background Wall ya nyuma (chini ya sanduku la kati) */
+    [data-testid="stNumberInput"] button svg {{
+        fill: #FFD700 !important;
+    }}
+    [data-testid="stTextInput"] button {{
+        background-color: #000000 !important;
+        color: #FFD700 !important;
+        border: 1px solid #FFD700 !important;
+        border-radius: 6px !important;
+    }}
+    [data-testid="stTextInput"] button svg {{
+        fill: #FFD700 !important;
+    }}
+    /* VISANDUKU VYA MAELEZO (st.info, st.success, st.warning, st.error) VISIZIBWE NA NYEUPE */
+    [data-testid="stAlert"], [data-testid="stAlert"] > div, div[role="alert"] {{
+        background-color: var(--bg-card) !important;
+        background: var(--bg-card) !important;
+        border: 1.5px solid #FFD700 !important;
+        border-radius: 10px !important;
+        opacity: 1 !important;
+    }}
+    [data-testid="stAlert"] p, [data-testid="stAlert"] span, [data-testid="stAlert"] div, div[role="alert"] * {{
+        color: var(--gold-txt) !important;
+        font-weight: 800 !important;
+    }}
+    /* BACKGROUND WALL YA NYUMA KABISA (CHINI YA SANDUKU LA KATI) */
     .bg-wall {{
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-        overflow: hidden; pointer-events: none; z-index: 0;
+        overflow: hidden; pointer-events: none; z-index: 0 !important;
         display: flex; flex-direction: column; justify-content: space-around;
     }}
     .bg-row {{
@@ -672,10 +686,10 @@ st.markdown(f"""
         opacity: 0.25;
         animation: tembeaBgWall 26s linear infinite, rangiTofauti 8s infinite alternate;
     }}
-    /* Banner ya Juu Katikati ya Jina la Biashara linalobadilika rangi */
+    /* BANNER YA JINA LA BIASHARA JUU KATIKATI */
     .shop-center-banner {{
         width: 100%; overflow: hidden; white-space: nowrap;
-        background-color: var(--bg-card) !important; border: 2px solid var(--accent);
+        background-color: var(--bg-card) !important; border: 2px solid #FFD700;
         border-radius: 12px; padding: 12px 0; margin-bottom: 16px;
     }}
     .shop-center-text {{
@@ -1260,7 +1274,7 @@ if st.session_state.user_id is not None:
             elif menu_idx == 1:
                 st.header(T["menus"][1])
                 aina_stock = st.radio(T["stk_act"], [T["new_p"], T["restk"]])
-                if aina_stock == T["new_p"]:
+            if aina_stock == T["new_p"]:
                     jina = st.text_input(T["p_name"])
                     nunua = soma_kiasi(st.text_input(T["buy_p"]))
                     uza = soma_kiasi(st.text_input(T["sell_p"]))
