@@ -131,10 +131,10 @@ LANG = {
         "tour_btn": "🧭 Guiding Tour",
         "tour_title": "🎉 Guiding Tour - Button & Menu Pointers",
         "tour_steps": [
-            ("⬅️ POINTER 1: Navigation Menu (Left Side / Mobile Bar)", "Look at the Menu Bar on the left (or mobile bar at the top). Click any button 1–9 to open Sales, Stock, Debts, Expenses, Reports, or AI Predictions."),
-            ("↗️ POINTER 2: Language & Theme Switcher (Top Right Corner)", "Look at the top-right corner outside the main box. Use the dropdown arrows there to switch among 6 languages or change between Dark, White, and Device themes."),
+            ("⬅️ POINTER 1: Navigation Menu (Left Sidebar)", "Open the left sidebar menu (click '>' at top-left on mobile). Click any button 1–9 to open Sales, Stock, Debts, Expenses, Reports, or AI Predictions."),
+            ("↗️ POINTER 2: Language & Theme Switcher (Top Right Corner)", "Look at the top-right corner outside the main box. Use the yellow dropdown arrows to switch among 6 languages or change between Dark, White, and Device themes."),
             ("⬇️ POINTER 3: Add Products First (Menu 2 Button)", "Click '2. Add / Restock Product' first to enter your shop items, buying cost, and selling price before making your first sale."),
-            ("↙️ POINTER 4: Help, Guiding Tour & Logout (Bottom Left / Mobile Bar)", "Look above the 'Logout' button on the left (or on the mobile bar) to open 'Help & Guide' or 'Guiding Tour' anytime you need instructions.")
+            ("↙️ POINTER 4: Help, Guiding Tour & Logout (Bottom Left)", "Look above the 'Logout' button on the left sidebar to open 'Help & Guide' or 'Guiding Tour' anytime you need instructions.")
         ],
         "tour_next": "Next ➡️", "tour_prev": "⬅️ Back", "tour_done": "✅ Finish Tour", "tour_skip": "Close Tour",
         "send_otp": "📩 Send OTP", "otp_sent": "OTP Sent to your email!", "reset_btn": "✅ Reset Password",
@@ -190,10 +190,10 @@ LANG = {
         "tour_btn": "🧭 Guiding Tour",
         "tour_title": "🎉 Mwongozo wa Mishale - Kazi za Kila Kitufe",
         "tour_steps": [
-            ("⬅️ MSHALE 1: Menu Kuu (Kushoto / Juu Kwenye Simu)", "Angalia orodha ya Menu 1–9 upande wa kushoto (au juu kwenye simu). Bofya kitufe chochote kufungua Mauzo, Stock, Madeni, Matumizi, au Ripoti."),
-            ("↗️ MSHALE 2: Lugha na Theme (Juu Kulia Nje ya Ukurasa)", "Angalia kona ya juu kulia. Tumia vimshale vya kuchagua kubadili kati ya lugha 6 au kubadili Dark, White, na Theme ya kifaa chako."),
+            ("⬅️ MSHALE 1: Menu Kuu (Upande wa Kushoto)", "Fungua orodha ya Menu 1–9 upande wa kushoto (kwenye simu bofya alama ya '>' juu kushoto). Bofya kitufe chochote kufungua Mauzo, Stock, Madeni, Matumizi, au Ripoti."),
+            ("↗️ MSHALE 2: Lugha na Theme (Juu Kulia Nje ya Ukurasa)", "Angalia kona ya juu kulia. Tumia vimshale vya njano kubadili kati ya lugha 6 au kubadili Dark, White, na Theme ya kifaa chako."),
             ("⬇️ MSHALE 3: Anza na Menu 2 (Ongeza Bidhaa)", "Bofya '2. Ongeza Bidhaa / Stock Mpya' kwanza ili uweke bidhaa zako na bei zake kabla ya kuanza kuuza."),
-            ("↙️ MSHALE 4: Help, Guiding Tour & Logout (Chini Kushoto / Juu Kwenye Simu)", "Angalia juu ya kitufe cha 'Toka (Logout)' upande wa kushoto (au juu kwenye simu) kubofya 'Msaada (Help)' au 'Guiding Tour' muda wowote.")
+            ("↙️ MSHALE 4: Help, Guiding Tour & Logout (Chini Kushoto)", "Angalia juu ya kitufe cha 'Toka (Logout)' upande wa kushoto kubofya 'Msaada (Help)' au 'Guiding Tour' muda wowote.")
         ],
         "tour_next": "Mbele ➡️", "tour_prev": "⬅️ Nyuma", "tour_done": "✅ Maliza Mwongozo", "tour_skip": "Funga",
         "send_otp": "📩 Tuma OTP", "otp_sent": "OTP imetumwa kwenye email yako!", "reset_btn": "✅ Badili Password",
@@ -249,10 +249,10 @@ LANG = {
         "tour_btn": "🧭 गाइडिंग टूर",
         "tour_title": "🎉 गाइडिंग टूर - बटन और मेनू संकेतक",
         "tour_steps": [
-            ("⬅️ संकेतक 1: नेविगेशन मेनू (बाएं / मोबाइल पर शीर्ष बार)", "बाईं ओर (या मोबाइल पर शीर्ष बार पर) मेनू बार देखें। बिक्री, स्टॉक, उधार, खर्च या रिपोर्ट खोलने के लिए किसी भी बटन 1–9 पर क्लिक करें।"),
-            ("↗️ संकेतक 2: भाषा और थीम स्विचर (ऊपरी दायां कोना)", "मुख्य बॉक्स के बाहर ऊपरी-दाएं कोने को देखें। 6 भाषाओं के बीच स्विच करने या डार्क, व्हाइट और डिवाइस थीम बदलने के लिए वहां दिए गए ड्रॉपडाउन तीरों का उपयोग करें।"),
+            ("⬅️ संकेतक 1: नेविगेशन मेनू (बायां साइडबार)", "बाईं ओर साइडबार मेनू खोलें (मोबाइल पर ऊपर बाईं ओर '>' पर क्लिक करें)। बिक्री, स्टॉक, उधार, खर्च या रिपोर्ट खोलने के लिए किसी भी बटन 1–9 पर क्लिक करें।"),
+            ("↗️ संकेतक 2: भाषा और थीम स्विचर (ऊपरी दायां कोना)", "मुख्य बॉक्स के बाहर ऊपरी-दाएं कोने को देखें। 6 भाषाओं के बीच स्विच करने या डार्क, व्हाइट और डिवाइस थीम बदलने के लिए पीले ड्रॉपडाउन तीरों का उपयोग करें।"),
             ("⬇️ संकेतक 3: पहले उत्पाद जोड़ें (मेनू 2 बटन)", "अपनी पहली बिक्री करने से पहले अपनी दुकान के आइटम, खरीद लागत और बिक्री मूल्य दर्ज करने के लिए पहले '2. नया स्टॉक जोड़ें' पर क्लिक करें।"),
-            ("↙️ संकेतक 4: सहायता, गाइडिंग टूर और लॉगआउट (नीचे बाएं / शीर्ष बार)", "निर्देशों की आवश्यकता होने पर किसी भी समय 'सहायता और गाइड' या 'गाइडिंग टूर' खोलने के लिए बाईं ओर 'लॉगआउट' बटन के ऊपर (या मोबाइल बार पर) देखें।")
+            ("↙️ संकेतक 4: सहायता, गाइडिंग टूर और लॉगआउट (नीचे बाएं)", "निर्देशों की आवश्यकता होने पर किसी भी समय 'सहायता और गाइड' या 'गाइडिंग टूर' खोलने के लिए बाएं साइडबार पर 'लॉगआउट' बटन के ऊपर देखें।")
         ],
         "tour_next": "आगे ➡️", "tour_prev": "⬅️ पीछे", "tour_done": "✅ टूर पूरा करें", "tour_skip": "बंद करें",
         "send_otp": "📩 OTP भेजें", "otp_sent": "आपके ईमेल पर OTP भेज दिया गया है!", "reset_btn": "✅ पासवर्ड रीसेट करें",
@@ -308,10 +308,10 @@ LANG = {
         "tour_btn": "🧭 الجولة الإرشادية",
         "tour_title": "🎉 الجولة الإرشادية - مؤشرات الأزرار والقوائم",
         "tour_steps": [
-            ("⬅️ المؤشر 1: قائمة التنقل (اليسار / الشريط العلوي على الهاتف)", "انظر إلى شريط القائمة على اليسار (أو الشريط العلوي على الهاتف). انقر فوق أي زر 1–9 لفتح المبيعات أو المخزون أو الديون أو المصروفات أو التقارير."),
-            ("↗️ المؤشر 2: مبدل اللغة والمظهر (الزاوية العلوية اليمنى)", "انظر إلى الزاوية العلوية اليمنى خارج الصندوق الرئيسي. استخدم الأسهم المنسدلة للتبديل بين 6 لغات أو التغيير بين المظهر الداكن والفاتح ومظهر الجهاز."),
+            ("⬅️ المؤشر 1: قائمة التنقل (الشريط الجانبي الأيسر)", "افتح القائمة الجانبية اليسرى (على الهاتف انقر على '>' أعلى اليسار). انقر فوق أي زر 1–9 لفتح المبيعات أو المخزون أو الديون أو المصروفات أو التقارير."),
+            ("↗️ المؤشر 2: مبدل اللغة والمظهر (الزاوية العلوية اليمنى)", "انظر إلى الزاوية العلوية اليمنى خارج الصندوق الرئيسي. استخدم الأسهم الصفراء المنسدلة للتبديل بين 6 لغات أو التغيير بين المظهر الداكن والفاتح ومظهر الجهاز."),
             ("⬇️ المؤشر 3: أضف المنتجات أولاً (زر القائمة 2)", "انقر فوق '2. إضافة أو تجديد المخزون' أولاً لإدخال منتجات متجرك وسعر الشراء وسعر البيع قبل إجراء أول عملية بيع."),
-            ("↙️ المؤشر 4: المساعدة والجولة والخروج (أسفل اليسار / الشريط العلوي)", "انظر فوق زر 'خروج' على اليسار (أو على شريط الهاتف) لفتح 'المساعدة والدليل' أو 'الجولة الإرشادية' في أي وقت تحتاج فيه إلى تعليمات.")
+            ("↙️ المؤشر 4: المساعدة والجولة والخروج (أسفل اليسار)", "انظر فوق زر 'خروج' في الشريط الجانبي الأيسر لفتح 'المساعدة والدليل' أو 'الجولة الإرشادية' في أي وقت تحتاج فيه إلى تعليمات.")
         ],
         "tour_next": "التالي ➡️", "tour_prev": "⬅️ السابق", "tour_done": "✅ إنهاء الجولة", "tour_skip": "إغلاق",
         "send_otp": "📩 إرسال رمز OTP", "otp_sent": "تم إرسال الرمز إلى بريدك الإلكتروني!", "reset_btn": "✅ إعادة تعيين كلمة المرور",
@@ -367,10 +367,10 @@ LANG = {
         "tour_btn": "🧭 新手引导",
         "tour_title": "🎉 新手引导 - 按钮与菜单指示",
         "tour_steps": [
-            ("⬅️ 指示 1：导航菜单（左侧 / 手机顶部栏）", "请看左侧（或手机顶部）的菜单栏。点击任意按钮 1–9 即可打开销售、库存、欠款、支出或报表。"),
-            ("↗️ 指示 2：语言与主题切换（右上角）", "请看主框外部的右上角。使用下拉箭头在6种语言之间切换，或更改深色、浅色和设备主题。"),
+            ("⬅️ 指示 1：导航菜单（左侧边栏）", "打开左侧边栏菜单（手机端请点击左上角的 '>'）。点击任意按钮 1–9 即可打开销售、库存、欠款、支出或报表。"),
+            ("↗️ 指示 2：语言与主题切换（右上角）", "请看主框外部的右上角。使用黄色下拉箭头在6种语言之间切换，或更改深色、浅色和设备主题。"),
             ("⬇️ 指示 3：先添加商品（菜单 2 按钮）", "在进行第一笔销售前，请先点击“2. 添加新商品/补货”录入您的商品、进价和售价。"),
-            ("↙️ 指示 4：帮助、引导与退出（左下角 / 顶部栏）", "随时需要帮助时，请看左侧“退出登录”按钮上方（或手机顶部栏）点击“帮助与指南”或“新手引导”。")
+            ("↙️ 指示 4：帮助、引导与退出（左下角）", "随时需要帮助时，请看左侧边栏“退出登录”按钮上方点击“帮助与指南”或“新手引导”。")
         ],
         "tour_next": "下一步 ➡️", "tour_prev": "⬅️ 上一步", "tour_done": "✅ 完成引导", "tour_skip": "关闭",
         "send_otp": "📩 发送验证码 (OTP)", "otp_sent": "验证码已发送至您的邮箱！", "reset_btn": "✅ 重置密码",
@@ -401,6 +401,7 @@ LANG = {
         "fcast": "🔮 未来30天市场预测", "n7": "未来7天预计销售额", "n30": "未来30天预计销售额",
         "n30_p": "未来30天预计利润", "sig": "📈 利润趋势信号与每日记录"
     },
+
     "Français (French)": {
         "btn_reg": "📝 S'inscrire (Nouvel utilisateur)", "btn_log": "🔐 Connexion (Déjà un compte)",
         "reset_tab": "🔑 Mot de passe oublié (OTP)", "user": "Utilisateur", "pass": "Mot de passe", "login_btn": "Se connecter",
@@ -426,10 +427,10 @@ LANG = {
         "tour_btn": "🧭 Visite Guidée",
         "tour_title": "🎉 Visite Guidée - Indicateurs des Boutons et Menus",
         "tour_steps": [
-            ("⬅️ INDICATEUR 1 : Menu de Navigation (Gauche / Barre Supérieure sur Mobile)", "Regardez la barre de menu à gauche (ou en haut sur mobile). Cliquez sur n'importe quel bouton 1–9 pour ouvrir Ventes, Stock, Dettes, Dépenses ou Rapports."),
-            ("↗️ INDICATEUR 2 : Sélecteur de Langue et Thème (Coin Supérieur Droit)", "Regardez dans le coin supérieur droit en dehors de la boîte principale. Utilisez les flèches déroulantes pour changer parmi 6 langues ou entre les thèmes Sombre, Clair et Appareil."),
+            ("⬅️ INDICATEUR 1 : Menu de Navigation (Barre Latérale Gauche)", "Ouvrez le menu latéral gauche (sur mobile, cliquez sur '>' en haut à gauche). Cliquez sur n'importe quel bouton 1–9 pour ouvrir Ventes, Stock, Dettes, Dépenses ou Rapports."),
+            ("↗️ INDICATEUR 2 : Sélecteur de Langue et Thème (Coin Supérieur Droit)", "Regardez dans le coin supérieur droit en dehors de la boîte principale. Utilisez les flèches jaunes pour changer parmi 6 langues ou entre les thèmes Sombre, Clair et Appareil."),
             ("⬇️ INDICATEUR 3 : Ajoutez d'Abord des Produits (Bouton Menu 2)", "Cliquez d'abord sur '2. Ajouter / Réapprovisionner Stock' pour saisir les articles de votre boutique, le prix d'achat et le prix de vente avant votre première vente."),
-            ("↙️ INDICATEUR 4 : Aide, Visite Guidée & Déconnexion (Bas Gauche / Barre Supérieure)", "Regardez au-dessus du bouton 'Déconnexion' à gauche (ou sur la barre mobile) pour ouvrir 'Aide & Guide' ou 'Visite Guidée' à tout moment.")
+            ("↙️ INDICATEUR 4 : Aide, Visite Guidée & Déconnexion (Bas Gauche)", "Regardez au-dessus du bouton 'Déconnexion' dans la barre latérale gauche pour ouvrir 'Aide & Guide' ou 'Visite Guidée' à tout moment.")
         ],
         "tour_next": "Suivant ➡️", "tour_prev": "⬅️ Retour", "tour_done": "✅ Terminer", "tour_skip": "Fermer",
         "send_otp": "📩 Envoyer OTP", "otp_sent": "Code OTP envoyé à votre adresse email !", "reset_btn": "✅ Réinitialiser le mot de passe",
@@ -501,7 +502,7 @@ dark_vars = """
     --bg-card: #000000;
     --bg-sidebar: #050505;
     --text-main: #FFFFFF;
-    --border-card: #334155;
+    --border-card: #FFD700;
     --accent: #F59E0B;
     --gold-txt: #FFD700;
     --input-bg: #000000;
@@ -516,7 +517,7 @@ light_vars = """
     --bg-card: #FFFFFF;
     --bg-sidebar: #F8FAFC;
     --text-main: #0F172A;
-    --border-card: #93C5FD;
+    --border-card: #2563EB;
     --accent: #2563EB;
     --gold-txt: #1D4ED8;
     --input-bg: #FFFFFF;
@@ -592,7 +593,7 @@ st.markdown(f"""
         background-color: var(--bg-card) !important;
         background: var(--bg-card) !important;
         opacity: 1 !important;
-        border: 2px solid #FFD700 !important;
+        border: 2px solid var(--border-card) !important;
         border-radius: 18px !important;
         padding: 1.5rem 1.6rem !important;
         position: relative !important;
@@ -602,7 +603,7 @@ st.markdown(f"""
     [data-testid="stMainBlockContainer"] * {{
         color: var(--text-main) !important;
     }}
-    /* VITUFE VYOTE VIWE VYEUSI NA MIPAKA/MAANDISHI YA NJANO/NYEUPE */
+    /* VITUFE VYOTE VIWE VYEUSI NA MISHALE/MIPAKA YA NJANO */
     .stButton > button, [data-testid="stSidebar"] button, [data-testid="stDownloadButton"] > button, [data-testid="stLinkButton"] > a {{
         background-color: #000000 !important;
         color: #FFD700 !important;
@@ -640,28 +641,21 @@ st.markdown(f"""
         background-color: #1F2937 !important;
         color: #FFD700 !important;
     }}
-    /* INPUTS & NUMBER BUTTONS ZIWE NYEUSI NA MISHALE YA NJANO */
+    /* INPUTS, NUMBER BUTTONS & PASSWORD EYE BUTTON */
     input, textarea {{
         background-color: var(--input-bg) !important;
         color: var(--text-main) !important;
         border: 1.5px solid #FFD700 !important;
     }}
-    [data-testid="stNumberInput"] button {{
-        background-color: #000000 !important;
-        color: #FFD700 !important;
-        border: 1px solid #FFD700 !important;
-    }}
-    [data-testid="stNumberInput"] button svg {{
-        fill: #FFD700 !important;
-    }}
-    [data-testid="stTextInput"] button {{
+    [data-testid="stNumberInput"] button, [data-testid="stTextInput"] button {{
         background-color: #000000 !important;
         color: #FFD700 !important;
         border: 1px solid #FFD700 !important;
         border-radius: 6px !important;
     }}
-    [data-testid="stTextInput"] button svg {{
+    [data-testid="stNumberInput"] button svg, [data-testid="stTextInput"] button svg {{
         fill: #FFD700 !important;
+        color: #FFD700 !important;
     }}
     /* VISANDUKU VYA MAELEZO (st.info, st.success, st.warning, st.error) VISIZIBWE NA NYEUPE */
     [data-testid="stAlert"], [data-testid="stAlert"] > div, div[role="alert"] {{
@@ -916,239 +910,6 @@ if st.session_state.user_id is not None:
         <div class="bg-row" style="animation-duration: 19s;">{mstari_bg}</div>
     </div>
     """, unsafe_allow_html=True)
-    st.divider()
-
-    if st.button(T["help_btn"], key="side_help", use_container_width=True):
-        st.session_state.show_help = True
-        st.rerun()
-    if st.button(T["tour_btn"], key="side_tour", use_container_width=True):
-        st.session_state.show_tour = True
-        st.session_state.tour_step = 0
-        st.rerun()
-    if st.button(T["logout"],   key="side_out",  use_container_width=True):
-        st.session_state.user_id = None
-        st.session_state.jina_duka = ""
-        st.session_state.username = ""
-        st.session_state.auth_page = None
-        st.session_state.show_help = False
-        st.session_state.show_tour = False
-        st.rerun()
-
-    st.markdown(f"""
-    <div class="shop-center-banner">
-        <div class="shop-center-text">{mstari_banner}</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    mob_c1, mob_c2, mob_c3, mob_c4 = st.columns([2.2, 0.9, 0.9, 0.8])
-    with mob_c1:
-        sel_m = st.selectbox(
-            "📌 Menu",
-            range(len(T["menus"])),
-            index=st.session_state.active_menu,
-            format_func=lambda i: T["menus"][i],
-            key="mob_menu_sel",
-            label_visibility="collapsed"
-        )
-        if sel_m != st.session_state.active_menu:
-            st.session_state.active_menu = sel_m
-            st.session_state.show_help = False
-            st.rerun()
-    with mob_c2:
-        if st.button(T["help_btn"], key="mob_help", use_container_width=True):
-            st.session_state.show_help = True
-            st.rerun()
-    with mob_c3:
-        if st.button(T["tour_btn"], key="mob_tour", use_container_width=True):
-            st.session_state.show_tour = True
-            st.session_state.tour_step = 0
-            st.rerun()
-    with mob_c4:
-        if st.button(T["logout"],   key="mob_out",  use_container_width=True):
-            st.session_state.user_id = None
-            st.session_state.jina_duka = ""
-            st.session_state.username = ""
-            st.session_state.auth_page = None
-            st.session_state.show_help = False
-            st.session_state.show_tour = False
-            st.rerun()
-
-    if st.session_state.show_tour:
-        steps = T["tour_steps"]
-        curr = st.session_state.tour_step
-        st.info(f"### {T['tour_title']}\n\n**{steps[curr][0]}**\n\n{steps[curr][1]}")
-        tc1, tc2, tc3 = st.columns([1, 1, 1])
-        with tc1:
-            if curr > 0:
-                if st.button(T["tour_prev"], use_container_width=True):
-                    st.session_state.tour_step -= 1
-                    st.rerun()
-        with tc2:
-            if curr < len(steps) - 1:
-                if st.button(T["tour_next"], use_container_width=True):
-                    st.session_state.tour_step += 1
-                    st.rerun()
-            else:
-                if st.button(T["tour_done"], use_container_width=True):
-                    st.session_state.show_tour = False
-                    st.rerun()
-        with tc3:
-            if st.button(T["tour_skip"], use_container_width=True):
-                st.session_state.show_tour = False
-                st.rerun()
-        st.divider()
-
-    if st.session_state.show_help:
-        st.header(T["help_title"])
-        st.write(T["help_intro"])
-if st.session_state.user_id is None:
-    st.caption(f"🕒 {muda_kamili} (EAT)")
-
-    if st.session_state.auth_page is None:
-        c1, c2 = st.columns(2)
-        with c1:
-            if st.button(T["btn_reg"], use_container_width=True):
-                st.session_state.auth_page = "Register"
-                st.rerun()
-        with c2:
-            if st.button(T["btn_log"], use_container_width=True):
-                st.session_state.auth_page = "Sign In"
-                st.rerun()
-
-    elif st.session_state.auth_page == "Register":
-        if st.button(T["btn_log"]):
-            st.session_state.auth_page = "Sign In"
-            st.rerun()
-        st.subheader(T["btn_reg"])
-        d_new = st.text_input(T["shop_name"])
-        e_new = st.text_input(T["email"])
-        u_new = st.text_input(T["user"], key="r_user")
-        p_new = st.text_input(T["pass"], type="password", key="r_pass")
-        p_cnf = st.text_input(T["conf_pass"], type="password")
-        if st.button(T["signup_btn"], use_container_width=True):
-            if not d_new or not e_new or not u_new or not p_new:
-                st.warning(T["fill_all"])
-            elif p_new != p_cnf:
-                st.error(T["pass_err"])
-            else:
-                try:
-                    conn = get_conn()
-                    cur = conn.cursor()
-                    cur.execute(
-                        "INSERT INTO watumiaji (jina_duka, email, username, password_hash) VALUES (%s, %s, %s, %s)",
-                        (d_new.strip(), e_new.strip(), u_new.strip(), hash_password(p_new))
-                    )
-                    conn.commit()
-                    cur.close()
-                    conn.close()
-                    st.session_state.reg_ok = True
-                    st.session_state.is_new_account = True
-                    st.session_state.auth_page = "Sign In"
-                    st.rerun()
-                except Exception as e:
-                    st.error(f"Error: {e}")
-
-    elif st.session_state.auth_page == "Sign In":
-        top1, top2 = st.columns(2)
-        with top1:
-            if st.button(T["btn_reg"]):
-                st.session_state.auth_page = "Register"
-                st.rerun()
-        with top2:
-            if st.button(T["reset_tab"]):
-                st.session_state.auth_page = "Reset"
-                st.rerun()
-
-        if st.session_state.get("reg_ok"):
-            st.success(T["reg_ok"])
-            st.session_state.reg_ok = False
-
-        st.subheader(T["btn_log"])
-        u_in = st.text_input(T["user"], key="l_user")
-        p_in = st.text_input(T["pass"], type="password", key="l_pass")
-        if st.button(T["login_btn"], use_container_width=True):
-            conn = get_conn()
-            try:
-                cur = conn.cursor()
-                cur.execute(
-                    "SELECT id, jina_duka, username FROM watumiaji WHERE username = %s AND password_hash = %s",
-                    (u_in.strip(), hash_password(p_in))
-                )
-                row = cur.fetchone()
-            finally:
-                cur.close()
-                conn.close()
-
-            if row:
-                st.session_state.user_id, st.session_state.jina_duka, st.session_state.username = row[0], row[1], row[2]
-                if st.session_state.get("is_new_account"):
-                    st.session_state.show_tour = True
-                    st.session_state.tour_step = 0
-                    st.session_state.is_new_account = False
-                st.rerun()
-            else:
-                st.error(T["login_err"])
-
-    elif st.session_state.auth_page == "Reset":
-        if st.button(T["btn_log"]):
-            st.session_state.auth_page = "Sign In"
-            st.rerun()
-        st.subheader(T["reset_tab"])
-        reset_email = st.text_input(T["email"])
-        if st.button(T["send_otp"]):
-            conn = get_conn()
-            try:
-                cur = conn.cursor()
-                cur.execute("SELECT id FROM watumiaji WHERE email = %s", (reset_email.strip(),))
-                if cur.fetchone():
-                    otp = str(random.randint(100000, 999999))
-                    cur.execute("UPDATE watumiaji SET otp_code = %s WHERE email = %s", (otp, reset_email.strip()))
-                    conn.commit()
-                    res = tuma_otp_email(reset_email.strip(), otp)
-                    st.success(T["otp_sent"]) if res is True else st.warning(f"OTP: {otp}")
-                else:
-                    st.error(T["login_err"])
-            finally:
-                cur.close()
-                conn.close()
-
-        otp_in = st.text_input("OTP")
-        new_p = st.text_input(T["pass"], type="password")
-        if st.button(T["reset_btn"]):
-            conn = get_conn()
-            try:
-                cur = conn.cursor()
-                cur.execute("SELECT id FROM watumiaji WHERE email = %s AND otp_code = %s", (reset_email.strip(), otp_in.strip()))
-                if cur.fetchone() and new_p:
-                    cur.execute(
-                        "UPDATE watumiaji SET password_hash = %s, otp_code = NULL WHERE email = %s",
-                        (hash_password(new_p), reset_email.strip())
-                    )
-                    conn.commit()
-                    st.session_state.reg_ok = True
-                    st.session_state.auth_page = "Sign In"
-                    st.rerun()
-                else:
-                    st.error(T["login_err"])
-            finally:
-                cur.close()
-                conn.close()
-
-if st.session_state.user_id is not None:
-    uid = st.session_state.user_id
-    duka_bg = st.session_state.jina_duka.upper()
-    mstari_bg = (f"{duka_bg}  •  ") * 15
-    mstari_banner = (f"🏪 {duka_bg}  •  ") * 12
-
-    st.markdown(f"""
-    <div class="bg-wall">
-        <div class="bg-row">{mstari_bg}</div>
-        <div class="bg-row" style="animation-duration: 28s;">{mstari_bg}</div>
-        <div class="bg-row" style="animation-duration: 21s;">{mstari_bg}</div>
-        <div class="bg-row" style="animation-duration: 25s;">{mstari_bg}</div>
-        <div class="bg-row" style="animation-duration: 19s;">{mstari_bg}</div>
-    </div>
-    """, unsafe_allow_html=True)
 
     with st.sidebar:
         st.caption(f"🕒 {muda_kamili}")
@@ -1183,7 +944,6 @@ if st.session_state.user_id is not None:
     </div>
     """, unsafe_allow_html=True)
 
-      
     if st.session_state.show_tour:
         steps = T["tour_steps"]
         curr = st.session_state.tour_step
@@ -1208,6 +968,7 @@ if st.session_state.user_id is not None:
                 st.session_state.show_tour = False
                 st.rerun()
         st.divider()
+
     if st.session_state.show_help:
         st.header(T["help_title"])
         st.write(T["help_intro"])
@@ -1274,7 +1035,7 @@ if st.session_state.user_id is not None:
             elif menu_idx == 1:
                 st.header(T["menus"][1])
                 aina_stock = st.radio(T["stk_act"], [T["new_p"], T["restk"]])
-            if aina_stock == T["new_p"]:
+                if aina_stock == T["new_p"]:
                     jina = st.text_input(T["p_name"])
                     nunua = soma_kiasi(st.text_input(T["buy_p"]))
                     uza = soma_kiasi(st.text_input(T["sell_p"]))
@@ -1291,7 +1052,7 @@ if st.session_state.user_id is not None:
                             )
                             conn.commit()
                             st.success(f"✅ {jina.strip()} ({kodi}) | {nunua * idadi:,.0f}")
-            else:
+                else:
                     df_old = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s ORDER BY id", (uid,))
                     if df_old.empty:
                         st.info(T["no_stock"])
@@ -1575,3 +1336,4 @@ if st.session_state.user_id is not None:
         finally:
             cur.close()
             conn.close()
+                    
