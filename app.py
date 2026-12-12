@@ -729,8 +729,39 @@ st.markdown(f"""
     .pby-sub {{
         font-size: 9px; color: var(--pby-sub) !important; font-weight: 800; letter-spacing: 1px;
     }}
+        .mobile-only-nav {{ display: none; }}
+    @media (max-width: 768px) {{
+        .mobile-only-nav {{ display: block !important; margin-bottom: 12px; }}
+    }}
 </style>
 """, unsafe_allow_html=True)
+def onyesha_powered_by():
+    st.markdown("""
+    <div class="pby-box">
+        <span style="font-size:16px;">🐆</span>
+        <div>
+            <div class="pby-sub">POWERED BY</div>
+            <div>
+                <span class="jgr-let" style="color:#FF3B30 !important; animation-delay:0.0s;">J</span>
+                <span class="jgr-let" style="color:#F59E0B !important; animation-delay:0.1s;">A</span>
+                <span class="jgr-let" style="color:#EAB308 !important; animation-delay:0.2s;">G</span>
+                <span class="jgr-let" style="color:#16A34A !important; animation-delay:0.3s;">U</span>
+                <span class="jgr-let" style="color:#0D9488 !important; animation-delay:0.4s;">A</span>
+                <span class="jgr-let" style="color:#0284C7 !important; animation-delay:0.5s;">R</span>
+                <span style="display:inline-block; width:4px;"></span>
+                <span class="jgr-let" style="color:#2563EB !important; animation-delay:0.6s;">S</span>
+                <span class="jgr-let" style="color:#4F46E5 !important; animation-delay:0.7s;">Y</span>
+                <span class="jgr-let" style="color:#9333EA !important; animation-delay:0.8s;">S</span>
+                <span class="jgr-let" style="color:#DB2777 !important; animation-delay:0.9s;">T</span>
+                <span class="jgr-let" style="color:#D97706 !important; animation-delay:1.0s;">E</span>
+                <span class="jgr-let" style="color:#059669 !important; animation-delay:1.1s;">M</span>
+                <span style="display:inline-block; width:4px;"></span>
+                <span class="jgr-let" style="color:#0284C7 !important; animation-delay:1.2s;">T</span>
+                <span class="jgr-let" style="color:#E11D48 !important; animation-delay:1.3s;">Z</span>
+            </div>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 top_bar = st.container()
 with top_bar:
@@ -946,6 +977,41 @@ if st.session_state.user_id is not None:
         <div class="shop-center-text">{mstari_banner}</div>
     </div>
     """, unsafe_allow_html=True)
+    st.markdown('<div class="mobile-only-nav">', unsafe_allow_html=True)
+    with st.expander(f"📱 {T['menu_suf']} | {T['help_btn']} | {T['logout']}", expanded=True):
+        m_sel = st.selectbox(
+            T["menu_suf"],
+            range(len(T["menus"])),
+            index=st.session_state.active_menu,
+            format_func=lambda i: T["menus"][i],
+            key="mob_only_menu"
+        )
+        if m_sel != st.session_state.active_menu:
+            st.session_state.active_menu = m_sel
+            st.session_state.show_help = False
+            st.rerun()
+
+        mb1, mb2, mb3 = st.columns(3)
+        with mb1:
+            if st.button(T["help_btn"], key="mob_only_help", use_container_width=True):
+                st.session_state.show_help = True
+                st.rerun()
+        with mb2:
+            if st.button(T["tour_btn"], key="mob_only_tour", use_container_width=True):
+                st.session_state.show_tour = True
+                st.session_state.tour_step = 0
+                st.rerun()
+        with mb3:
+            if st.button(T["logout"], key="mob_only_out", use_container_width=True):
+                st.session_state.user_id = None
+                st.session_state.jina_duka = ""
+                st.session_state.username = ""
+                st.session_state.auth_page = None
+                st.session_state.show_help = False
+                st.session_state.show_tour = False
+                st.rerun()
+    st.markdown('</div>', unsafe_allow_html=True)
+
 
     if st.session_state.show_tour:
         steps = T["tour_steps"]
