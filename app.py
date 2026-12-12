@@ -546,7 +546,6 @@ else:
         :root {{ {dark_vars} }}
     }}
     """
-
 st.markdown(f"""
 <style>
     {theme_css}
@@ -586,28 +585,65 @@ st.markdown(f"""
         background: transparent !important;
         z-index: 20 !important;
     }}
-    /* SIDEBAR IBADILIKE NA THEME (DARK AU WHITE) */
-    [data-testid="stSidebar"], [data-testid="stSidebarContent"] {{
+    /* COLUMN YA KUSHOTO (SIDEBAR) IONEKANE KWENYE PC NA SIMU BILA KUFUNIKA NA NYEUPE */
+    [data-testid="stSidebar"], [data-testid="stSidebarContent"], [data-testid="stSidebarUserContent"] {{
         background-color: var(--bg-sidebar) !important;
         background: var(--bg-sidebar) !important;
         border-right: 2px solid var(--border-card) !important;
         z-index: 30 !important;
     }}
-    [data-testid="stSidebar"] * {{
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] div,
+    [data-testid="stSidebar"] label {{
         color: var(--text-main) !important;
+        background-color: transparent !important;
     }}
-    /* PAGE YA KATI IWE SOLID KABISA (ISIPITISHE MAANDISHI YA NYUMA) */
+    /* VITUFE VYA SIDEBAR (MENU 1-9, HELP, TOUR, LOGOUT) VISIFUNIKE NA NYEUPE */
+    [data-testid="stSidebar"] button,
+    [data-testid="stSidebar"] button[kind="primary"],
+    [data-testid="stSidebar"] button[kind="secondary"] {{
+        background-color: var(--bg-btn) !important;
+        background: var(--bg-btn) !important;
+        color: var(--txt-btn) !important;
+        border: 1.5px solid var(--border-btn) !important;
+        border-radius: 8px !important;
+        font-weight: 800 !important;
+        opacity: 1 !important;
+    }}
+    [data-testid="stSidebar"] button * {{
+        color: var(--txt-btn) !important;
+        background: transparent !important;
+    }}
+    [data-testid="stSidebar"] button[kind="primary"] {{
+        border: 2.5px solid #10B981 !important;
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.45) !important;
+    }}
+    @media (max-width: 768px) {{
+        [data-testid="stSidebar"] {{
+            min-width: 175px !important;
+            max-width: 195px !important;
+            transform: none !important;
+            visibility: visible !important;
+            display: block !important;
+        }}
+        [data-testid="stSidebar"][aria-expanded="false"] {{
+            margin-left: 0 !important;
+            transform: translateX(0px) !important;
+        }}
+    }}
+    /* SANDUKU LA KATI LIWE SOLID KABISA */
     section.main .block-container,
     [data-testid="stMainBlockContainer"],
     .stMainBlockContainer {{
         max-width: 960px !important;
-        margin: 0.6rem auto !important;
+        margin: 0.5rem auto !important;
         background-color: var(--bg-card) !important;
         background: var(--bg-card) !important;
         opacity: 1 !important;
         border: 2px solid var(--border-card) !important;
         border-radius: 18px !important;
-        padding: 1.5rem 1.6rem !important;
+        padding: 1.4rem 1.5rem !important;
         position: relative !important;
         z-index: 15 !important;
         box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35) !important;
@@ -615,9 +651,8 @@ st.markdown(f"""
     [data-testid="stMainBlockContainer"] * {{
         color: var(--text-main) !important;
     }}
-    /* VITUFE VYOTE (PAMOJA NA MENU 1-9) VIBADILIKE NA BACKGROUND YA THEME */
+    /* VITUFE VYA PAGE YA KATI */
     .stButton > button,
-    [data-testid="stSidebar"] button,
     [data-testid="stDownloadButton"] > button,
     [data-testid="stLinkButton"] > a {{
         background-color: var(--bg-btn) !important;
@@ -628,16 +663,10 @@ st.markdown(f"""
         font-weight: 800 !important;
     }}
     .stButton > button *,
-    [data-testid="stSidebar"] button *,
     [data-testid="stDownloadButton"] > button * {{
         color: var(--txt-btn) !important;
     }}
-    .stButton > button:hover,
-    [data-testid="stSidebar"] button:hover {{
-        background-color: var(--hover-bg) !important;
-        border-color: var(--accent) !important;
-    }}
-    /* DROPDOWN ZOTE (LUGHA, THEME, BIDHAA) ZIENDANE NA THEME NA MISHALE YAKE */
+    /* DROPDOWN ZOTE (LUGHA, THEME, BIDHAA) */
     div[data-baseweb="select"] > div,
     div[data-baseweb="select"] > div > div {{
         background-color: var(--input-bg) !important;
@@ -664,7 +693,7 @@ st.markdown(f"""
         background-color: var(--hover-bg) !important;
         color: var(--txt-btn) !important;
     }}
-    /* INPUTS, NUMBER BUTTONS & PASSWORD EYE BUTTON */
+    /* INPUTS, NUMBER BUTTONS & PASSWORD EYE */
     input, textarea {{
         background-color: var(--input-bg) !important;
         color: var(--text-main) !important;
@@ -699,7 +728,7 @@ st.markdown(f"""
         color: var(--txt-btn) !important;
         font-weight: 800 !important;
     }}
-    /* BACKGROUND WALL YA NYUMA KABISA (CHINI YA SANDUKU LA KATI) */
+    /* BACKGROUND WALL YA NYUMA */
     .bg-wall {{
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
         overflow: hidden; pointer-events: none; z-index: 0 !important;
@@ -729,12 +758,9 @@ st.markdown(f"""
     .pby-sub {{
         font-size: 9px; color: var(--pby-sub) !important; font-weight: 800; letter-spacing: 1px;
     }}
-        .mobile-only-nav {{ display: none; }}
-    @media (max-width: 768px) {{
-        .mobile-only-nav {{ display: block !important; margin-bottom: 12px; }}
-    }}
 </style>
 """, unsafe_allow_html=True)
+
 def onyesha_powered_by():
     st.markdown("""
     <div class="pby-box">
@@ -977,41 +1003,6 @@ if st.session_state.user_id is not None:
         <div class="shop-center-text">{mstari_banner}</div>
     </div>
     """, unsafe_allow_html=True)
-    st.markdown('<div class="mobile-only-nav">', unsafe_allow_html=True)
-    with st.expander(f"📱 {T['menu_suf']} | {T['help_btn']} | {T['logout']}", expanded=True):
-        m_sel = st.selectbox(
-            T["menu_suf"],
-            range(len(T["menus"])),
-            index=st.session_state.active_menu,
-            format_func=lambda i: T["menus"][i],
-            key="mob_only_menu"
-        )
-        if m_sel != st.session_state.active_menu:
-            st.session_state.active_menu = m_sel
-            st.session_state.show_help = False
-            st.rerun()
-
-        mb1, mb2, mb3 = st.columns(3)
-        with mb1:
-            if st.button(T["help_btn"], key="mob_only_help", use_container_width=True):
-                st.session_state.show_help = True
-                st.rerun()
-        with mb2:
-            if st.button(T["tour_btn"], key="mob_only_tour", use_container_width=True):
-                st.session_state.show_tour = True
-                st.session_state.tour_step = 0
-                st.rerun()
-        with mb3:
-            if st.button(T["logout"], key="mob_only_out", use_container_width=True):
-                st.session_state.user_id = None
-                st.session_state.jina_duka = ""
-                st.session_state.username = ""
-                st.session_state.auth_page = None
-                st.session_state.show_help = False
-                st.session_state.show_tour = False
-                st.rerun()
-    st.markdown('</div>', unsafe_allow_html=True)
-
 
     if st.session_state.show_tour:
         steps = T["tour_steps"]
