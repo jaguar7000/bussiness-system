@@ -159,7 +159,6 @@ LANG = {
             "4. Wateja & Madeni", "5. Lipa Deni & WhatsApp", "6. Ukumbusho Madeni",
             "7. Matumizi ya Siku", "8. Mtaji & Faida ya Siku", "9. Utabiri wa Soko",
         ],
-    },
         "हिन्दी (Hindi)": {
         "btn_reg": "📝 नया खाता (नया उपयोगकर्ता)",
         "btn_log": "🔐 लॉगिन (पहले से खाता है)",
