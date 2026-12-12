@@ -1291,7 +1291,7 @@ if st.session_state.user_id is not None:
                             )
                             conn.commit()
                             st.success(f"✅ {jina.strip()} ({kodi}) | {nunua * idadi:,.0f}")
-                else:
+            else:
                     df_old = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s ORDER BY id", (uid,))
                     if df_old.empty:
                         st.info(T["no_stock"])
