@@ -498,24 +498,32 @@ def pata_wakati_tz():
 siku_leo, tarehe_leo, muda_kamili = pata_wakati_tz()
 # --- DYNAMIC THEME CSS (0: DARK, 1: WHITE, 2: DEVICE/SYSTEM) ---
 dark_vars = """
-    --bg-app: linear-gradient(135deg, #111827 0%, #1F2937 50%, #374151 100%);
+    --bg-app: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
     --bg-card: #000000;
-    --bg-sidebar: #050505;
+    --bg-sidebar: #090D16;
+    --bg-btn: #000000;
+    --txt-btn: #FFD700;
+    --border-btn: #FFD700;
+    --arrow-col: #FFD700;
     --text-main: #FFFFFF;
     --border-card: #FFD700;
     --accent: #F59E0B;
     --gold-txt: #FFD700;
     --input-bg: #000000;
-    --hover-bg: #1F2937;
+    --hover-bg: #1E293B;
     --pby-bg: #000000;
     --pby-border: #F59E0B;
     --pby-sub: #CBD5E1;
 """
 
 light_vars = """
-    --bg-app: linear-gradient(135deg, #EFF6FF 0%, #E2E8F0 50%, #DBEAFE 100%);
+    --bg-app: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 50%, #BFDBFE 100%);
     --bg-card: #FFFFFF;
     --bg-sidebar: #F8FAFC;
+    --bg-btn: #FFFFFF;
+    --txt-btn: #1E3A8A;
+    --border-btn: #2563EB;
+    --arrow-col: #1D4ED8;
     --text-main: #0F172A;
     --border-card: #2563EB;
     --accent: #2563EB;
@@ -578,16 +586,20 @@ st.markdown(f"""
         background: transparent !important;
         z-index: 20 !important;
     }}
-    [data-testid="stSidebar"] {{
+    /* SIDEBAR IBADILIKE NA THEME (DARK AU WHITE) */
+    [data-testid="stSidebar"], [data-testid="stSidebarContent"] {{
         background-color: var(--bg-sidebar) !important;
-        border-right: 2px solid #FFD700 !important;
+        background: var(--bg-sidebar) !important;
+        border-right: 2px solid var(--border-card) !important;
         z-index: 30 !important;
     }}
     [data-testid="stSidebar"] * {{
         color: var(--text-main) !important;
     }}
-    /* SANDUKU LA KATI LIWE SOLID KABISA (LISIPITISHE MAANDISHI YA NYUMA) */
-    [data-testid="stMainBlockContainer"], .block-container {{
+    /* PAGE YA KATI IWE SOLID KABISA (ISIPITISHE MAANDISHI YA NYUMA) */
+    section.main .block-container,
+    [data-testid="stMainBlockContainer"],
+    .stMainBlockContainer {{
         max-width: 960px !important;
         margin: 0.6rem auto !important;
         background-color: var(--bg-card) !important;
@@ -598,75 +610,93 @@ st.markdown(f"""
         padding: 1.5rem 1.6rem !important;
         position: relative !important;
         z-index: 15 !important;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75) !important;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35) !important;
     }}
     [data-testid="stMainBlockContainer"] * {{
         color: var(--text-main) !important;
     }}
-    /* VITUFE VYOTE VIWE VYEUSI NA MISHALE/MIPAKA YA NJANO */
-    .stButton > button, [data-testid="stSidebar"] button, [data-testid="stDownloadButton"] > button, [data-testid="stLinkButton"] > a {{
-        background-color: #000000 !important;
-        color: #FFD700 !important;
-        border: 1.5px solid #FFD700 !important;
+    /* VITUFE VYOTE (PAMOJA NA MENU 1-9) VIBADILIKE NA BACKGROUND YA THEME */
+    .stButton > button,
+    [data-testid="stSidebar"] button,
+    [data-testid="stDownloadButton"] > button,
+    [data-testid="stLinkButton"] > a {{
+        background-color: var(--bg-btn) !important;
+        background: var(--bg-btn) !important;
+        color: var(--txt-btn) !important;
+        border: 1.5px solid var(--border-btn) !important;
         border-radius: 8px !important;
         font-weight: 800 !important;
     }}
-    .stButton > button:hover, [data-testid="stSidebar"] button:hover {{
-        background-color: #1F2937 !important;
-        color: #FFFFFF !important;
-        border-color: #F59E0B !important;
+    .stButton > button *,
+    [data-testid="stSidebar"] button *,
+    [data-testid="stDownloadButton"] > button * {{
+        color: var(--txt-btn) !important;
     }}
-    /* DROPDOWN ZOTE (LUGHA, THEME, BIDHAA) ZIWE NYEUSI NA MISHALE YA NJANO */
+    .stButton > button:hover,
+    [data-testid="stSidebar"] button:hover {{
+        background-color: var(--hover-bg) !important;
+        border-color: var(--accent) !important;
+    }}
+    /* DROPDOWN ZOTE (LUGHA, THEME, BIDHAA) ZIENDANE NA THEME NA MISHALE YAKE */
     div[data-baseweb="select"] > div,
     div[data-baseweb="select"] > div > div {{
-        background-color: #000000 !important;
-        color: #FFFFFF !important;
-        border: 1.5px solid #FFD700 !important;
+        background-color: var(--input-bg) !important;
+        color: var(--text-main) !important;
+        border: 1.5px solid var(--border-btn) !important;
         border-radius: 8px !important;
     }}
-    div[data-baseweb="select"] span, div[data-baseweb="select"] div {{
-        color: #FFFFFF !important;
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] div {{
+        color: var(--text-main) !important;
     }}
     div[data-baseweb="select"] svg {{
-        fill: #FFD700 !important;
-        color: #FFD700 !important;
+        fill: var(--arrow-col) !important;
+        color: var(--arrow-col) !important;
         width: 22px !important;
         height: 22px !important;
     }}
-    ul[data-baseweb="menu"], ul[data-baseweb="menu"] li {{
-        background-color: #000000 !important;
-        color: #FFFFFF !important;
+    ul[data-baseweb="menu"],
+    ul[data-baseweb="menu"] li {{
+        background-color: var(--bg-card) !important;
+        color: var(--text-main) !important;
     }}
     ul[data-baseweb="menu"] li:hover {{
-        background-color: #1F2937 !important;
-        color: #FFD700 !important;
+        background-color: var(--hover-bg) !important;
+        color: var(--txt-btn) !important;
     }}
     /* INPUTS, NUMBER BUTTONS & PASSWORD EYE BUTTON */
     input, textarea {{
         background-color: var(--input-bg) !important;
         color: var(--text-main) !important;
-        border: 1.5px solid #FFD700 !important;
+        border: 1.5px solid var(--border-btn) !important;
     }}
-    [data-testid="stNumberInput"] button, [data-testid="stTextInput"] button {{
-        background-color: #000000 !important;
-        color: #FFD700 !important;
-        border: 1px solid #FFD700 !important;
+    [data-testid="stNumberInput"] button,
+    [data-testid="stTextInput"] button {{
+        background-color: var(--bg-btn) !important;
+        color: var(--arrow-col) !important;
+        border: 1px solid var(--border-btn) !important;
         border-radius: 6px !important;
     }}
-    [data-testid="stNumberInput"] button svg, [data-testid="stTextInput"] button svg {{
-        fill: #FFD700 !important;
-        color: #FFD700 !important;
+    [data-testid="stNumberInput"] button svg,
+    [data-testid="stTextInput"] button svg {{
+        fill: var(--arrow-col) !important;
+        color: var(--arrow-col) !important;
     }}
-    /* VISANDUKU VYA MAELEZO (st.info, st.success, st.warning, st.error) VISIZIBWE NA NYEUPE */
-    [data-testid="stAlert"], [data-testid="stAlert"] > div, div[role="alert"] {{
+    /* VISANDUKU VYA MAELEZO (st.info, st.success, st.warning, st.error) */
+    [data-testid="stAlert"],
+    [data-testid="stAlert"] > div,
+    div[role="alert"] {{
         background-color: var(--bg-card) !important;
         background: var(--bg-card) !important;
-        border: 1.5px solid #FFD700 !important;
+        border: 1.5px solid var(--border-btn) !important;
         border-radius: 10px !important;
         opacity: 1 !important;
     }}
-    [data-testid="stAlert"] p, [data-testid="stAlert"] span, [data-testid="stAlert"] div, div[role="alert"] * {{
-        color: var(--gold-txt) !important;
+    [data-testid="stAlert"] p,
+    [data-testid="stAlert"] span,
+    [data-testid="stAlert"] div,
+    div[role="alert"] * {{
+        color: var(--txt-btn) !important;
         font-weight: 800 !important;
     }}
     /* BACKGROUND WALL YA NYUMA KABISA (CHINI YA SANDUKU LA KATI) */
@@ -683,7 +713,8 @@ st.markdown(f"""
     /* BANNER YA JINA LA BIASHARA JUU KATIKATI */
     .shop-center-banner {{
         width: 100%; overflow: hidden; white-space: nowrap;
-        background-color: var(--bg-card) !important; border: 2px solid #FFD700;
+        background-color: var(--bg-card) !important;
+        border: 2px solid var(--border-card);
         border-radius: 12px; padding: 12px 0; margin-bottom: 16px;
     }}
     .shop-center-text {{
@@ -700,34 +731,6 @@ st.markdown(f"""
     }}
 </style>
 """, unsafe_allow_html=True)
-
-def onyesha_powered_by():
-    st.markdown("""
-    <div class="pby-box">
-        <span style="font-size:16px;">🐆</span>
-        <div>
-            <div class="pby-sub">POWERED BY</div>
-            <div>
-                <span class="jgr-let" style="color:#FF3B30 !important; animation-delay:0.0s;">J</span>
-                <span class="jgr-let" style="color:#F59E0B !important; animation-delay:0.1s;">A</span>
-                <span class="jgr-let" style="color:#EAB308 !important; animation-delay:0.2s;">G</span>
-                <span class="jgr-let" style="color:#16A34A !important; animation-delay:0.3s;">U</span>
-                <span class="jgr-let" style="color:#0D9488 !important; animation-delay:0.4s;">A</span>
-                <span class="jgr-let" style="color:#0284C7 !important; animation-delay:0.5s;">R</span>
-                <span style="display:inline-block; width:4px;"></span>
-                <span class="jgr-let" style="color:#2563EB !important; animation-delay:0.6s;">S</span>
-                <span class="jgr-let" style="color:#4F46E5 !important; animation-delay:0.7s;">Y</span>
-                <span class="jgr-let" style="color:#9333EA !important; animation-delay:0.8s;">S</span>
-                <span class="jgr-let" style="color:#DB2777 !important; animation-delay:0.9s;">T</span>
-                <span class="jgr-let" style="color:#D97706 !important; animation-delay:1.0s;">E</span>
-                <span class="jgr-let" style="color:#059669 !important; animation-delay:1.1s;">M</span>
-                <span style="display:inline-block; width:4px;"></span>
-                <span class="jgr-let" style="color:#0284C7 !important; animation-delay:1.2s;">T</span>
-                <span class="jgr-let" style="color:#E11D48 !important; animation-delay:1.3s;">Z</span>
-            </div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
 
 top_bar = st.container()
 with top_bar:
