@@ -1,39 +1,48 @@
-import streamlit as st
-import psycopg2
-import pandas as pd
+import hashlib
 import io
 import os
 import random
-import hashlib
 import smtplib
 import urllib.parse
+from datetime import datetime, timedelta, timezone
 from email.mime.text import MIMEText
-from datetime import datetime, timezone, timedelta
+
+import pandas as pd
+import psycopg2
+import streamlit as st
 from fpdf import FPDF
 
 st.set_page_config(page_title="Jaguar System TZ", page_icon="🐆", layout="wide")
 
-DATABASE_URL = os.environ.get("DATABASE_URL") or st.secrets["DATABASE_URL"]
-SENDER_EMAIL = os.environ.get("SENDER_EMAIL") or st.secrets["SENDER_EMAIL"]
-SENDER_PASSWORD = os.environ.get("SENDER_PASSWORD") or st.secrets["SENDER_PASSWORD"]
 
-def pata_wakati_tz(days=None, time_w="Saa"):
-    sasa = datetime.now(timezone(timedelta(hours=3)))
-    siku_wiki = days or ["Jumatatu", "Jumanne", "Jumatano", "Alhamisi", "Ijumaa", "Jumamosi", "Jumapili"]
-    siku = siku_wiki[sasa.weekday()]
-    tarehe = sasa.strftime("%d/%m/%Y")
-    saa = sasa.strftime("%H:%M:%S")
-    return siku, tarehe, f"{siku}, {tarehe} | {time_w} {saa}"
+def pata_siri(jina):
+    val = os.environ.get(jina)
+    if val:
+        return val
+    try:
+        return st.secrets[jina]
+    except Exception:
+        return ""
+
+
+DATABASE_URL = pata_siri("DATABASE_URL")
+SENDER_EMAIL = pata_siri("SENDER_EMAIL")
+SENDER_PASSWORD = pata_siri("SENDER_PASSWORD")
+
 
 def get_conn():
     return psycopg2.connect(DATABASE_URL, connect_timeout=10)
+
 
 def soma_jedwali(cur, query, params=()):
     cur.execute(query, params)
     safu = [desc[0] for desc in cur.description]
     return pd.DataFrame(cur.fetchall(), columns=safu)
+
+
 def hash_password(password):
     return hashlib.sha256(password.encode()).hexdigest()
+
 
 def soma_kiasi(maandishi):
     try:
@@ -42,9 +51,10 @@ def soma_kiasi(maandishi):
     except ValueError:
         return 0.0
 
+
 def tuma_otp_email(recipient_email, otp_code):
     try:
-        msg = MIMEText(f"Jaguar System TZ Security Code (OTP): {otp_code}\n\nUse this code to reset your password.")
+        msg = MIMEText(f"Jaguar System TZ OTP: {otp_code}\n\nUse this code to reset your password.")
         msg["Subject"] = "Jaguar System TZ - Password Reset OTP"
         msg["From"] = SENDER_EMAIL
         msg["To"] = recipient_email
@@ -55,35 +65,38 @@ def tuma_otp_email(recipient_email, otp_code):
     except Exception as e:
         return str(e)
 
+
 def tengeneza_risiti_pdf(duka, risiti, muda_kamili, mteja, simu, bidhaa, idadi, jumla, lipwa, deni, hali):
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Arial", "B", 16)
-    pdf.cell(0, 10, f"{duka.upper()}", ln=True, align="C")
+    pdf.cell(0, 10, str(duka).upper().encode("latin1", "replace").decode("latin1"), ln=True, align="C")
     pdf.set_font("Arial", "", 10)
-    pdf.cell(0, 8, f"Receipt No: {risiti} | {muda_kamili}", ln=True, align="C")
+    pdf.cell(0, 8, f"Receipt: {risiti} | {muda_kamili}".encode("latin1", "replace").decode("latin1"), ln=True, align="C")
     pdf.ln(5)
     pdf.set_font("Arial", "", 11)
-    pdf.cell(0, 8, f"Customer: {mteja} ({simu})", ln=True)
+    pdf.cell(0, 8, f"Customer: {mteja} ({simu})".encode("latin1", "replace").decode("latin1"), ln=True)
     pdf.set_font("Arial", "B", 11)
     pdf.cell(90, 8, "Product", 1)
     pdf.cell(30, 8, "Qty", 1)
-    pdf.cell(70, 8, "Total Amount", 1, ln=True)
+    pdf.cell(70, 8, "Total", 1, ln=True)
     pdf.set_font("Arial", "", 11)
-    pdf.cell(90, 8, str(bidhaa), 1)
+    pdf.cell(90, 8, str(bidhaa).encode("latin1", "replace").decode("latin1"), 1)
     pdf.cell(30, 8, str(idadi), 1)
     pdf.cell(70, 8, f"{jumla:,.0f}", 1, ln=True)
     pdf.ln(5)
-    pdf.cell(0, 8, f"Amount Paid: {lipwa:,.0f} | Remaining Balance: {deni:,.0f}", ln=True)
+    pdf.cell(0, 8, f"Paid: {lipwa:,.0f} | Balance: {deni:,.0f}", ln=True)
     pdf.set_font("Arial", "B", 11)
-    pdf.cell(0, 8, f"Payment Status: {hali}", ln=True)
+    pdf.cell(0, 8, f"Status: {hali}", ln=True)
     return bytes(pdf.output(dest="S").encode("latin1"))
+
 
 def badili_kuwa_excel(df):
     output = io.BytesIO()
     with pd.ExcelWriter(output, engine="openpyxl") as writer:
         df.to_excel(writer, index=False, sheet_name="Business_Report")
     return output.getvalue()
+
 
 def tengeneza_link_whatsapp(simu, ujumbe):
     namba = "".join(filter(str.isdigit, str(simu)))
@@ -92,49 +105,27 @@ def tengeneza_link_whatsapp(simu, ujumbe):
     elif len(namba) == 9:
         namba = "255" + namba
     if len(namba) >= 11:
-        return f"https://wa.me{namba}?text={urllib.parse.quote(ujumbe)}"
+        return f"https://whatsapp.com{namba}&text={urllib.parse.quote(ujumbe)}"
     return None
+
 
 def hesabuJumlaBei(beiKuuzia, idadi):
     return float(beiKuuzia * idadi)
 
+
 def hesabuFaida(beiKuuzia, beiKununua, idadi):
     return float((beiKuuzia - beiKununua) * idadi)
+
 
 def hesabuDeni(jumlaBei, kiasiKilicholipwa):
     d = round(float(jumlaBei) - float(kiasiKilicholipwa), 2)
     return 0.0 if d <= 0 else float(d)
 
+
 def hesabuFaidaKuu(faidaGhafi, jumlaMatumizi):
     return float(faidaGhafi - jumlaMatumizi)
-def onyesha_powered_by():
-    herufi = [
-        ("J", "#FF3B30"), ("A", "#FF9500"), ("G", "#FFCC00"), ("U", "#34C759"),
-        ("A", "#00C7BE"), ("R", "#32ADE6"), (" ", ""), ("S", "#007AFF"),
-        ("Y", "#5856D6"), ("S", "#AF52DE"), ("T", "#FF2D55"), ("E", "#FFD60A"),
-        ("M", "#30D158"), (" ", ""), ("T", "#38BDF8"), ("Z", "#F472B6"),
-    ]
-    vipande = "".join(
-        "<span style='display:inline-block;width:4px;'></span>" if ch == " "
-        else f"<span class='jgr-let' style='color:{col};animation-delay:{i*0.08:.2f}s;'>{ch}</span>"
-        for i, (ch, col) in enumerate(herufi)
-    )
-    st.markdown(f"""
-    <style>
-        @keyframes wakaZima {{ 0%, 100% {{ opacity: 1; text-shadow: 0 0 8px currentColor; }} 50% {{ opacity: 0.35; text-shadow: none; }} }}
-        .jgr-let {{ display:inline-block; font-size:13px; font-weight:900; letter-spacing:1px; animation:wakaZima 1.6s infinite ease-in-out; }}
-    </style>
-    <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:#000;border:1px solid #f59e0b;margin-bottom:8px;">
-        <span style="font-size:16px;">🐆</span>
-        <div>
-            <div style="font-size:9px;color:#cbd5e1;font-weight:700;letter-spacing:1px;">POWERED BY</div>
-            <div>{vipande}</div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
 LANG = {
-       "English": {
+    "English": {
         "btn_reg": "📝 Register (New User)",
         "btn_log": "🔐 Sign In (Already have an account)",
         "reset_tab": "🔑 Forgot Password (OTP)",
@@ -302,7 +293,7 @@ LANG = {
         "n30_p": "Faida Siku 30 Zijazo",
         "sig": "📈 Dalili za Mwenendo wa Faida",
     },
-        "हिन्दी (Hindi)": {
+    "हिन्दी (Hindi)": {
         "btn_reg": "📝 नया खाता (नया उपयोगकर्ता)",
         "btn_log": "🔐 लॉगिन (पहले से खाता है)",
         "reset_tab": "🔑 पासवर्ड रीसेट (OTP)",
@@ -331,7 +322,7 @@ LANG = {
             "6. उधार अनुस्मारक SMS",
             "7. दैनिक खर्च दर्ज करें",
             "8. पूंजी, दैनिक लाभ और लागत रिपोर्ट",
-            "9. AI बाजार पूर्वानुमान"
+            "9. AI बाजार पूर्वानुमान",
         ],
         "no_stock": "स्टॉक खाली है। पहले मेनू 2 में उत्पाद जोड़ें!",
         "sel_prod": "उत्पाद चुनें",
@@ -384,7 +375,7 @@ LANG = {
         "n7": "अगले 7 दिन की बिक्री",
         "n30": "अगले 30 दिन की बिक्री",
         "n30_p": "अगले 30 दिन का लाभ",
-        "sig": "📈 लाभ रुझान संकेत"
+        "sig": "📈 लाभ रुझान संकेत",
     },
     "中文 (Chinese)": {
         "btn_reg": "📝 注册（新用户）",
@@ -415,7 +406,7 @@ LANG = {
             "6. 催款短信",
             "7. 记录每日支出",
             "8. 资本、日利润与商品成本报表",
-            "9. AI 市场预测与信号"
+            "9. AI 市场预测与信号",
         ],
         "no_stock": "暂无库存，请先在菜单 2 添加商品！",
         "sel_prod": "选择商品",
@@ -468,7 +459,7 @@ LANG = {
         "n7": "未来 7 天销售额",
         "n30": "未来 30 天销售额",
         "n30_p": "未来 30 天利润",
-        "sig": "📈 利润趋势信号"
+        "sig": "📈 利润趋势信号",
     },
     "Français (French)": {
         "btn_reg": "📝 S'inscrire (nouveau)",
@@ -499,7 +490,7 @@ LANG = {
             "6. SMS de rappel",
             "7. Dépenses quotidiennes",
             "8. Capital, profit & coût produit",
-            "9. Prévision marché IA"
+            "9. Prévision marché IA",
         ],
         "no_stock": "Aucun produit en stock. Ajoutez-en au menu 2 !",
         "sel_prod": "Choisir un produit",
@@ -552,70 +543,19 @@ LANG = {
         "n7": "Ventes 7 jours",
         "n30": "Ventes 30 jours",
         "n30_p": "Profit 30 jours",
-        "sig": "📈 Signaux de tendance"
-    }
-
+        "sig": "📈 Signaux de tendance",
+    },
 }
-for k, v in [("dark_mode", True), ("lang", "Kiswahili"), ("user_id", None), ("jina_duka", ""), ("username", "")]:
+for k, v in [
+    ("dark_mode", True),
+    ("lang", "English"),
+    ("user_id", None),
+    ("jina_duka", ""),
+    ("username", ""),
+    ("auth_page", None),
+]:
     if k not in st.session_state:
         st.session_state[k] = v
-
-main_bg = "#000000" if st.session_state.dark_mode else "linear-gradient(135deg, #111827 0%, #374151 50%, #9ca3af 100%)"
-
-st.markdown(f"""
-<style>
-    .stApp {{ background: {main_bg} !important; color: #FFFFFF !important; }}
-    [data-testid="stHeader"] {{ background-color: rgba(0, 0, 0, 0) !important; }}
-    [data-testid="stDecoration"], [data-testid="stToolbar"], .stAppDeployButton, #MainMenu {{ display: none !important; }}
-    [data-testid="stSidebar"] {{ background: linear-gradient(180deg, #0F172A 0%, #0F766E 100%) !important; border-right: 2px solid #F59E0B !important; }}
-    [data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span, [data-testid="stSidebar"] div {{ color: #FFFFFF !important; }}
-    [data-testid="stSidebar"] button {{ background: linear-gradient(135deg, #0F172A, #0F766E) !important; color: #FFFFFF !important; border: 1.5px solid #F59E0B !important; }}
-    section.main .block-container, [data-testid="stMainBlockContainer"] {{
-        width: 100% !important; max-width: 920px !important; box-sizing: border-box !important;
-        margin: 1rem 0 !important; background-color: rgba(5, 5, 5, 0.88) !important;
-        border: 1.5px solid #334155 !important; border-radius: 18px !important; padding: 1.5rem !important;
-        position: relative !important; z-index: 2 !important;
-    }}
-    [data-testid="stMainBlockContainer"] input, [data-testid="stMainBlockContainer"] textarea {{
-        background-color: #000000 !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; border: 1.5px solid #475569 !important;
-    }}
-    [data-testid="stAlert"] {{ background-color: #000000 !important; border: 1.5px solid #FFD700 !important; border-radius: 10px !important; }}
-    [data-testid="stAlert"] p, [data-testid="stAlert"] div, [data-testid="stAlert"] span {{ color: #FFD700 !important; font-weight: 700 !important; }}
-    div[data-baseweb="select"] > div {{ background-color: #4B5563 !important; color: #FFFFFF !important; border: 1px solid #9CA3AF !important; }}
-</style>
-""", unsafe_allow_html=True)
-
-if st.session_state.user_id is None:
-    st.markdown("""
-    <style>
-        [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] { display: none !important; }
-    </style>
-    """, unsafe_allow_html=True)
-else:
-    st.markdown("""
-    <style>
-        @media (min-width: 993px) {
-            [data-testid="stSidebar"] { min-width: 260px !important; max-width: 260px !important; }
-            [data-testid="stAppViewContainer"] section.main { min-width: 0 !important; }
-            [data-testid="stAppViewContainer"] section.main > div { display: flex !important; justify-content: center !important; padding: 0 1rem !important; }
-        }
-        @media (max-width: 992px) {
-            [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] { display: none !important; }
-            [data-testid="stMainBlockContainer"] { max-width: 100% !important; margin: 0.4rem 0 !important; padding: 1rem !important; }
-        }
-    </style>
-    """, unsafe_allow_html=True)
-
-if "dark_mode" not in st.session_state:
-    st.session_state.dark_mode = True
-if "lang" not in st.session_state:
-    st.session_state.lang = "English"
-if "user_id" not in st.session_state:
-    st.session_state.user_id = None
-    st.session_state.jina_duka = ""
-    st.session_state.username = ""
-if "auth_page" not in st.session_state:
-    st.session_state.auth_page = None
 
 def pata_wakati_tz(lang_key):
     sasa = datetime.now(timezone(timedelta(hours=3)))
@@ -997,8 +937,7 @@ if st.session_state.user_id is not None:
 
     conn = get_conn()
     cur = conn.cursor()
-
-       if menu_idx == 0:
+    if menu_idx == 0:
         st.header(T["menus"][0])
         df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
         if df_stock.empty:
@@ -1033,7 +972,10 @@ if st.session_state.user_id is not None:
                         "INSERT INTO miamala (user_id, risiti, siku, tarehe, muda, jina_mteja, simu_mteja, jina_bidhaa, idadi, jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
                         (uid, risiti, siku_leo, tarehe_leo, muda_kamili, jina_m, simu, row["jina"], int(idadi), jumla, faida, lipwa, deni, hali, tarehe_deni),
                     )
-                    cur.execute("UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s", (int(idadi), uid, kodi_sel))
+                    cur.execute(
+                        "UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s",
+                        (int(idadi), uid, kodi_sel),
+                    )
                     conn.commit()
                     st.success(f"{T['sale_ok']} {risiti} | {hali} | {muda_kamili}")
                     sms_text = f"Habari {jina_m}, Tsh {lipwa:,.0f}/= ({row['jina']}) - {st.session_state.jina_duka} ({muda_kamili}). {hali}. Deni: Tsh {deni:,.0f}/=."
@@ -1041,9 +983,20 @@ if st.session_state.user_id is not None:
                     wa = tengeneza_link_whatsapp(simu, sms_text)
                     if wa:
                         st.link_button(f"WhatsApp -> {jina_m}", wa)
-                    pdf_b = tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_kamili, jina_m, simu, row["jina"], int(idadi), jumla, lipwa, deni, hali)
+                    pdf_b = tengeneza_risiti_pdf(
+                        st.session_state.jina_duka,
+                        risiti,
+                        muda_kamili,
+                        jina_m,
+                        simu,
+                        row["jina"],
+                        int(idadi),
+                        jumla,
+                        lipwa,
+                        deni,
+                        hali,
+                    )
                     st.download_button(T["dl_pdf"], data=pdf_b, file_name=f"{risiti}.pdf", mime="application/pdf")
-
     elif menu_idx == 1:
         st.header(T["menus"][1])
         aina_s = st.radio(T["stk_act"], [T["new_p"], T["restk"]])
@@ -1102,7 +1055,6 @@ if st.session_state.user_id is not None:
             c2.metric(T["n30_p"], f"Tsh {df['Expected_Profit'].sum():,.0f}")
             st.dataframe(df, use_container_width=True, hide_index=True)
             st.download_button(T["dl_xl"], data=badili_kuwa_excel(df), file_name="Stock_Capital_Report.xlsx")
-
     elif menu_idx == 3:
         st.header(T["menus"][3])
         df = soma_jedwali(
@@ -1159,6 +1111,7 @@ if st.session_state.user_id is not None:
                 wa = tengeneza_link_whatsapp(r["simu_mteja"], msg)
                 if wa:
                     st.link_button(f"WhatsApp -> {r['jina_mteja']}", wa)
+
     elif menu_idx == 6:
         st.header(T["menus"][6])
         maelezo = st.text_input(T["exp_desc"], placeholder="...")
@@ -1183,7 +1136,6 @@ if st.session_state.user_id is not None:
         )
         if not df_exp.empty:
             st.dataframe(df_exp, use_container_width=True, hide_index=True)
-
     elif menu_idx == 7:
         st.header(T["menus"][7])
         df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id=%s ORDER BY id DESC", (uid,))
