@@ -619,35 +619,56 @@ st.markdown(f"""
         border: 2.5px solid #10B981 !important;
         box-shadow: 0 0 8px rgba(16, 185, 129, 0.45) !important;
     }}
-    @media (max-width: 768px) {{
-        [data-testid="stSidebar"] {{
-            min-width: 175px !important;
-            max-width: 195px !important;
-            transform: none !important;
-            visibility: visible !important;
-            display: block !important;
-        }}
-        [data-testid="stSidebar"][aria-expanded="false"] {{
-            margin-left: 0 !important;
-            transform: translateX(0px) !important;
-        }}
+   else:
+    st.markdown("""
+    <style>
+        @media (min-width: 993px) {
+            [data-testid="stSidebar"] {
+                min-width: 260px !important;
+                max-width: 260px !important;
+            }
+            [data-testid="stAppViewContainer"] section.main {
+                min-width: 0 !important;
+            }
+            [data-testid="stAppViewContainer"] section.main > div {
+                display: flex !important;
+                justify-content: center !important;
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+        }
+        @media (max-width: 992px) {
+            [data-testid="stSidebar"],
+            [data-testid="stSidebarCollapsedControl"],
+            [data-testid="collapsedControl"] {
+                display: none !important;
+            }
+            [data-testid="stMainBlockContainer"] {
+                max-width: 100% !important;
+                margin: 0.4rem 0 !important;
+                padding: 1rem !important;
+            }
+        }
+    </style>
+    """, unsafe_allow_html=True)
+
     }}
     /* SANDUKU LA KATI LIWE SOLID KABISA */
     section.main .block-container,
-    [data-testid="stMainBlockContainer"],
-    .stMainBlockContainer {{
-        max-width: 960px !important;
-        margin: 0.5rem auto !important;
-        background-color: var(--bg-card) !important;
-        background: var(--bg-card) !important;
-        opacity: 1 !important;
-        border: 2px solid var(--border-card) !important;
+       [data-testid="stMainBlockContainer"] {{
+        width: 100% !important;
+        max-width: 920px !important;
+        box-sizing: border-box !important;
+        margin: 1rem 0 !important;
+        background-color: rgba(5, 5, 5, 0.88) !important;
+        border: 1.5px solid #334155 !important;
         border-radius: 18px !important;
-        padding: 1.4rem 1.5rem !important;
+        padding: 1.5rem !important;
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.95) !important;
         position: relative !important;
-        z-index: 15 !important;
-        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35) !important;
+        z-index: 2 !important;
     }}
+
     [data-testid="stMainBlockContainer"] * {{
         color: var(--text-main) !important;
     }}
