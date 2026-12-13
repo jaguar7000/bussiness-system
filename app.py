@@ -1360,7 +1360,7 @@ if st.session_state.user_id is not None:
 
 
                         # --- MENU 3: STOCK & CAPITAL VALUATION (TABLE WITH MKATO) ---
-            elif menu_idx == 2:
+        elif menu_idx == 2:
                 st.header(T["menus"][2])
                 df = soma_jedwali(
                     cur,
@@ -1382,7 +1382,7 @@ if st.session_state.user_id is not None:
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_fmt), file_name="Stock_Capital_Report.xlsx")
 
                        # --- MENU 4: CUSTOMERS, DEBTS & PAYMENT LOGS (3 INDEPENDENT TABLES) ---
-            elif menu_idx == 3:
+        elif menu_idx == 3:
                 st.header(T["menus"][3])
                 df = soma_jedwali(
                     cur,
@@ -1431,7 +1431,7 @@ if st.session_state.user_id is not None:
                         st.download_button("📥 Excel (Unpaid Customers)", data=badili_kuwa_excel(df_unpaid_fmt), file_name="Unpaid_Customers.xlsx", key="dl_m4_unpaid")
 
             # --- MENU 5: PAY DEBT & SEND SMS ---
-            elif menu_idx == 4:
+        elif menu_idx == 4:
                 st.header(T["menus"][4])
                 df_w = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s AND deni_lililobaki > 0 ORDER BY id DESC", (uid,))
                 if df_w.empty:
@@ -1467,7 +1467,7 @@ if st.session_state.user_id is not None:
                                 st.link_button(f"📲 WhatsApp -> {row['jina_mteja']}", wa_link)
 
             # --- MENU 6: SMS REMINDERS (TABLE + WHATSAPP) ---
-            elif menu_idx == 5:
+        elif menu_idx == 5:
                 st.header(T["menus"][5])
                 df_w = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s AND deni_lililobaki > 0 ORDER BY id DESC", (uid,))
                 if df_w.empty:
@@ -1486,7 +1486,7 @@ if st.session_state.user_id is not None:
                         if wa_link:
                             st.link_button(f"📲 WhatsApp -> {r['jina_mteja']}", wa_link)
                        # --- MENU 7: DAILY EXPENSES (AUTO-CLEAR FORM + TABLE WITH MKATO) ---
-            elif menu_idx == 6:
+        elif menu_idx == 6:
                 st.header(T["menus"][6])
                 if st.session_state.flash_msg:
                     st.success(st.session_state.flash_msg)
@@ -1523,7 +1523,7 @@ if st.session_state.user_id is not None:
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_exp_fmt), file_name="Daily_Expenses.xlsx")
 
             # --- MENU 8: CAPITAL, DAILY PROFIT & PRODUCT COST REPORT (TABLES WITH DATES) ---
-            elif menu_idx == 7:
+        elif menu_idx == 7:
                 st.header(T["menus"][7])
                 df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id DESC", (uid,))
                 df_e = soma_jedwali(cur, "SELECT * FROM matumizi WHERE user_id = %s ORDER BY id DESC", (uid,))
@@ -1583,7 +1583,7 @@ if st.session_state.user_id is not None:
                     st.dataframe(prod_daily, use_container_width=True, hide_index=True)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(prod_daily), file_name="Product_Daily_Profit.xlsx", key="dl_m8_prod")
             # --- MENU 9: AI MARKET PREDICTION (TABLES WITH DATES + GRAPHS) ---
-            elif menu_idx == 8:
+        elif menu_idx == 8:
                 st.header(T["menus"][8])
                 df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id ASC", (uid,))
                 if df_m.empty:
@@ -1654,5 +1654,5 @@ if st.session_state.user_id is not None:
                     st.dataframe(daily_ai_df, use_container_width=True, hide_index=True)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(daily_ai_df), file_name="AI_Market_Forecast_Data.xlsx", key="dl_m9")
         finally:
-            cur.close()
-            conn.close()
+        cur.close()
+        conn.close()
