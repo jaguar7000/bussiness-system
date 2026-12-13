@@ -1331,7 +1331,7 @@ if st.session_state.user_id is not None:
 
                         st.info(f"📅 **{siku_leo}, {tarehe_leo}** | 🕒 **{muda_kamili.split('|')[-1].strip()}** (Auto-Locked)")
 
-                                               with st.form(f"form_mauzo_{fid}", clear_on_submit=True):
+                        with st.form(f"form_mauzo_{fid}", clear_on_submit=True):
                             mteja = st.text_input(T["cust"])
                             simu = st.text_input(T["phone"])
                             aina = st.radio(T["pay_type"], [T["full_pay"], T["part_pay"]])
