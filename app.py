@@ -1653,6 +1653,7 @@ if st.session_state.user_id is not None:
                     st.line_chart(daily_ai_df.set_index("Date")[["Total_Sales", "Net_Profit"]])
                     st.dataframe(daily_ai_df, use_container_width=True, hide_index=True)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(daily_ai_df), file_name="AI_Market_Forecast_Data.xlsx", key="dl_m9")
-        finally:
-        cur.close()
-        conn.close()
+            finally:
+    cur.close()
+    conn.close()
+         
