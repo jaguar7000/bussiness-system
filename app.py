@@ -2093,7 +2093,7 @@ if st.session_state.user_id is not None:
         st.rerun()
     st.markdown('</div>', unsafe_allow_html=True)
 
-        paleti_duka = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#EAB308"]
+    paleti_duka = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#EAB308"]
     duka_herufi = "".join(
         f'<span class="shop-rainbow-char" style="color:{paleti_duka[idx % len(paleti_duka)]}; animation-delay:{(idx % 8) * 0.20:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
         for idx, ch in enumerate(f"🏪 {st.session_state.jina_duka.upper()}")
