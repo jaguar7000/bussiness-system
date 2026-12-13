@@ -2386,13 +2386,16 @@ if st.session_state.user_id is not None:
         st.divider()
         if st.button(T["help_btn"], key="nav_help_btn", use_container_width=True):
             st.session_state.show_help = True
+            st.session_state.show_tour = False
             st.session_state.mob_view = "page"
             st.rerun()
         if st.button(T["tour_btn"], key="nav_tour_btn", use_container_width=True):
             st.session_state.show_tour = True
+            st.session_state.show_help = False
             st.session_state.tour_step = 0
             st.session_state.mob_view = "page"
             st.rerun()
+    
         if st.button(T["logout"], key="nav_logout_btn", use_container_width=True):
             st.session_state.user_id = None
             st.session_state.jina_duka = ""
@@ -2428,7 +2431,20 @@ if st.session_state.user_id is not None:
     if st.session_state.show_tour:
         steps = T["tour_steps"]
         curr = st.session_state.tour_step
-        st.info(f"### {T['tour_title']}\n\n**{steps[curr][0]}**\n\n{steps[curr][1]}")
+        st.markdown(f"""
+        <div style="background:#0F172A; border:2.5px solid #FFD700; border-radius:12px; padding:16px; margin-bottom:12px;">
+            <div style="color:#FFFFFF; -webkit-text-fill-color:#FFFFFF; font-size:18px; font-weight:900; margin-bottom:8px;">
+                {T['tour_title']}
+            </div>
+            <div style="color:#38BDF8; -webkit-text-fill-color:#38BDF8; font-size:16px; font-weight:900; margin-bottom:8px;">
+                {steps[curr][0]}
+            </div>
+            <div style="color:#FFD700; -webkit-text-fill-color:#FFD700; font-size:16px; font-weight:800; line-height:1.6;">
+                {steps[curr][1]}
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
         tc1, tc2, tc3 = st.columns([1, 1, 1])
         with tc1:
             if curr > 0:
@@ -2454,20 +2470,21 @@ if st.session_state.user_id is not None:
                 st.rerun()
         st.divider()
 
-        if st.session_state.show_help:
-           st.header(T["help_title"])
+    if st.session_state.show_help:
+        st.header(T["help_title"])
         st.write(T["help_intro"])
         for title_h, desc_h in T["help_items"]:
             st.markdown(f"""
             <div style="background:#0F172A; border:2px solid #3B82F6; border-radius:10px; margin-bottom:12px; overflow:hidden;">
-                <div style="background:#1E3A8A; color:#FFD700; padding:10px 14px; font-size:16px; font-weight:900; border-bottom:1.5px solid #FFD700;">
+                <div style="background:#1E3A8A; color:#FFD700; -webkit-text-fill-color:#FFD700; padding:10px 14px; font-size:16px; font-weight:900; border-bottom:1.5px solid #FFD700;">
                     {title_h}
                 </div>
-                <div style="background:#0F172A; color:#FFFFFF; padding:12px 14px; font-size:15.5px; line-height:1.6;">
+                <div style="background:#0F172A; color:#FFFFFF; -webkit-text-fill-color:#FFFFFF; padding:12px 14px; font-size:15.5px; font-weight:600; line-height:1.6;">
                     {desc_h}
                 </div>
             </div>
             """, unsafe_allow_html=True)
+        
 
     elif st.session_state.active_menu is not None:
         menu_idx = st.session_state.active_menu
