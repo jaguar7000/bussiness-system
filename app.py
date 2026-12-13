@@ -103,6 +103,40 @@ def hesabuDeni(jumlaBei, kiasiKilicholipwa):
     d = round(float(jumlaBei) - float(kiasiKilicholipwa), 2)
     return 0.0 if d <= 0 else float(d)
 def hesabuFaidaKuu(faidaGhafi, jumlaMatumizi): return float(faidaGhafi - jumlaMatumizi)
+def weka_mkato_df(df, safu_pesa):
+    df_copy = df.copy()
+    for col in safu_pesa:
+        if col in df_copy.columns:
+            df_copy[col] = df_copy[col].apply(lambda x: f"{float(x):,.0f}" if pd.notnull(x) and str(x) != "" else "0")
+    return df_copy
+
+def hakikisha_jedwali_bei():
+    try:
+        conn = get_conn()
+        cur = conn.cursor()
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS historia_bei (
+                id SERIAL PRIMARY KEY,
+                user_id INTEGER,
+                kodi VARCHAR(50),
+                jina_bidhaa VARCHAR(150),
+                aina_tukio VARCHAR(80),
+                bei_kununua_zamani NUMERIC(15,2),
+                bei_kununua_mpya NUMERIC(15,2),
+                bei_kuuzia_zamani NUMERIC(15,2),
+                bei_kuuzia_mpya NUMERIC(15,2),
+                tarehe VARCHAR(30),
+                muda VARCHAR(60)
+            )
+        """)
+        conn.commit()
+        cur.close()
+        conn.close()
+    except Exception:
+        pass
+
+hakikisha_jedwali_bei()
+
 LANG = {
     "English": {
         "btn_reg": "📝 Register (New User)", "btn_log": "🔐 Sign In (Already have an account)",
@@ -480,6 +514,10 @@ if "show_tour" not in st.session_state:
 if "tour_step" not in st.session_state:
     st.session_state.tour_step = 0
 if "is_new_account" not in st.session_state:
+    if "flash_msg" not in st.session_state:
+    st.session_state.flash_msg = None
+if "flash_df" not in st.session_state:
+    st.session_state.flash_df = None
     st.session_state.is_new_account = False
 
 T = LANG[st.session_state.lang]
@@ -802,27 +840,63 @@ st.markdown(f"""
     .pby-sub {{
         font-size: 9px; color: var(--pby-sub) !important; font-weight: 800; letter-spacing: 1px;
     }}
-        /* TABLES ZOTE ZIWE NA MISTARI YA KIJANI NA BACKGROUND SAWA NA THEME */
-    [data-testid="stTable"], [data-testid="stDataFrame"] {{
+        /* PAGE YA KATI IWE SOLID KABISA (ISIPITISHE BACKGROUND WALL) */
+    section.main .block-container,
+    [data-testid="stMainBlockContainer"],
+    .stMainBlockContainer,
+    [data-testid="stVerticalBlockBorderWrapper"] {{
+        max-width: 960px !important;
+        margin: 0.5rem auto !important;
         background-color: var(--bg-card) !important;
+        background: var(--bg-card) !important;
+        opacity: 1 !important;
+        border: 2px solid var(--border-card) !important;
+        border-radius: 18px !important;
+        padding: 1.4rem 1.5rem !important;
+        position: relative !important;
+        z-index: 20 !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+    }}
+    /* SHEET / TABLES ZOTE ZIWE NA BACKGROUND GREY (#374151) NA MISTARI YA KIJANI (#10B981) */
+    [data-testid="stTable"], [data-testid="stDataFrame"],
+    [data-testid="stDataFrame"] > div,
+    [data-testid="stDataFrame"] iframe {{
+        background-color: #374151 !important;
+        background: #374151 !important;
         border: 2px solid #10B981 !important;
         border-radius: 10px !important;
         overflow: hidden !important;
     }}
     [data-testid="stTable"] table,
+    [data-testid="stTable"] thead,
+    [data-testid="stTable"] tbody,
+    [data-testid="stTable"] tr,
     [data-testid="stTable"] th,
     [data-testid="stTable"] td,
     table, th, td {{
-        background-color: var(--bg-card) !important;
-        color: var(--text-main) !important;
+        background-color: #374151 !important;
+        color: #FFFFFF !important;
         border: 1.5px solid #10B981 !important;
     }}
     [data-testid="stTable"] th, th {{
+        background-color: #1F2937 !important;
+        color: #FFD700 !important;
         font-weight: 900 !important;
         border-bottom: 2px solid #10B981 !important;
     }}
-
+    /* BANNER YA JINA LA BIASHARA JUU KATIKATI INAYOBADILIKA RANGI */
+    .shop-center-banner {{
+        width: 100%; overflow: hidden; white-space: nowrap;
+        background-color: var(--bg-card) !important;
+        border: 2px solid var(--border-card);
+        border-radius: 12px; padding: 12px 0; margin-bottom: 16px;
+    }}
+    .shop-center-text {{
+        display: inline-block; font-size: 22px; font-weight: 900; letter-spacing: 2px;
+        animation: tembeaBannerSafi 18s linear infinite, rangiTofauti 4s infinite alternate !important;
+    }}
 </style>
+
 """, unsafe_allow_html=True)
 
 def onyesha_powered_by():
@@ -1106,10 +1180,16 @@ if st.session_state.user_id is not None:
         conn = get_conn()
         try:
             cur = conn.cursor()
-
-            # --- MENU 1: SALES & PDF RECEIPT ---
+            # --- MENU 1: SALES & PDF RECEIPT (AUTO-CLEAR FORM + MKATO) ---
             if menu_idx == 0:
                 st.header(T["menus"][0])
+                if st.session_state.flash_msg:
+                    st.success(st.session_state.flash_msg)
+                    if st.session_state.flash_df is not None:
+                        st.table(st.session_state.flash_df)
+                    st.session_state.flash_msg = None
+                    st.session_state.flash_df = None
+
                 df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
                 if df_stock.empty:
                     st.info(T["no_stock"])
@@ -1117,21 +1197,26 @@ if st.session_state.user_id is not None:
                     chaguo = st.selectbox(T["sel_prod"], df_stock["kodi"] + " - " + df_stock["jina"])
                     kodi_sel = chaguo.split(" - ")[0]
                     row = df_stock[df_stock["kodi"] == kodi_sel].iloc[0]
-                    st.info(f"{T['price']}: {float(row['bei_kuuzia']):,.0f} | {T['avail']}: {row['idadi_stock']}")
-                    idadi = st.number_input(T["qty"], min_value=1, max_value=int(row["idadi_stock"]), step=1)
-                    jumla = hesabuJumlaBei(float(row["bei_kuuzia"]), int(idadi))
-                    faida = hesabuFaida(float(row["bei_kuuzia"]), float(row["bei_kununua"]), int(idadi))
-                    st.subheader(f"{T['total']}: {jumla:,.0f}")
-                    mteja = st.text_input(T["cust"])
-                    simu = st.text_input(T["phone"])
-                    aina = st.radio(T["pay_type"], [T["full_pay"], T["part_pay"]])
-                    if aina == T["full_pay"]:
-                        lipwa, tarehe_deni = jumla, "None"
-                    else:
-                        lipwa = soma_kiasi(st.text_input(T["amt_paid"]))
-                        tarehe_deni = st.text_input(T["due_dt"])
+                    st.info(f"{T['price']}: {float(row['bei_kuuzia']):,.0f} | {T['avail']}: {int(row['idadi_stock']):,}")
 
-                    if st.button(T["btn_sale"]):
+                    with st.form("form_mauzo_mpya", clear_on_submit=True):
+                        idadi = st.number_input(T["qty"], min_value=1, max_value=int(row["idadi_stock"]), step=1)
+                        mteja = st.text_input(T["cust"])
+                        simu = st.text_input(T["phone"])
+                        aina = st.radio(T["pay_type"], [T["full_pay"], T["part_pay"]])
+                        lipwa_txt = st.text_input(T["amt_paid"])
+                        tarehe_deni_in = st.text_input(T["due_dt"])
+                        submitted_sale = st.form_submit_button(T["btn_sale"], use_container_width=True)
+
+                    if submitted_sale:
+                        jumla = hesabuJumlaBei(float(row["bei_kuuzia"]), int(idadi))
+                        faida = hesabuFaida(float(row["bei_kuuzia"]), float(row["bei_kununua"]), int(idadi))
+                        if aina == T["full_pay"]:
+                            lipwa, tarehe_deni = jumla, "None"
+                        else:
+                            lipwa = soma_kiasi(lipwa_txt)
+                            tarehe_deni = tarehe_deni_in.strip() if tarehe_deni_in.strip() else "None"
+
                         if lipwa > jumla:
                             st.error(T["overpay"])
                         else:
@@ -1148,34 +1233,54 @@ if st.session_state.user_id is not None:
                                 (idadi, uid, kodi_sel)
                             )
                             conn.commit()
-                            st.success(f"{T['sale_ok']} | {risiti} | {hali} | {muda_kamili}")
-                            conn.commit()
-                            st.success(f"{T['sale_ok']} | {risiti} | {hali} | {muda_kamili}")
                             sale_tbl = pd.DataFrame([{
                                 "Receipt": risiti, "Date": tarehe_leo, "Customer": jina_mteja_safi,
-                                "Product": row["jina"], "Qty": idadi, "Total": f"{jumla:,.0f}",
+                                "Product": row["jina"], "Qty": f"{int(idadi):,}", "Total": f"{jumla:,.0f}",
                                 "Paid": f"{lipwa:,.0f}", "Balance": f"{deni:,.0f}", "Status": hali
                             }])
-                            st.table(sale_tbl)
-                            sms_text = f"{jina_mteja_safi}: {lipwa:,.0f} ({row['jina']}) - {st.session_state.jina_duka} ({muda_kamili}). {hali}. {T['rem_debt']}: {deni:,.0f}"
+                            st.session_state.last_sale_data = {
+                                "msg": f"✅ {T['sale_ok']} | {risiti} | {hali} | {muda_kamili}",
+                                "tbl": sale_tbl,
+                                "sms": f"{jina_mteja_safi}: {lipwa:,.0f} ({row['jina']}) - {st.session_state.jina_duka} ({muda_kamili}). {hali}. {T['rem_debt']}: {deni:,.0f}",
+                                "simu": simu, "mteja": jina_mteja_safi,
+                                "pdf": tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, lipwa, deni, hali),
+                                "risiti": risiti
+                            }
+                            st.rerun()
 
-                            sms_text = f"{jina_mteja_safi}: {lipwa:,.0f} ({row['jina']}) - {st.session_state.jina_duka} ({muda_kamili}). {hali}. {T['rem_debt']}: {deni:,.0f}"
-                            st.text_area("📲 SMS:", sms_text, height=85)
-                            wa_link = tengeneza_link_whatsapp(simu, sms_text)
-                            if wa_link:
-                                st.link_button(f"📲 WhatsApp -> {jina_mteja_safi}", wa_link)
-                            pdf_bytes = tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, lipwa, deni, hali)
-                            st.download_button(T["dl_pdf"], data=pdf_bytes, file_name=f"{risiti}.pdf", mime="application/pdf")
-            # --- MENU 2: ADD NEW PRODUCT OR RESTOCK ---
+                if st.session_state.get("last_sale_data"):
+                    lsd = st.session_state.last_sale_data
+                    st.success(lsd["msg"])
+                    st.table(lsd["tbl"])
+                    st.text_area("📲 SMS:", lsd["sms"], height=80)
+                    wa_link = tengeneza_link_whatsapp(lsd["simu"], lsd["sms"])
+                    if wa_link:
+                        st.link_button(f"📲 WhatsApp -> {lsd['mteja']}", wa_link)
+                    st.download_button(T["dl_pdf"], data=lsd["pdf"], file_name=f"{lsd['risiti']}.pdf", mime="application/pdf")
+                    st.session_state.last_sale_data = None
+
+                        # --- MENU 2: ADD / RESTOCK + PRICE CHANGE AUDIT LOG ---
             elif menu_idx == 1:
                 st.header(T["menus"][1])
+                if st.session_state.flash_msg:
+                    st.success(st.session_state.flash_msg)
+                    if st.session_state.flash_df is not None:
+                        st.table(st.session_state.flash_df)
+                    st.session_state.flash_msg = None
+                    st.session_state.flash_df = None
+
                 aina_stock = st.radio(T["stk_act"], [T["new_p"], T["restk"]])
                 if aina_stock == T["new_p"]:
-                    jina = st.text_input(T["p_name"])
-                    nunua = soma_kiasi(st.text_input(T["buy_p"]))
-                    uza = soma_kiasi(st.text_input(T["sell_p"]))
-                    idadi = st.number_input(T["init_q"], min_value=1, step=1)
-                    if st.button(T["save_p"]):
+                    with st.form("form_bidhaa_mpya", clear_on_submit=True):
+                        jina = st.text_input(T["p_name"])
+                        nunua_txt = st.text_input(T["buy_p"])
+                        uza_txt = st.text_input(T["sell_p"])
+                        idadi = st.number_input(T["init_q"], min_value=1, step=1)
+                        save_new = st.form_submit_button(T["save_p"], use_container_width=True)
+
+                    if save_new:
+                        nunua = soma_kiasi(nunua_txt)
+                        uza = soma_kiasi(uza_txt)
                         if not jina.strip() or uza <= 0:
                             st.warning(T["fill_all"])
                         else:
@@ -1185,11 +1290,18 @@ if st.session_state.user_id is not None:
                                 "INSERT INTO stock (user_id, kodi, jina, bei_kununua, bei_kuuzia, idadi_stock, opening_stock, added_stock) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
                                 (uid, kodi, jina.strip(), nunua, uza, idadi, 0, idadi)
                             )
+                            cur.execute(
+                                "INSERT INTO historia_bei (user_id, kodi, jina_bidhaa, aina_tukio, bei_kununua_zamani, bei_kununua_mpya, bei_kuuzia_zamani, bei_kuuzia_mpya, tarehe, muda) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                                (uid, kodi, jina.strip(), "INITIAL PRICE", nunua, nunua, uza, uza, tarehe_leo, muda_kamili)
+                            )
                             conn.commit()
-                            st.success(f"✅ {jina.strip()} ({kodi}) | {nunua * idadi:,.0f}")
-                            df_s_now = soma_jedwali(cur, "SELECT kodi AS Code, jina AS Product, bei_kununua AS Buy_Price, bei_kuuzia AS Sell_Price, idadi_stock AS Stock FROM stock WHERE user_id = %s ORDER BY id DESC", (uid,))
-                            st.table(df_s_now)
-
+                            df_s_now = weka_mkato_df(
+                                soma_jedwali(cur, "SELECT kodi AS Code, jina AS Product, bei_kununua AS Buy_Price, bei_kuuzia AS Sell_Price, idadi_stock AS Stock FROM stock WHERE user_id = %s ORDER BY id DESC", (uid,)),
+                                ["buy_price", "sell_price", "stock"]
+                            )
+                            st.session_state.flash_msg = f"✅ {jina.strip()} ({kodi}) | Capital: {nunua * idadi:,.0f}"
+                            st.session_state.flash_df = df_s_now
+                            st.rerun()
                 else:
                     df_old = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s ORDER BY id", (uid,))
                     if df_old.empty:
@@ -1199,25 +1311,48 @@ if st.session_state.user_id is not None:
                         kodi_old = chaguo_old.split(" - ")[0]
                         r_old = df_old[df_old["kodi"] == kodi_old].iloc[0]
                         stock_zamani = int(r_old["idadi_stock"])
-                        st.info(f"{T['avail']}: **{stock_zamani}** | {T['buy_p']}: **{float(r_old['bei_kununua']):,.0f}**")
-                        mzigo_mpya = st.number_input(T["add_q"], min_value=1, step=1)
-                        bei_mpya_txt = st.text_input(T["new_buy"], placeholder=f"{float(r_old['bei_kununua']):,.0f}")
-                        if st.button(T["save_rstk"]):
-                            bei_zamani = float(r_old["bei_kununua"])
-                            if bei_mpya_txt.strip():
-                                bei_ingizo = soma_kiasi(bei_mpya_txt)
-                                jumla_idadi = stock_zamani + mzigo_mpya
-                                bei_mpya = ((stock_zamani * bei_zamani) + (mzigo_mpya * bei_ingizo)) / jumla_idadi
-                            else:
-                                bei_mpya = bei_zamani
+                        bei_nunua_zamani = float(r_old["bei_kununua"])
+                        bei_uza_zamani = float(r_old["bei_kuuzia"])
+                        st.info(f"{T['avail']}: **{stock_zamani:,}** | {T['buy_p']}: **{bei_nunua_zamani:,.0f}** | {T['sell_p']}: **{bei_uza_zamani:,.0f}**")
+
+                        with st.form("form_restock_mpya", clear_on_submit=True):
+                            mzigo_mpya = st.number_input(T["add_q"], min_value=0, step=1)
+                            bei_mpya_txt = st.text_input(T["new_buy"], placeholder=f"{bei_nunua_zamani:,.0f}")
+                            bei_uza_mpya_txt = st.text_input(f"New {T['sell_p']} (leave blank if unchanged)", placeholder=f"{bei_uza_zamani:,.0f}")
+                            save_rstk = st.form_submit_button(T["save_rstk"], use_container_width=True)
+
+                        if save_rstk:
+                            bei_nunua_mpya = soma_kiasi(bei_mpya_txt) if bei_mpya_txt.strip() else bei_nunua_zamani
+                            bei_uza_mpya = soma_kiasi(bei_uza_mpya_txt) if bei_uza_mpya_txt.strip() else bei_uza_zamani
                             cur.execute(
-                                "UPDATE stock SET opening_stock = %s, added_stock = %s, idadi_stock = idadi_stock + %s, bei_kununua = %s WHERE user_id = %s AND kodi = %s",
-                                (stock_zamani, mzigo_mpya, mzigo_mpya, bei_mpya, uid, kodi_old)
+                                "UPDATE stock SET opening_stock = %s, added_stock = %s, idadi_stock = idadi_stock + %s, bei_kununua = %s, bei_kuuzia = %s WHERE user_id = %s AND kodi = %s",
+                                (stock_zamani, mzigo_mpya, mzigo_mpya, bei_nunua_mpya, bei_uza_mpya, uid, kodi_old)
+                            )
+                            tukio = "PRICE CHANGED" if (bei_nunua_mpya != bei_nunua_zamani or bei_uza_mpya != bei_uza_zamani) else "RESTOCK (SAME PRICE)"
+                            cur.execute(
+                                "INSERT INTO historia_bei (user_id, kodi, jina_bidhaa, aina_tukio, bei_kununua_zamani, bei_kununua_mpya, bei_kuuzia_zamani, bei_kuuzia_mpya, tarehe, muda) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                                (uid, kodi_old, r_old["jina"], tukio, bei_nunua_zamani, bei_nunua_mpya, bei_uza_zamani, bei_uza_mpya, tarehe_leo, muda_kamili)
                             )
                             conn.commit()
-                            st.success(f"✅ {stock_zamani} + {mzigo_mpya} = {stock_zamani + mzigo_mpya}")
-                            df_s_now = soma_jedwali(cur, "SELECT kodi AS Code, jina AS Product, bei_kununua AS Buy_Price, bei_kuuzia AS Sell_Price, idadi_stock AS Stock FROM stock WHERE user_id = %s ORDER BY id DESC", (uid,))
-                            st.table(df_s_now)
+                            df_s_now = weka_mkato_df(
+                                soma_jedwali(cur, "SELECT kodi AS Code, jina AS Product, bei_kununua AS Buy_Price, bei_kuuzia AS Sell_Price, idadi_stock AS Stock FROM stock WHERE user_id = %s ORDER BY id DESC", (uid,)),
+                                ["buy_price", "sell_price", "stock"]
+                            )
+                            st.session_state.flash_msg = f"✅ {r_old['jina']}: {stock_zamani:,} + {mzigo_mpya:,} = {stock_zamani + mzigo_mpya:,}"
+                            st.session_state.flash_df = df_s_now
+                            st.rerun()
+
+                st.divider()
+                st.subheader("🛡️ Price Change History & Audit Table")
+                df_hist = soma_jedwali(
+                    cur,
+                    "SELECT tarehe AS Date, muda AS Time, kodi AS Code, jina_bidhaa AS Product, aina_tukio AS Action, bei_kununua_zamani AS Old_Buy, bei_kununua_mpya AS New_Buy, bei_kuuzia_zamani AS Old_Sell, bei_kuuzia_mpya AS New_Sell FROM historia_bei WHERE user_id = %s ORDER BY id DESC",
+                    (uid,)
+                )
+                if not df_hist.empty:
+                    df_hist_fmt = weka_mkato_df(df_hist, ["old_buy", "new_buy", "old_sell", "new_sell"])
+                    st.table(df_hist_fmt)
+                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_hist_fmt), file_name="Price_Change_Audit.xlsx", key="dl_price_hist")
 
 
             # --- MENU 3: STOCK & CAPITAL VALUATION (TABLE) ---
@@ -1315,12 +1450,20 @@ if st.session_state.user_id is not None:
                         wa_link = tengeneza_link_whatsapp(r["simu_mteja"], msg)
                         if wa_link:
                             st.link_button(f"📲 WhatsApp -> {r['jina_mteja']}", wa_link)
-            # --- MENU 7: DAILY EXPENSES (TABLE WITH DATE) ---
+                       # --- MENU 7: DAILY EXPENSES (AUTO-CLEAR FORM + TABLE WITH MKATO) ---
             elif menu_idx == 6:
                 st.header(T["menus"][6])
-                maelezo = st.text_input(T["exp_desc"])
-                kiasi = soma_kiasi(st.text_input(T["exp_amt"]))
-                if st.button(T["save_exp"]):
+                if st.session_state.flash_msg:
+                    st.success(st.session_state.flash_msg)
+                    st.session_state.flash_msg = None
+
+                with st.form("form_matumizi_mpya", clear_on_submit=True):
+                    maelezo = st.text_input(T["exp_desc"])
+                    kiasi_txt = st.text_input(T["exp_amt"])
+                    save_exp = st.form_submit_button(T["save_exp"], use_container_width=True)
+
+                if save_exp:
+                    kiasi = soma_kiasi(kiasi_txt)
                     if not maelezo.strip() or kiasi <= 0:
                         st.warning(T["fill_all"])
                     else:
@@ -1330,7 +1473,8 @@ if st.session_state.user_id is not None:
                             (uid, vocha, siku_leo, tarehe_leo, muda_kamili, maelezo.strip(), kiasi)
                         )
                         conn.commit()
-                        st.success(f"✅ {muda_kamili}!")
+                        st.session_state.flash_msg = f"✅ {maelezo.strip()}: {kiasi:,.0f} ({muda_kamili})"
+                        st.rerun()
 
                 st.subheader(T["rec_exp"])
                 df_exp = soma_jedwali(
@@ -1339,8 +1483,9 @@ if st.session_state.user_id is not None:
                     (uid,)
                 )
                 if not df_exp.empty:
-                    st.dataframe(df_exp, use_container_width=True, hide_index=True)
-                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_exp), file_name="Daily_Expenses.xlsx")
+                    df_exp_fmt = weka_mkato_df(df_exp, ["amount"])
+                    st.table(df_exp_fmt)
+                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_exp_fmt), file_name="Daily_Expenses.xlsx")
 
             # --- MENU 8: CAPITAL, DAILY PROFIT & PRODUCT COST REPORT (TABLES WITH DATES) ---
             elif menu_idx == 7:
