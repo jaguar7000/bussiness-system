@@ -506,7 +506,7 @@ if "user_id" not in st.session_state:
 if "auth_page" not in st.session_state:
     st.session_state.auth_page = None
 if "active_menu" not in st.session_state:
-    st.session_state.active_menu = 0
+    st.session_state.active_menu = None
 if "show_help" not in st.session_state:
     st.session_state.show_help = False
 if "show_tour" not in st.session_state:
@@ -797,13 +797,35 @@ st.markdown(f"""
         color: var(--txt-btn) !important;
         font-weight: 800 !important;
     }}
+       
+    
+    section.main .block-container,
+    [data-testid="stMainBlockContainer"],
+    .stMainBlockContainer,
+    [data-testid="stVerticalBlockBorderWrapper"] {{
+        max-width: 960px !important;
+        margin: 0.5rem auto !important;
+        background-color: var(--bg-card) !important;
+        background: var(--bg-card) !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+        border: 3px solid #FFD700 !important;
+        border-radius: 18px !important;
+        padding: 1.4rem 1.5rem !important;
+        position: relative !important;
+        z-index: 20 !important;
+        
+    }}
     [data-testid="stTable"], [data-testid="stDataFrame"],
     [data-testid="stDataFrame"] > div {{
-        background-color: #DBEAFE !important;
-        background: #DBEAFE !important;
-        border: 2px solid #10B981 !important;
+        background-color: #0F172A !important;
+        background: #0F172A !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+        border: 2.5px solid #10B981 !important;
         border-radius: 10px !important;
         overflow: hidden !important;
+        animation: borderRangi 5s infinite linear !important;
     }}
     [data-testid="stTable"] table,
     [data-testid="stTable"] thead,
@@ -812,17 +834,20 @@ st.markdown(f"""
     [data-testid="stTable"] th,
     [data-testid="stTable"] td,
     table, th, td {{
-        background-color: #DBEAFE !important;
-        color: #0F172A !important;
-        border: 1.5px solid #10B981 !important;
+        background-color: #0F172A !important;
+        color: #FFFFFF !important;
+        opacity: 1 !important;
+        border: 1.5px solid #3B82F6 !important;
         font-weight: 700 !important;
+        animation: borderRangi 5s infinite linear !important;
     }}
     [data-testid="stTable"] th, th {{
-        background-color: #BFDBFE !important;
-        color: #1E3A8A !important;
+        background-color: #1E3A8A !important;
+        color: #FFD700 !important;
         font-weight: 900 !important;
-        border-bottom: 2px solid #10B981 !important;
+        border-bottom: 2px solid #FFD700 !important;
     }}
+
     .bg-wall {{
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
         overflow: hidden; pointer-events: none; z-index: 0 !important;
@@ -1001,8 +1026,10 @@ if st.session_state.user_id is None:
             if row:
                 st.session_state.user_id, st.session_state.jina_duka, st.session_state.username = row[0], row[1], row[2]
                 if st.session_state.get("is_new_account"):
+                    st.session_state.active_menu = None
                     st.session_state.show_tour = True
                     st.session_state.tour_step = 0
+                    st.session_state.mob_view = "page"
                     st.session_state.is_new_account = False
                 st.rerun()
             else:
@@ -1086,7 +1113,7 @@ if st.session_state.user_id is not None:
         if st.button(T["tour_btn"], key="nav_tour_btn", use_container_width=True):
             st.session_state.show_tour = True
             st.session_state.tour_step = 0
-            st.session_state.mob_view = "page"
+            st.session_state.mob_view = "nav"
             st.rerun()
         if st.button(T["logout"], key="nav_logout_btn", use_container_width=True):
             st.session_state.user_id = None
@@ -1143,15 +1170,13 @@ if st.session_state.user_id is not None:
         for title_h, desc_h in T["help_items"]:
             with st.expander(f"**{title_h}**", expanded=True):
                 st.write(desc_h)
-
-    else:
+    elif st.session_state.active_menu is not None:
         menu_idx = st.session_state.active_menu
         conn = get_conn()
-        try:
-            cur = conn.cursor()
+
             # --- MENU 1: SALES & PDF RECEIPT (AUTO-CLEAR FORM + MKATO) ---
                        # --- MENU 1: LIVE SHOP CALCULATOR + SALES & PDF RECEIPT ---
-            if menu_idx == 0:
+        if menu_idx == 0:
                 st.header(T["menus"][0])
                 df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
                 if df_stock.empty:
@@ -1177,6 +1202,8 @@ if st.session_state.user_id is not None:
                         T["td_prof"]: f"{faida:,.0f}"
                     }])
                     st.table(calc_df)
+                    st.success(f"💰 {T['total']} ({int(idadi):,} x {bei_uza_unit:,.0f}): **{jumla:,.0f} TZS**")
+
 
                     with st.form("form_mauzo_mpya", clear_on_submit=True):
                         mteja = st.text_input(T["cust"])
@@ -1354,26 +1381,54 @@ if st.session_state.user_id is not None:
                     st.table(df_fmt)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_fmt), file_name="Stock_Capital_Report.xlsx")
 
-            # --- MENU 4: CUSTOMERS, DEBTS & PAYMENT LOGS (TABLE WITH MKATO) ---
+                       # --- MENU 4: CUSTOMERS, DEBTS & PAYMENT LOGS (3 INDEPENDENT TABLES) ---
             elif menu_idx == 3:
                 st.header(T["menus"][3])
                 df = soma_jedwali(
                     cur,
-                    "SELECT risiti AS Receipt, tarehe AS Date, COALESCE(muda, tarehe) AS Payment_Time, jina_mteja AS Customer, simu_mteja AS Phone, jina_bidhaa AS Item, idadi AS Qty, jumla_bei AS Total, kiasi_kilicholipwa AS Paid, deni_lililobaki AS Balance, hali_ya_mteja AS Status FROM miamala WHERE user_id = %s ORDER BY id DESC",
+                    "SELECT risiti AS Receipt, tarehe AS Date, COALESCE(muda, tarehe) AS Payment_Time, jina_mteja AS Customer, simu_mteja AS Phone, jina_bidhaa AS Item, idadi AS Qty, jumla_bei AS Total, kiasi_kilicholipwa AS Paid, deni_lililobaki AS Balance, tarehe_kulipa_deni AS Due_Date, hali_ya_mteja AS Status FROM miamala WHERE user_id = %s ORDER BY id DESC",
                     (uid,)
                 )
                 if df.empty:
                     st.info(T["no_debt"])
                 else:
-                    tot_df = pd.DataFrame([{
-                        T["td_sales"]: f"{float(df['total'].astype(float).sum()):,.0f}",
-                        T["amt_paid"]: f"{float(df['paid'].astype(float).sum()):,.0f}",
-                        T["rem_debt"]: f"{float(df['balance'].astype(float).sum()):,.0f}"
-                    }])
-                    st.table(tot_df)
-                    df_fmt = weka_mkato_df(df, ["qty", "total", "paid", "balance"])
-                    st.table(df_fmt)
-                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_fmt), file_name="Customer_Ledger.xlsx")
+                    df["total_num"] = df["total"].astype(float)
+                    df["paid_num"] = df["paid"].astype(float)
+                    df["bal_num"] = df["balance"].astype(float)
+
+                    # 1. TABLE YA WATEJA WALIOLIPIA BIDHAA YOTE (FULL PAID)
+                    st.subheader(f"✅ 1. {T['full_pay']} (PAID)")
+                    df_full = df[df["bal_num"] == 0].drop(columns=["total_num", "paid_num", "bal_num"])
+                    if df_full.empty:
+                        st.info("—")
+                    else:
+                        df_full_fmt = weka_mkato_df(df_full, ["qty", "total", "paid", "balance"])
+                        st.table(df_full_fmt)
+                        st.download_button(f"📥 Excel ({T['full_pay']})", data=badili_kuwa_excel(df_full_fmt), file_name="Full_Paid_Customers.xlsx", key="dl_m4_full")
+
+                    st.divider()
+
+                    # 2. TABLE YA WATEJA WALIOLIPA PARTIAL (PARTIAL PAID)
+                    st.subheader(f"⏳ 2. {T['part_pay']} (PARTIAL PAID)")
+                    df_part = df[(df["bal_num"] > 0) & (df["paid_num"] > 0)].drop(columns=["total_num", "paid_num", "bal_num"])
+                    if df_part.empty:
+                        st.info("—")
+                    else:
+                        df_part_fmt = weka_mkato_df(df_part, ["qty", "total", "paid", "balance"])
+                        st.table(df_part_fmt)
+                        st.download_button(f"📥 Excel ({T['part_pay']})", data=badili_kuwa_excel(df_part_fmt), file_name="Partial_Paid_Customers.xlsx", key="dl_m4_part")
+
+                    st.divider()
+
+                    # 3. TABLE YA WATEJA AMBAO HAWAJALIPA KABISA (UNPAID)
+                    st.subheader("🚨 3. Unpaid Customers (UNPAID - 0 Paid)")
+                    df_unpaid = df[(df["bal_num"] > 0) & (df["paid_num"] == 0)].drop(columns=["total_num", "paid_num", "bal_num"])
+                    if df_unpaid.empty:
+                        st.info("—")
+                    else:
+                        df_unpaid_fmt = weka_mkato_df(df_unpaid, ["qty", "total", "paid", "balance"])
+                        st.table(df_unpaid_fmt)
+                        st.download_button("📥 Excel (Unpaid Customers)", data=badili_kuwa_excel(df_unpaid_fmt), file_name="Unpaid_Customers.xlsx", key="dl_m4_unpaid")
 
             # --- MENU 5: PAY DEBT & SEND SMS ---
             elif menu_idx == 4:
