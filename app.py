@@ -520,6 +520,9 @@ if "flash_msg" not in st.session_state:
 if "flash_df" not in st.session_state:
     st.session_state.flash_df = None
     st.session_state.is_new_account = False
+if "mob_view" not in st.session_state:
+    st.session_state.mob_view = "nav"
+
 
 T = LANG[st.session_state.lang]
 
@@ -582,74 +585,52 @@ else:
         :root {{ {dark_vars} }}
     }}
     """
-is_logged_in = st.session_state.user_id is not None
-mob_sb_css = """
+mob_view = st.session_state.mob_view
+mob_flow_css = """
     @media (max-width: 768px) {
-        [data-testid="stAppViewContainer"] {
-            display: flex !important;
-            flex-direction: row !important;
-            width: 100vw !important;
-            overflow-x: hidden !important;
-        }
         [data-testid="stSidebar"] {
             position: relative !important;
-            width: 34vw !important;
-            min-width: 118px !important;
-            max-width: 145px !important;
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
             height: auto !important;
-            min-height: 100vh !important;
             transform: none !important;
-            margin-left: 0 !important;
             visibility: visible !important;
             display: block !important;
-            flex-shrink: 0 !important;
-            z-index: 25 !important;
+            margin-bottom: 10px !important;
+            z-index: 30 !important;
         }
         [data-testid="stSidebar"][aria-expanded="false"] {
             margin-left: 0 !important;
             transform: none !important;
             display: block !important;
         }
-        [data-testid="stSidebar"] button {
-            padding: 0.28rem 0.35rem !important;
-            font-size: 10.5px !important;
-            line-height: 1.25 !important;
-            word-break: break-word !important;
-            white-space: normal !important;
-        }
         [data-testid="stMain"], section.main {
-            width: 66vw !important;
-            max-width: 66vw !important;
-            flex: 1 1 auto !important;
-            margin-left: 0 !important;
-            padding: 0.3rem !important;
-            overflow-x: hidden !important;
-        }
-        section.main .block-container,
-        [data-testid="stMainBlockContainer"],
-        .stMainBlockContainer {
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 !important;
-            padding: 0.7rem 0.6rem !important;
+            display: none !important;
         }
     }
-""" if is_logged_in else """
+""" if (st.session_state.user_id is not None and mob_view == "nav") else """
     @media (max-width: 768px) {
         [data-testid="stSidebar"] {
             display: none !important;
         }
+        [data-testid="stMain"], section.main {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            padding: 0.4rem !important;
+            display: block !important;
+        }
         section.main .block-container,
         [data-testid="stMainBlockContainer"],
         .stMainBlockContainer {
-            width: 95% !important;
-            max-width: 95% !important;
-            margin: 0.5rem auto !important;
-            padding: 1.1rem 1rem !important;
+            width: 98% !important;
+            max-width: 98% !important;
+            margin: 0.3rem auto !important;
+            padding: 1rem 0.85rem !important;
         }
     }
 """
-
 st.markdown(f"""
 <style>
     {theme_css}
@@ -693,7 +674,7 @@ st.markdown(f"""
         background-color: var(--bg-sidebar) !important;
         background: var(--bg-sidebar) !important;
         border-right: 2px solid var(--border-card) !important;
-        z-index: 40 !important;
+        z-index: 35 !important;
     }}
     [data-testid="stSidebar"] p,
     [data-testid="stSidebar"] span,
@@ -723,7 +704,8 @@ st.markdown(f"""
     }}
     section.main .block-container,
     [data-testid="stMainBlockContainer"],
-    .stMainBlockContainer {{
+    .stMainBlockContainer,
+    [data-testid="stVerticalBlockBorderWrapper"] {{
         max-width: 960px !important;
         margin: 0.5rem auto !important;
         background-color: var(--bg-card) !important;
@@ -733,14 +715,15 @@ st.markdown(f"""
         border-radius: 18px !important;
         padding: 1.4rem 1.5rem !important;
         position: relative !important;
-        z-index: 15 !important;
-        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35) !important;
+        z-index: 20 !important;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
     }}
     [data-testid="stMainBlockContainer"] * {{
         color: var(--text-main) !important;
     }}
-    {mob_sb_css}
+    {mob_flow_css}
     .stButton > button,
+    [data-testid="stFormSubmitButton"] > button,
     [data-testid="stDownloadButton"] > button,
     [data-testid="stLinkButton"] > a {{
         background-color: var(--bg-btn) !important;
@@ -751,6 +734,7 @@ st.markdown(f"""
         font-weight: 800 !important;
     }}
     .stButton > button *,
+    [data-testid="stFormSubmitButton"] > button *,
     [data-testid="stDownloadButton"] > button * {{
         color: var(--txt-btn) !important;
     }}
@@ -813,6 +797,32 @@ st.markdown(f"""
         color: var(--txt-btn) !important;
         font-weight: 800 !important;
     }}
+    [data-testid="stTable"], [data-testid="stDataFrame"],
+    [data-testid="stDataFrame"] > div {{
+        background-color: #DBEAFE !important;
+        background: #DBEAFE !important;
+        border: 2px solid #10B981 !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+    }}
+    [data-testid="stTable"] table,
+    [data-testid="stTable"] thead,
+    [data-testid="stTable"] tbody,
+    [data-testid="stTable"] tr,
+    [data-testid="stTable"] th,
+    [data-testid="stTable"] td,
+    table, th, td {{
+        background-color: #DBEAFE !important;
+        color: #0F172A !important;
+        border: 1.5px solid #10B981 !important;
+        font-weight: 700 !important;
+    }}
+    [data-testid="stTable"] th, th {{
+        background-color: #BFDBFE !important;
+        color: #1E3A8A !important;
+        font-weight: 900 !important;
+        border-bottom: 2px solid #10B981 !important;
+    }}
     .bg-wall {{
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
         overflow: hidden; pointer-events: none; z-index: 0 !important;
@@ -831,7 +841,7 @@ st.markdown(f"""
     }}
     .shop-center-text {{
         display: inline-block; font-size: 22px; font-weight: 900; letter-spacing: 2px;
-        animation: tembeaBannerSafi 18s linear infinite, rangiTofauti 5s infinite alternate;
+        animation: tembeaBannerSafi 18s linear infinite, rangiTofauti 4s infinite alternate !important;
     }}
     .pby-box {{
         display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
@@ -841,63 +851,11 @@ st.markdown(f"""
     .pby-sub {{
         font-size: 9px; color: var(--pby-sub) !important; font-weight: 800; letter-spacing: 1px;
     }}
-        /* PAGE YA KATI IWE SOLID KABISA (ISIPITISHE BACKGROUND WALL) */
-    section.main .block-container,
-    [data-testid="stMainBlockContainer"],
-    .stMainBlockContainer,
-    [data-testid="stVerticalBlockBorderWrapper"] {{
-        max-width: 960px !important;
-        margin: 0.5rem auto !important;
-        background-color: var(--bg-card) !important;
-        background: var(--bg-card) !important;
-        opacity: 1 !important;
-        border: 2px solid var(--border-card) !important;
-        border-radius: 18px !important;
-        padding: 1.4rem 1.5rem !important;
-        position: relative !important;
-        z-index: 20 !important;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
-    }}
-    /* SHEET / TABLES ZOTE ZIWE NA BACKGROUND GREY (#374151) NA MISTARI YA KIJANI (#10B981) */
-    [data-testid="stTable"], [data-testid="stDataFrame"],
-    [data-testid="stDataFrame"] > div,
-    [data-testid="stDataFrame"] iframe {{
-        background-color: #374151 !important;
-        background: #374151 !important;
-        border: 2px solid #10B981 !important;
-        border-radius: 10px !important;
-        overflow: hidden !important;
-    }}
-    [data-testid="stTable"] table,
-    [data-testid="stTable"] thead,
-    [data-testid="stTable"] tbody,
-    [data-testid="stTable"] tr,
-    [data-testid="stTable"] th,
-    [data-testid="stTable"] td,
-    table, th, td {{
-        background-color: #374151 !important;
-        color: #FFFFFF !important;
-        border: 1.5px solid #10B981 !important;
-    }}
-    [data-testid="stTable"] th, th {{
-        background-color: #1F2937 !important;
-        color: #FFD700 !important;
-        font-weight: 900 !important;
-        border-bottom: 2px solid #10B981 !important;
-    }}
-    /* BANNER YA JINA LA BIASHARA JUU KATIKATI INAYOBADILIKA RANGI */
-    .shop-center-banner {{
-        width: 100%; overflow: hidden; white-space: nowrap;
-        background-color: var(--bg-card) !important;
-        border: 2px solid var(--border-card);
-        border-radius: 12px; padding: 12px 0; margin-bottom: 16px;
-    }}
-    .shop-center-text {{
-        display: inline-block; font-size: 22px; font-weight: 900; letter-spacing: 2px;
-        animation: tembeaBannerSafi 18s linear infinite, rangiTofauti 4s infinite alternate !important;
+    .mob-back-wrap {{ display: none; }}
+    @media (max-width: 768px) {{
+        .mob-back-wrap {{ display: block !important; margin-bottom: 10px; }}
     }}
 </style>
-
 """, unsafe_allow_html=True)
 
 def onyesha_powered_by():
@@ -1109,7 +1067,6 @@ if st.session_state.user_id is not None:
         <div class="bg-row" style="animation-duration: 19s;">{mstari_bg}</div>
     </div>
     """, unsafe_allow_html=True)
-
     with st.sidebar:
         st.caption(f"🕒 {muda_kamili}")
         st.markdown(f"**📌 {T['menu_suf']}**")
@@ -1118,15 +1075,18 @@ if st.session_state.user_id is not None:
             if st.button(m_label, key=f"nav_btn_{i}", use_container_width=True, type=btn_type):
                 st.session_state.active_menu = i
                 st.session_state.show_help = False
+                st.session_state.mob_view = "page"
                 st.rerun()
 
         st.divider()
         if st.button(T["help_btn"], key="nav_help_btn", use_container_width=True):
             st.session_state.show_help = True
+            st.session_state.mob_view = "page"
             st.rerun()
         if st.button(T["tour_btn"], key="nav_tour_btn", use_container_width=True):
             st.session_state.show_tour = True
             st.session_state.tour_step = 0
+            st.session_state.mob_view = "page"
             st.rerun()
         if st.button(T["logout"], key="nav_logout_btn", use_container_width=True):
             st.session_state.user_id = None
@@ -1135,13 +1095,21 @@ if st.session_state.user_id is not None:
             st.session_state.auth_page = None
             st.session_state.show_help = False
             st.session_state.show_tour = False
+            st.session_state.mob_view = "nav"
             st.rerun()
+
+    st.markdown('<div class="mob-back-wrap">', unsafe_allow_html=True)
+    if st.button(f"⬅️ {T['menu_suf']}", key="mob_back_nav_btn", use_container_width=True):
+        st.session_state.mob_view = "nav"
+        st.rerun()
+    st.markdown('</div>', unsafe_allow_html=True)
 
     st.markdown(f"""
     <div class="shop-center-banner">
         <div class="shop-center-text">{mstari_banner}</div>
     </div>
     """, unsafe_allow_html=True)
+
    
 
     if st.session_state.show_tour:
@@ -1182,15 +1150,9 @@ if st.session_state.user_id is not None:
         try:
             cur = conn.cursor()
             # --- MENU 1: SALES & PDF RECEIPT (AUTO-CLEAR FORM + MKATO) ---
+                       # --- MENU 1: LIVE SHOP CALCULATOR + SALES & PDF RECEIPT ---
             if menu_idx == 0:
                 st.header(T["menus"][0])
-                if st.session_state.flash_msg:
-                    st.success(st.session_state.flash_msg)
-                    if st.session_state.flash_df is not None:
-                        st.table(st.session_state.flash_df)
-                    st.session_state.flash_msg = None
-                    st.session_state.flash_df = None
-
                 df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
                 if df_stock.empty:
                     st.info(T["no_stock"])
@@ -1198,22 +1160,34 @@ if st.session_state.user_id is not None:
                     chaguo = st.selectbox(T["sel_prod"], df_stock["kodi"] + " - " + df_stock["jina"])
                     kodi_sel = chaguo.split(" - ")[0]
                     row = df_stock[df_stock["kodi"] == kodi_sel].iloc[0]
-                    st.info(f"{T['price']}: {float(row['bei_kuuzia']):,.0f} | {T['avail']}: {int(row['idadi_stock']):,}")
+                    bei_nunua_unit = float(row["bei_kununua"])
+                    bei_uza_unit = float(row["bei_kuuzia"])
+
+                    # KIKOKOTOO CHA PAPO HAPO DUKANI (LIVE CALCULATOR)
+                    idadi = st.number_input(T["qty"], min_value=1, max_value=int(row["idadi_stock"]), step=1, key="live_qty_calc")
+                    jumla = hesabuJumlaBei(bei_uza_unit, int(idadi))
+                    faida = hesabuFaida(bei_uza_unit, bei_nunua_unit, int(idadi))
+
+                    calc_df = pd.DataFrame([{
+                        T["avail"]: f"{int(row['idadi_stock']):,}",
+                        T["buy_p"]: f"{bei_nunua_unit:,.0f}",
+                        T["price"]: f"{bei_uza_unit:,.0f}",
+                        T["qty"]: f"{int(idadi):,}",
+                        T["total"]: f"{jumla:,.0f}",
+                        T["td_prof"]: f"{faida:,.0f}"
+                    }])
+                    st.table(calc_df)
 
                     with st.form("form_mauzo_mpya", clear_on_submit=True):
-                        idadi = st.number_input(T["qty"], min_value=1, max_value=int(row["idadi_stock"]), step=1)
                         mteja = st.text_input(T["cust"])
                         simu = st.text_input(T["phone"])
                         aina = st.radio(T["pay_type"], [T["full_pay"], T["part_pay"]])
                         lipwa_txt = st.text_input(T["amt_paid"])
                         tarehe_deni_in = st.text_input(T["due_dt"])
                         submitted_sale = st.form_submit_button(T["btn_sale"], use_container_width=True)
-
-                    if submitted_sale:
-                        jumla = hesabuJumlaBei(float(row["bei_kuuzia"]), int(idadi))
-                        faida = hesabuFaida(float(row["bei_kuuzia"]), float(row["bei_kununua"]), int(idadi))
-                        if aina == T["full_pay"]:
-                            lipwa, tarehe_deni = jumla, "None"
+                        if submitted_sale:
+                            if aina == T["full_pay"]:
+                              lipwa, tarehe_deni = jumla, "None"
                         else:
                             lipwa = soma_kiasi(lipwa_txt)
                             tarehe_deni = tarehe_deni_in.strip() if tarehe_deni_in.strip() else "None"
@@ -1259,6 +1233,8 @@ if st.session_state.user_id is not None:
                         st.link_button(f"📲 WhatsApp -> {lsd['mteja']}", wa_link)
                     st.download_button(T["dl_pdf"], data=lsd["pdf"], file_name=f"{lsd['risiti']}.pdf", mime="application/pdf")
                     st.session_state.last_sale_data = None
+
+
 
                         # --- MENU 2: ADD / RESTOCK + PRICE CHANGE AUDIT LOG ---
             elif menu_idx == 1:
@@ -1356,28 +1332,29 @@ if st.session_state.user_id is not None:
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_hist_fmt), file_name="Price_Change_Audit.xlsx", key="dl_price_hist")
 
 
-            # --- MENU 3: STOCK & CAPITAL VALUATION (TABLE) ---
+                        # --- MENU 3: STOCK & CAPITAL VALUATION (TABLE WITH MKATO) ---
             elif menu_idx == 2:
                 st.header(T["menus"][2])
                 df = soma_jedwali(
                     cur,
-                    "SELECT kodi AS Code, jina AS Product, bei_kununua AS Unit_Cost, bei_kuuzia AS Sell_Price, COALESCE(opening_stock, 0) AS Old_Stock, COALESCE(added_stock, 0) AS New_Stock, idadi_stock AS Current_Stock FROM stock WHERE user_id = %s ORDER BY id",
+                    "SELECT kodi AS Code, jina AS Product, bei_kununua AS Buying_Price, bei_kuuzia AS Selling_Price, COALESCE(opening_stock, 0) AS Old_Stock, COALESCE(added_stock, 0) AS New_Stock, idadi_stock AS Current_Stock FROM stock WHERE user_id = %s ORDER BY id",
                     (uid,)
                 )
                 if df.empty:
                     st.info(T["no_stock"])
                 else:
-                    df["Capital_Value"] = df["unit_cost"].astype(float) * df["current_stock"].astype(int)
-                    df["Expected_Profit"] = (df["sell_price"].astype(float) - df["unit_cost"].astype(float)) * df["current_stock"].astype(int)
+                    df["Capital_Value"] = df["buying_price"].astype(float) * df["current_stock"].astype(int)
+                    df["Expected_Profit"] = (df["selling_price"].astype(float) - df["buying_price"].astype(float)) * df["current_stock"].astype(int)
                     summary_df = pd.DataFrame([{
                         T["cur_stk"]: f"{df['Capital_Value'].sum():,.0f}",
                         T["td_prof"]: f"{df['Expected_Profit'].sum():,.0f}"
                     }])
                     st.table(summary_df)
-                    st.dataframe(df, use_container_width=True, hide_index=True)
-                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(df), file_name="Stock_Capital_Report.xlsx")
+                    df_fmt = weka_mkato_df(df, ["buying_price", "selling_price", "old_stock", "new_stock", "current_stock", "Capital_Value", "Expected_Profit"])
+                    st.table(df_fmt)
+                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_fmt), file_name="Stock_Capital_Report.xlsx")
 
-            # --- MENU 4: CUSTOMERS, DEBTS & PAYMENT LOGS (TABLE) ---
+            # --- MENU 4: CUSTOMERS, DEBTS & PAYMENT LOGS (TABLE WITH MKATO) ---
             elif menu_idx == 3:
                 st.header(T["menus"][3])
                 df = soma_jedwali(
@@ -1394,8 +1371,10 @@ if st.session_state.user_id is not None:
                         T["rem_debt"]: f"{float(df['balance'].astype(float).sum()):,.0f}"
                     }])
                     st.table(tot_df)
-                    st.dataframe(df, use_container_width=True, hide_index=True)
-                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(df), file_name="Customer_Ledger.xlsx")
+                    df_fmt = weka_mkato_df(df, ["qty", "total", "paid", "balance"])
+                    st.table(df_fmt)
+                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_fmt), file_name="Customer_Ledger.xlsx")
+
             # --- MENU 5: PAY DEBT & SEND SMS ---
             elif menu_idx == 4:
                 st.header(T["menus"][4])
