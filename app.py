@@ -1216,8 +1216,9 @@ if st.session_state.user_id is not None:
                             )
                             conn.commit()
                             st.success(f"✅ {stock_zamani} + {mzigo_mpya} = {stock_zamani + mzigo_mpya}")
-                            st.success(f"✅ {stock_zamani} + {mzigo_mpya}
-                            )
+                            df_s_now = soma_jedwali(cur, "SELECT kodi AS Code, jina AS Product, bei_kununua AS Buy_Price, bei_kuuzia AS Sell_Price, idadi_stock AS Stock FROM stock WHERE user_id = %s ORDER BY id DESC", (uid,))
+                            st.table(df_s_now)
+
 
             # --- MENU 3: STOCK & CAPITAL VALUATION (TABLE) ---
             elif menu_idx == 2:
