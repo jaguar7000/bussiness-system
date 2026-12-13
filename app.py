@@ -2455,7 +2455,7 @@ if st.session_state.user_id is not None:
         st.divider()
 
         if st.session_state.show_help:
-        st.header(T["help_title"])
+           st.header(T["help_title"])
         st.write(T["help_intro"])
         for title_h, desc_h in T["help_items"]:
             st.markdown(f"""
