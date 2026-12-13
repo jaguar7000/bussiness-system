@@ -1057,7 +1057,7 @@ if st.session_state.user_id is None:
                 cur.close()
                 conn.close()
 
-        otp_in = st.text_input("OTP")
+                otp_in = st.text_input("OTP")
         new_p = st.text_input(T["pass"], type="password")
         if st.button(T["reset_btn"]):
             conn = get_conn()
@@ -1094,6 +1094,7 @@ if st.session_state.user_id is not None:
         <div class="bg-row" style="animation-duration: 19s;">{mstari_bg}</div>
     </div>
     """, unsafe_allow_html=True)
+
     with st.sidebar:
         st.caption(f"🕒 {muda_kamili}")
         st.markdown(f"**📌 {T['menu_suf']}**")
@@ -1113,13 +1114,14 @@ if st.session_state.user_id is not None:
         if st.button(T["tour_btn"], key="nav_tour_btn", use_container_width=True):
             st.session_state.show_tour = True
             st.session_state.tour_step = 0
-            st.session_state.mob_view = "nav"
+            st.session_state.mob_view = "page"
             st.rerun()
         if st.button(T["logout"], key="nav_logout_btn", use_container_width=True):
             st.session_state.user_id = None
             st.session_state.jina_duka = ""
             st.session_state.username = ""
             st.session_state.auth_page = None
+            st.session_state.active_menu = None
             st.session_state.show_help = False
             st.session_state.show_tour = False
             st.session_state.mob_view = "nav"
@@ -1136,8 +1138,6 @@ if st.session_state.user_id is not None:
         <div class="shop-center-text">{mstari_banner}</div>
     </div>
     """, unsafe_allow_html=True)
-
-   
 
     if st.session_state.show_tour:
         steps = T["tour_steps"]
@@ -1157,10 +1157,14 @@ if st.session_state.user_id is not None:
             else:
                 if st.button(T["tour_done"], use_container_width=True):
                     st.session_state.show_tour = False
+                    if st.session_state.active_menu is None:
+                        st.session_state.mob_view = "nav"
                     st.rerun()
         with tc3:
             if st.button(T["tour_skip"], use_container_width=True):
                 st.session_state.show_tour = False
+                if st.session_state.active_menu is None:
+                    st.session_state.mob_view = "nav"
                 st.rerun()
         st.divider()
 
@@ -1170,13 +1174,15 @@ if st.session_state.user_id is not None:
         for title_h, desc_h in T["help_items"]:
             with st.expander(f"**{title_h}**", expanded=True):
                 st.write(desc_h)
+
     elif st.session_state.active_menu is not None:
         menu_idx = st.session_state.active_menu
         conn = get_conn()
+        try:
+            cur = conn.cursor()
 
-            # --- MENU 1: SALES & PDF RECEIPT (AUTO-CLEAR FORM + MKATO) ---
-                       # --- MENU 1: LIVE SHOP CALCULATOR + SALES & PDF RECEIPT ---
-        if menu_idx == 0:
+            # --- MENU 1: LIVE SHOP CALCULATOR + SALES & PDF RECEIPT ---
+            if menu_idx == 0:
                 st.header(T["menus"][0])
                 df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
                 if df_stock.empty:
@@ -1203,8 +1209,6 @@ if st.session_state.user_id is not None:
                     }])
                     st.table(calc_df)
                     st.success(f"💰 {T['total']} ({int(idadi):,} x {bei_uza_unit:,.0f}): **{jumla:,.0f} TZS**")
-
-
                     with st.form("form_mauzo_mpya", clear_on_submit=True):
                         mteja = st.text_input(T["cust"])
                         simu = st.text_input(T["phone"])
@@ -1212,9 +1216,10 @@ if st.session_state.user_id is not None:
                         lipwa_txt = st.text_input(T["amt_paid"])
                         tarehe_deni_in = st.text_input(T["due_dt"])
                         submitted_sale = st.form_submit_button(T["btn_sale"], use_container_width=True)
-                        if submitted_sale:
-                            if aina == T["full_pay"]:
-                              lipwa, tarehe_deni = jumla, "None"
+
+                    if submitted_sale:
+                        if aina == T["full_pay"]:
+                            lipwa, tarehe_deni = jumla, "None"
                         else:
                             lipwa = soma_kiasi(lipwa_txt)
                             tarehe_deni = tarehe_deni_in.strip() if tarehe_deni_in.strip() else "None"
@@ -1260,11 +1265,8 @@ if st.session_state.user_id is not None:
                         st.link_button(f"📲 WhatsApp -> {lsd['mteja']}", wa_link)
                     st.download_button(T["dl_pdf"], data=lsd["pdf"], file_name=f"{lsd['risiti']}.pdf", mime="application/pdf")
                     st.session_state.last_sale_data = None
-
-
-
-                        # --- MENU 2: ADD / RESTOCK + PRICE CHANGE AUDIT LOG ---
-        elif menu_idx == 1:
+            # --- MENU 2: ADD / RESTOCK + PRICE CHANGE AUDIT LOG ---
+            elif menu_idx == 1:
                 st.header(T["menus"][1])
                 if st.session_state.flash_msg:
                     st.success(st.session_state.flash_msg)
@@ -1357,10 +1359,8 @@ if st.session_state.user_id is not None:
                     df_hist_fmt = weka_mkato_df(df_hist, ["old_buy", "new_buy", "old_sell", "new_sell"])
                     st.table(df_hist_fmt)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_hist_fmt), file_name="Price_Change_Audit.xlsx", key="dl_price_hist")
-
-
-                        # --- MENU 3: STOCK & CAPITAL VALUATION (TABLE WITH MKATO) ---
-        elif menu_idx == 2:
+            # --- MENU 3: STOCK & CAPITAL VALUATION (TABLE WITH MKATO) ---
+            elif menu_idx == 2:
                 st.header(T["menus"][2])
                 df = soma_jedwali(
                     cur,
@@ -1381,8 +1381,8 @@ if st.session_state.user_id is not None:
                     st.table(df_fmt)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_fmt), file_name="Stock_Capital_Report.xlsx")
 
-                       # --- MENU 4: CUSTOMERS, DEBTS & PAYMENT LOGS (3 INDEPENDENT TABLES) ---
-        elif menu_idx == 3:
+            # --- MENU 4: CUSTOMERS, DEBTS & PAYMENT LOGS (3 INDEPENDENT TABLES) ---
+            elif menu_idx == 3:
                 st.header(T["menus"][3])
                 df = soma_jedwali(
                     cur,
@@ -1396,7 +1396,6 @@ if st.session_state.user_id is not None:
                     df["paid_num"] = df["paid"].astype(float)
                     df["bal_num"] = df["balance"].astype(float)
 
-                    # 1. TABLE YA WATEJA WALIOLIPIA BIDHAA YOTE (FULL PAID)
                     st.subheader(f"✅ 1. {T['full_pay']} (PAID)")
                     df_full = df[df["bal_num"] == 0].drop(columns=["total_num", "paid_num", "bal_num"])
                     if df_full.empty:
@@ -1408,7 +1407,6 @@ if st.session_state.user_id is not None:
 
                     st.divider()
 
-                    # 2. TABLE YA WATEJA WALIOLIPA PARTIAL (PARTIAL PAID)
                     st.subheader(f"⏳ 2. {T['part_pay']} (PARTIAL PAID)")
                     df_part = df[(df["bal_num"] > 0) & (df["paid_num"] > 0)].drop(columns=["total_num", "paid_num", "bal_num"])
                     if df_part.empty:
@@ -1420,7 +1418,6 @@ if st.session_state.user_id is not None:
 
                     st.divider()
 
-                    # 3. TABLE YA WATEJA AMBAO HAWAJALIPA KABISA (UNPAID)
                     st.subheader("🚨 3. Unpaid Customers (UNPAID - 0 Paid)")
                     df_unpaid = df[(df["bal_num"] > 0) & (df["paid_num"] == 0)].drop(columns=["total_num", "paid_num", "bal_num"])
                     if df_unpaid.empty:
@@ -1429,26 +1426,30 @@ if st.session_state.user_id is not None:
                         df_unpaid_fmt = weka_mkato_df(df_unpaid, ["qty", "total", "paid", "balance"])
                         st.table(df_unpaid_fmt)
                         st.download_button("📥 Excel (Unpaid Customers)", data=badili_kuwa_excel(df_unpaid_fmt), file_name="Unpaid_Customers.xlsx", key="dl_m4_unpaid")
-
-            # --- MENU 5: PAY DEBT & SEND SMS ---
-        elif menu_idx == 4:
+            # --- MENU 5: PAY DEBT & SEND SMS (TABLE WITH MKATO) ---
+            elif menu_idx == 4:
                 st.header(T["menus"][4])
                 df_w = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s AND deni_lililobaki > 0 ORDER BY id DESC", (uid,))
                 if df_w.empty:
                     st.info(T["no_debt"])
                 else:
-                    st.dataframe(
+                    df_w_tbl = weka_mkato_df(
                         df_w[["risiti", "tarehe", "jina_mteja", "simu_mteja", "jina_bidhaa", "jumla_bei", "kiasi_kilicholipwa", "deni_lililobaki", "tarehe_kulipa_deni"]],
-                        use_container_width=True,
-                        hide_index=True
+                        ["jumla_bei", "kiasi_kilicholipwa", "deni_lililobaki"]
                     )
+                    st.table(df_w_tbl)
                     chaguo = st.selectbox(T["sel_rec"], df_w["risiti"] + " - " + df_w["jina_mteja"])
                     r_sel = chaguo.split(" - ")[0]
                     row = df_w[df_w["risiti"] == r_sel].iloc[0]
                     deni_sasa = float(row["deni_lililobaki"])
                     st.info(f"{T['cust']}: **{row['jina_mteja']}** ({row['simu_mteja']}) | {T['rem_debt']}: **{deni_sasa:,.0f}**")
-                    lipa_sasa = soma_kiasi(st.text_input(T["amt_paid"], placeholder=f"{deni_sasa:,.0f}"))
-                    if st.button(T["pay_debt"]):
+
+                    with st.form("form_lipa_deni", clear_on_submit=True):
+                        lipa_sasa_txt = st.text_input(T["amt_paid"], placeholder=f"{deni_sasa:,.0f}")
+                        btn_lipa = st.form_submit_button(T["pay_debt"], use_container_width=True)
+
+                    if btn_lipa:
+                        lipa_sasa = soma_kiasi(lipa_sasa_txt)
                         if lipa_sasa <= 0 or lipa_sasa > deni_sasa:
                             st.error(T["overpay"])
                         else:
@@ -1459,25 +1460,36 @@ if st.session_state.user_id is not None:
                                 (lipa_sasa, deni_jipya, hali_mpya, muda_kamili, tarehe_leo, siku_leo, uid, r_sel)
                             )
                             conn.commit()
-                            st.success(f"✅ {lipa_sasa:,.0f} | **{hali_mpya}** | **{muda_kamili}**")
                             sms_confirm = f"{row['jina_mteja']}: {lipa_sasa:,.0f} ({r_sel}) - {st.session_state.jina_duka} ({muda_kamili}). {hali_mpya}. {T['rem_debt']}: {deni_jipya:,.0f}"
-                            st.text_area("📲 SMS:", sms_confirm, height=90)
-                            wa_link = tengeneza_link_whatsapp(row["simu_mteja"], sms_confirm)
-                            if wa_link:
-                                st.link_button(f"📲 WhatsApp -> {row['jina_mteja']}", wa_link)
+                            st.session_state.last_debt_sms = {
+                                "msg": f"✅ {lipa_sasa:,.0f} | **{hali_mpya}** | **{muda_kamili}**",
+                                "sms": sms_confirm,
+                                "simu": row["simu_mteja"],
+                                "mteja": row["jina_mteja"]
+                            }
+                            st.rerun()
 
-            # --- MENU 6: SMS REMINDERS (TABLE + WHATSAPP) ---
-        elif menu_idx == 5:
+                if st.session_state.get("last_debt_sms"):
+                    lds = st.session_state.last_debt_sms
+                    st.success(lds["msg"])
+                    st.text_area("📲 SMS:", lds["sms"], height=90)
+                    wa_link = tengeneza_link_whatsapp(lds["simu"], lds["sms"])
+                    if wa_link:
+                        st.link_button(f"📲 WhatsApp -> {lds['mteja']}", wa_link)
+                    st.session_state.last_debt_sms = None
+
+            # --- MENU 6: SMS REMINDERS (TABLE WITH MKATO + WHATSAPP) ---
+            elif menu_idx == 5:
                 st.header(T["menus"][5])
                 df_w = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s AND deni_lililobaki > 0 ORDER BY id DESC", (uid,))
                 if df_w.empty:
                     st.info(T["no_debt"])
                 else:
-                    st.dataframe(
+                    df_w_rem = weka_mkato_df(
                         df_w[["risiti", "tarehe", "jina_mteja", "simu_mteja", "jina_bidhaa", "deni_lililobaki", "tarehe_kulipa_deni"]],
-                        use_container_width=True,
-                        hide_index=True
+                        ["deni_lililobaki"]
                     )
+                    st.table(df_w_rem)
                     st.divider()
                     for _, r in df_w.iterrows():
                         msg = f"{r['jina_mteja']}: {T['rem_debt']} {float(r['deni_lililobaki']):,.0f} ({r['risiti']}) - {r['tarehe_kulipa_deni']} ({st.session_state.jina_duka})"
@@ -1485,8 +1497,8 @@ if st.session_state.user_id is not None:
                         wa_link = tengeneza_link_whatsapp(r["simu_mteja"], msg)
                         if wa_link:
                             st.link_button(f"📲 WhatsApp -> {r['jina_mteja']}", wa_link)
-                       # --- MENU 7: DAILY EXPENSES (AUTO-CLEAR FORM + TABLE WITH MKATO) ---
-        elif menu_idx == 6:
+            # --- MENU 7: DAILY EXPENSES (AUTO-CLEAR FORM + TABLE WITH MKATO) ---
+            elif menu_idx == 6:
                 st.header(T["menus"][6])
                 if st.session_state.flash_msg:
                     st.success(st.session_state.flash_msg)
@@ -1522,8 +1534,8 @@ if st.session_state.user_id is not None:
                     st.table(df_exp_fmt)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_exp_fmt), file_name="Daily_Expenses.xlsx")
 
-            # --- MENU 8: CAPITAL, DAILY PROFIT & PRODUCT COST REPORT (TABLES WITH DATES) ---
-        elif menu_idx == 7:
+            # --- MENU 8: CAPITAL, DAILY PROFIT & PRODUCT COST REPORT (TABLES WITH DATES & MKATO) ---
+            elif menu_idx == 7:
                 st.header(T["menus"][7])
                 df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id DESC", (uid,))
                 df_e = soma_jedwali(cur, "SELECT * FROM matumizi WHERE user_id = %s ORDER BY id DESC", (uid,))
@@ -1563,7 +1575,7 @@ if st.session_state.user_id is not None:
                             T["td_prof"]: f"{p_val:,.0f}"
                         })
                     df_daily_summary = pd.DataFrame(rows_daily)
-                    st.dataframe(df_daily_summary, use_container_width=True, hide_index=True)
+                    st.table(df_daily_summary)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_daily_summary), file_name="Daily_Financial_Summary.xlsx", key="dl_m8_sum")
 
                 st.divider()
@@ -1580,10 +1592,11 @@ if st.session_state.user_id is not None:
                         Total_Sales=("jumla_bei", "sum"),
                         Product_Profit=("faida_halisi", "sum")
                     ).rename(columns={"tarehe": "Date", "jina_bidhaa": "Product"})
-                    st.dataframe(prod_daily, use_container_width=True, hide_index=True)
-                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(prod_daily), file_name="Product_Daily_Profit.xlsx", key="dl_m8_prod")
-            # --- MENU 9: AI MARKET PREDICTION (TABLES WITH DATES + GRAPHS) ---
-        elif menu_idx == 8:
+                    prod_daily_fmt = weka_mkato_df(prod_daily, ["Qty_Sold", "Purchase_Cost", "Total_Sales", "Product_Profit"])
+                    st.table(prod_daily_fmt)
+                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(prod_daily_fmt), file_name="Product_Daily_Profit.xlsx", key="dl_m8_prod")
+            # --- MENU 9: AI MARKET PREDICTION (TABLES WITH DATES + GRAPHS + MKATO) ---
+            elif menu_idx == 8:
                 st.header(T["menus"][8])
                 df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id ASC", (uid,))
                 if df_m.empty:
@@ -1600,7 +1613,8 @@ if st.session_state.user_id is not None:
                         Profit=("faida_halisi", "sum")
                     ).sort_values(by="Units_Sold", ascending=False).rename(columns={"jina_bidhaa": "Product"})
                     st.bar_chart(top_df.set_index("Product")["Units_Sold"])
-                    st.dataframe(top_df, use_container_width=True, hide_index=True)
+                    top_df_fmt = weka_mkato_df(top_df, ["Units_Sold", "Revenue", "Profit"])
+                    st.table(top_df_fmt)
 
                     st.divider()
                     st.subheader(T["fcast"])
@@ -1651,9 +1665,10 @@ if st.session_state.user_id is not None:
                         Net_Profit=("faida_halisi", "sum")
                     ).rename(columns={"tarehe": "Date"})
                     st.line_chart(daily_ai_df.set_index("Date")[["Total_Sales", "Net_Profit"]])
-                    st.dataframe(daily_ai_df, use_container_width=True, hide_index=True)
-                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(daily_ai_df), file_name="AI_Market_Forecast_Data.xlsx", key="dl_m9")
-            finally:
-    cur.close()
-    conn.close()
-         
+                    daily_ai_fmt = weka_mkato_df(daily_ai_df, ["Transactions", "Units_Sold", "Total_Sales", "Net_Profit"])
+                    st.table(daily_ai_fmt)
+                    st.download_button(T["dl_xl"], data=badili_kuwa_excel(daily_ai_fmt), file_name="AI_Market_Forecast_Data.xlsx", key="dl_m9")
+        finally:
+            cur.close()
+            conn.close()
+            
