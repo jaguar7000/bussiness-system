@@ -1631,7 +1631,7 @@ st.markdown(f"""
         letter-spacing: 2px !important;
         animation: rangiRainbow 3s infinite linear !important;
     }}
-    
+
 </style>
 
 """, unsafe_allow_html=True)
@@ -1861,6 +1861,7 @@ if st.session_state.user_id is not None:
         <div class="bg-row" style="animation-duration: 19s;">{mstari_bg}</div>
     </div>
     """, unsafe_allow_html=True)
+
 
     with st.sidebar:
         st.caption(f"🕒 {muda_kamili}")
