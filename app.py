@@ -1836,32 +1836,6 @@ if st.session_state.user_id is None:
 
 if st.session_state.user_id is not None:
     uid = st.session_state.user_id
-    duka_bg = st.session_state.jina_duka.upper()
-    paleti_bg = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#FFD700"]
-    herufi_bg_html = "".join(
-        f'<span class="bg-char" style="color:{paleti_bg[idx % len(paleti_bg)]} !important; animation-delay:{(idx % 8) * 0.25:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
-        for idx, ch in enumerate(f"{duka_bg}   •   ")
-    )
-    mstari_bg = herufi_bg_html * 10
-
-    paleti_rangi = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#FFD700"]
-    herufi_html = "".join(
-        f'<span class="shop-char" style="color:{paleti_rangi[idx % len(paleti_rangi)]} !important; animation-delay:{(idx % 10) * 0.18:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
-        for idx, ch in enumerate(f"🏪 {duka_bg}   •   ")
-    )
-    mstari_banner = herufi_html * 10
-
-
-    st.markdown(f"""
-    <div class="bg-wall">
-        <div class="bg-row">{mstari_bg}</div>
-        <div class="bg-row" style="animation-duration: 28s;">{mstari_bg}</div>
-        <div class="bg-row" style="animation-duration: 21s;">{mstari_bg}</div>
-        <div class="bg-row" style="animation-duration: 25s;">{mstari_bg}</div>
-        <div class="bg-row" style="animation-duration: 19s;">{mstari_bg}</div>
-    </div>
-    """, unsafe_allow_html=True)
-
 
     with st.sidebar:
         st.caption(f"🕒 {muda_kamili}")
@@ -1902,8 +1876,8 @@ if st.session_state.user_id is not None:
     st.markdown('</div>', unsafe_allow_html=True)
 
     st.markdown(f"""
-    <div class="shop-center-banner">
-        <div class="shop-center-text">{mstari_banner}</div>
+    <div style="width:100%; text-align:center; background-color:#0F172A; border:2px solid #FFD700; border-radius:12px; padding:12px; margin-bottom:16px;">
+        <span style="font-size:22px; font-weight:900; color:#FFD700; letter-spacing:2px;">🏪 {st.session_state.jina_duka.upper()}</span>
     </div>
     """, unsafe_allow_html=True)
 
