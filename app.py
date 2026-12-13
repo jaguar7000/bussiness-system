@@ -1380,6 +1380,110 @@ st.markdown(f"""
         z-index: 40 !important;
         isolation: isolate !important;
     }}
+    /* 1. ONDOA UKUNGU MWEUPE WA BROWSER AUTOFILL KWENYE USERNAME NA INPUTS (WHITE THEME FIX) */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {{
+        -webkit-box-shadow: 0 0 0px 1000px #0F172A inset !important;
+        box-shadow: 0 0 0px 1000px #0F172A inset !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        caret-color: #FFFFFF !important;
+        transition: background-color 5000s ease-in-out 0s !important;
+    }}
+
+    /* 2. UKUBWA WA MAANDISHI UWE MKUBWA NA WAZI KWENYE THEME ZOTE (WHITE & DARK) */
+    section.main .block-container p,
+    section.main .block-container label,
+    section.main .block-container li,
+    section.main .block-container span,
+    [data-testid="stMainBlockContainer"] p,
+    [data-testid="stMainBlockContainer"] label {{
+        font-size: 16px !important;
+        line-height: 1.55 !important;
+    }}
+
+    /* 3. ONDOA UKUNGU MWEUPE KWENYE HELP & GUIDE (st.expander) KWENYE DARK THEME */
+    [data-testid="stExpander"],
+    [data-testid="stExpander"] > details,
+    [data-testid="stExpander"] summary,
+    [data-testid="stExpanderDetails"] {{
+        background-color: #0F172A !important;
+        background: #0F172A !important;
+        border: 2px solid #3B82F6 !important;
+        border-radius: 10px !important;
+        opacity: 1 !important;
+        margin-bottom: 8px !important;
+    }}
+    [data-testid="stExpander"] summary {{
+        background-color: #1E3A8A !important;
+        padding: 10px 14px !important;
+        border-bottom: 1.5px solid #FFD700 !important;
+    }}
+    [data-testid="stExpander"] summary *,
+    [data-testid="stExpander"] summary p {{
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+        font-weight: 900 !important;
+        font-size: 16px !important;
+    }}
+    [data-testid="stExpanderDetails"] *,
+    [data-testid="stExpanderDetails"] p {{
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        font-size: 15.5px !important;
+        font-weight: 600 !important;
+    }}
+
+    /* 4. BANNER YA JINA LA BIASHARA JUU KATIKATI IWE SOLID 100% (ISIPITISHE UWAZI) */
+    .shop-center-banner {{
+        background-color: #0F172A !important;
+        background: #0F172A !important;
+        opacity: 1 !important;
+        border: 2.5px solid #FFD700 !important;
+        border-radius: 12px !important;
+        padding: 12px 0 !important;
+        margin-bottom: 16px !important;
+        position: relative !important;
+        z-index: 45 !important;
+    }}
+
+    /* 5. COLUMN YA KUSHOTO (SIDEBAR) IWE BACKGROUND BLUE (#1E3A8A) NA MAANDISHI GOLD (#FFD700) */
+    [data-testid="stSidebar"],
+    [data-testid="stSidebar"] > div,
+    [data-testid="stSidebarContent"],
+    [data-testid="stSidebarUserContent"],
+    section[data-testid="stSidebar"] {{
+        background-color: #1E3A8A !important;
+        background: #1E3A8A !important;
+        border-right: 2.5px solid #FFD700 !important;
+        opacity: 1 !important;
+        z-index: 50 !important;
+    }}
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] div,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {{
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+    }}
+    [data-testid="stSidebar"] button[kind="secondary"],
+    section[data-testid="stSidebar"] button[kind="secondary"],
+    [data-testid="stSidebar"] [data-testid="baseButton-secondary"] {{
+        background-color: #0F172A !important;
+        background: #0F172A !important;
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+        border: 1.5px solid #FFD700 !important;
+        opacity: 1 !important;
+    }}
+    [data-testid="stSidebar"] button[kind="secondary"] *,
+    section[data-testid="stSidebar"] button[kind="secondary"] *,
+    [data-testid="stSidebar"] [data-testid="baseButton-secondary"] * {{
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+    }}
 
 </style>
 
