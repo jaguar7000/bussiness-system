@@ -1692,38 +1692,197 @@ st.markdown(f"""
         -webkit-text-fill-color: #FFD700 !important;
         animation: tembeaBannerSafi 12s linear infinite !important;
     }}
+    /* 1. JINA LA BIASHARA JUU: LINAWAKAWAKA + KILA HERUFI INABADILIKA RANGI + LINACOP NA THEME */
+    @keyframes wakaNaRangi {{
+        0%   {{ color: #FF3B30; -webkit-text-fill-color: #FF3B30; text-shadow: 0 0 10px #FF3B30; opacity: 1; }}
+        20%  {{ color: #F59E0B; -webkit-text-fill-color: #F59E0B; text-shadow: 0 0 12px #F59E0B; opacity: 0.7; }}
+        40%  {{ color: #10B981; -webkit-text-fill-color: #10B981; text-shadow: 0 0 10px #10B981; opacity: 1; }}
+        60%  {{ color: #06B6D4; -webkit-text-fill-color: #06B6D4; text-shadow: 0 0 12px #06B6D4; opacity: 0.7; }}
+        80%  {{ color: #EC4899; -webkit-text-fill-color: #EC4899; text-shadow: 0 0 10px #EC4899; opacity: 1; }}
+        100% {{ color: #8B5CF6; -webkit-text-fill-color: #8B5CF6; text-shadow: 0 0 12px #8B5CF6; opacity: 0.85; }}
+    }}
+    .shop-theme-banner {{
+        width: 100% !important;
+        text-align: center !important;
+        background: var(--bg-card) !important;
+        background-color: var(--bg-card) !important;
+        border: 2.5px solid var(--border-card) !important;
+        border-radius: 12px !important;
+        padding: 14px 10px !important;
+        margin-bottom: 16px !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
+    }}
+    .shop-rainbow-char {{
+        display: inline-block !important;
+        font-size: 24px !important;
+        font-weight: 900 !important;
+        letter-spacing: 2px !important;
+        animation: wakaNaRangi 2.8s infinite ease-in-out !important;
+    }}
+
+    /* 2. POWERED BY JAGUAR SYSTEM TZ (CHINI YA LOGOUT): INATEMBEA, INABADILIKA RANGI & INACOP NA THEME */
+    .pby-theme-box {{
+        width: 100% !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        background: var(--pby-bg) !important;
+        border: 2px solid var(--pby-border) !important;
+        border-radius: 10px !important;
+        padding: 9px 10px !important;
+        margin-top: 24px !important;
+        margin-bottom: 10px !important;
+        display: block !important;
+    }}
+    .pby-theme-sub {{
+        font-size: 9px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.5px !important;
+        color: var(--pby-sub) !important;
+        -webkit-text-fill-color: var(--pby-sub) !important;
+        margin-bottom: 3px !important;
+    }}
+    .pby-rainbow-track {{
+        display: inline-block !important;
+        white-space: nowrap !important;
+        animation: tembeaBannerSafi 14s linear infinite !important;
+    }}
+    .pby-rainbow-char {{
+        display: inline-block !important;
+        font-size: 14px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.2px !important;
+        animation: wakaNaRangi 3s infinite linear !important;
+    }}
+    /* 1. JINA LA BIASHARA JUU: LINAWAKAWAKA + KILA HERUFI INABADILIKA RANGI + LINACOP NA THEME */
+    @keyframes wakaNaRangi {{
+        0%   {{ color: #FF3B30; -webkit-text-fill-color: #FF3B30; text-shadow: 0 0 10px #FF3B30; opacity: 1; }}
+        20%  {{ color: #F59E0B; -webkit-text-fill-color: #F59E0B; text-shadow: 0 0 12px #F59E0B; opacity: 0.7; }}
+        40%  {{ color: #10B981; -webkit-text-fill-color: #10B981; text-shadow: 0 0 10px #10B981; opacity: 1; }}
+        60%  {{ color: #06B6D4; -webkit-text-fill-color: #06B6D4; text-shadow: 0 0 12px #06B6D4; opacity: 0.7; }}
+        80%  {{ color: #EC4899; -webkit-text-fill-color: #EC4899; text-shadow: 0 0 10px #EC4899; opacity: 1; }}
+        100% {{ color: #8B5CF6; -webkit-text-fill-color: #8B5CF6; text-shadow: 0 0 12px #8B5CF6; opacity: 0.85; }}
+    }}
+    .shop-theme-banner {{
+        width: 100% !important;
+        text-align: center !important;
+        background: var(--bg-card) !important;
+        background-color: var(--bg-card) !important;
+        border: 2.5px solid var(--border-card) !important;
+        border-radius: 12px !important;
+        padding: 14px 10px !important;
+        margin-bottom: 16px !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
+    }}
+    .shop-rainbow-char {{
+        display: inline-block !important;
+        font-size: 24px !important;
+        font-weight: 900 !important;
+        letter-spacing: 2px !important;
+        animation: wakaNaRangi 2.8s infinite ease-in-out !important;
+    }}
+
+    /* 2. POWERED BY JAGUAR SYSTEM TZ (CHINI YA LOGOUT): INATEMBEA, INABADILIKA RANGI & INACOP NA THEME */
+    .pby-theme-box {{
+        width: 100% !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        background: var(--pby-bg) !important;
+        border: 2px solid var(--pby-border) !important;
+        border-radius: 10px !important;
+        padding: 9px 10px !important;
+        margin-top: 24px !important;
+        margin-bottom: 10px !important;
+        display: block !important;
+    }}
+    .pby-theme-sub {{
+        font-size: 9px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.5px !important;
+        color: var(--pby-sub) !important;
+        -webkit-text-fill-color: var(--pby-sub) !important;
+        margin-bottom: 3px !important;
+    }}
+    .pby-rainbow-track {{
+        display: inline-block !important;
+        white-space: nowrap !important;
+        animation: tembeaBannerSafi 14s linear infinite !important;
+    }}
+    .pby-rainbow-char {{
+        display: inline-block !important;
+        font-size: 14px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.2px !important;
+        animation: wakaNaRangi 3s infinite linear !important;
+    }}
 
 </style>
 
 """, unsafe_allow_html=True)
+    
 
-def onyesha_powered_by():
-    st.markdown("""
-    <div class="pby-box">
-        <span style="font-size:16px;">🐆</span>
-        <div>
-            <div class="pby-sub">POWERED BY</div>
-            <div>
-                <span class="jgr-let" style="color:#FF3B30 !important; animation-delay:0.0s;">J</span>
-                <span class="jgr-let" style="color:#F59E0B !important; animation-delay:0.1s;">A</span>
-                <span class="jgr-let" style="color:#EAB308 !important; animation-delay:0.2s;">G</span>
-                <span class="jgr-let" style="color:#16A34A !important; animation-delay:0.3s;">U</span>
-                <span class="jgr-let" style="color:#0D9488 !important; animation-delay:0.4s;">A</span>
-                <span class="jgr-let" style="color:#0284C7 !important; animation-delay:0.5s;">R</span>
-                <span style="display:inline-block; width:4px;"></span>
-                <span class="jgr-let" style="color:#2563EB !important; animation-delay:0.6s;">S</span>
-                <span class="jgr-let" style="color:#4F46E5 !important; animation-delay:0.7s;">Y</span>
-                <span class="jgr-let" style="color:#9333EA !important; animation-delay:0.8s;">S</span>
-                <span class="jgr-let" style="color:#DB2777 !important; animation-delay:0.9s;">T</span>
-                <span class="jgr-let" style="color:#D97706 !important; animation-delay:1.0s;">E</span>
-                <span class="jgr-let" style="color:#059669 !important; animation-delay:1.1s;">M</span>
-                <span style="display:inline-block; width:4px;"></span>
-                <span class="jgr-let" style="color:#0284C7 !important; animation-delay:1.2s;">T</span>
-                <span class="jgr-let" style="color:#E11D48 !important; animation-delay:1.3s;">Z</span>
-            </div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    /* 1. JINA LA BIASHARA JUU: LINAWAKAWAKA + KILA HERUFI INABADILIKA RANGI + LINACOP NA THEME */
+    @keyframes wakaNaRangi {{
+        0%   {{ color: #FF3B30; -webkit-text-fill-color: #FF3B30; text-shadow: 0 0 10px #FF3B30; opacity: 1; }}
+        20%  {{ color: #F59E0B; -webkit-text-fill-color: #F59E0B; text-shadow: 0 0 12px #F59E0B; opacity: 0.7; }}
+        40%  {{ color: #10B981; -webkit-text-fill-color: #10B981; text-shadow: 0 0 10px #10B981; opacity: 1; }}
+        60%  {{ color: #06B6D4; -webkit-text-fill-color: #06B6D4; text-shadow: 0 0 12px #06B6D4; opacity: 0.7; }}
+        80%  {{ color: #EC4899; -webkit-text-fill-color: #EC4899; text-shadow: 0 0 10px #EC4899; opacity: 1; }}
+        100% {{ color: #8B5CF6; -webkit-text-fill-color: #8B5CF6; text-shadow: 0 0 12px #8B5CF6; opacity: 0.85; }}
+    }}
+    
+    .shop-theme-banner {{
+        width: 100% !important;
+        text-align: center !important;
+        background: var(--bg-card) !important;
+        background-color: var(--bg-card) !important;
+        border: 2.5px solid var(--border-card) !important;
+        border-radius: 12px !important;
+        padding: 14px 10px !important;
+        margin-bottom: 16px !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
+    }}
+    .shop-rainbow-char {{
+        display: inline-block !important;
+        font-size: 24px !important;
+        font-weight: 900 !important;
+        letter-spacing: 2px !important;
+        animation: wakaNaRangi 2.8s infinite ease-in-out !important;
+    }}
+
+    /* 2. POWERED BY JAGUAR SYSTEM TZ (CHINI YA LOGOUT): INATEMBEA, INABADILIKA RANGI & INACOP NA THEME */
+    .pby-theme-box {{
+        width: 100% !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        background: var(--pby-bg) !important;
+        border: 2px solid var(--pby-border) !important;
+        border-radius: 10px !important;
+        padding: 9px 10px !important;
+        margin-top: 24px !important;
+        margin-bottom: 10px !important;
+        display: block !important;
+    }}
+    .pby-theme-sub {{
+        font-size: 9px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.5px !important;
+        color: var(--pby-sub) !important;
+        -webkit-text-fill-color: var(--pby-sub) !important;
+        margin-bottom: 3px !important;
+    }}
+    .pby-rainbow-track {{
+        display: inline-block !important;
+        white-space: nowrap !important;
+        animation: tembeaBannerSafi 14s linear infinite !important;
+    }}
+    .pby-rainbow-char {{
+        display: inline-block !important;
+        font-size: 14px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.2px !important;
+        animation: wakaNaRangi 3s infinite linear !important;
+    }}
+
 
 def onyesha_lugha_na_theme(prefix="top"):
     col_l, col_t = st.columns(2)
@@ -1755,8 +1914,7 @@ if st.session_state.user_id is not None:
 T = LANG[st.session_state.lang]
 
 
-with st.sidebar:
-    onyesha_powered_by()
+
 if st.session_state.user_id is None:
     onyesha_powered_by()
     onyesha_lugha_na_theme("auth")
@@ -1930,16 +2088,23 @@ if st.session_state.user_id is not None:
             st.session_state.mob_view = "nav"
             st.rerun()
 
+            st.write("")
+            onyesha_powered_by()
+
     st.markdown('<div class="mob-back-wrap">', unsafe_allow_html=True)
     if st.button(f"⬅️ {T['menu_suf']}", key="mob_back_nav_btn", use_container_width=True):
         st.session_state.mob_view = "nav"
         st.rerun()
     st.markdown('</div>', unsafe_allow_html=True)
 
-    mstari_duka_gold = (f"🏪 {st.session_state.jina_duka.upper()}   •   ") * 12
+        paleti_duka = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#EAB308"]
+    duka_herufi = "".join(
+        f'<span class="shop-rainbow-char" style="color:{paleti_duka[idx % len(paleti_duka)]}; animation-delay:{(idx % 8) * 0.20:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
+        for idx, ch in enumerate(f"🏪 {st.session_state.jina_duka.upper()}")
+    )
     st.markdown(f"""
-    <div class="shop-gold-box">
-        <div class="shop-gold-track">{mstari_duka_gold}</div>
+    <div class="shop-theme-banner">
+        {duka_herufi}
     </div>
     """, unsafe_allow_html=True)
 
