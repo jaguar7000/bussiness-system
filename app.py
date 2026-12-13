@@ -1264,7 +1264,7 @@ if st.session_state.user_id is not None:
 
 
                         # --- MENU 2: ADD / RESTOCK + PRICE CHANGE AUDIT LOG ---
-            elif menu_idx == 1:
+        elif menu_idx == 1:
                 st.header(T["menus"][1])
                 if st.session_state.flash_msg:
                     st.success(st.session_state.flash_msg)
