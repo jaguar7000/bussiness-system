@@ -1001,7 +1001,7 @@ if st.session_state.user_id is not None:
         <div class="shop-center-text">{mstari_banner}</div>
     </div>
     """, unsafe_allow_html=True)
-        st.markdown('<div class="mob-nav-box">', unsafe_allow_html=True)
+    st.markdown('<div class="mob-nav-box">', unsafe_allow_html=True)
     onyesha_powered_by()
     st.markdown(f"**📌 {T['menu_suf']}**")
     for i, m_label in enumerate(T["menus"]):
