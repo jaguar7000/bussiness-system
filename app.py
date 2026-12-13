@@ -932,8 +932,58 @@ st.markdown(f"""
     .bg-wall {{
         z-index: 0 !important;
     }}
+    /* LAZIMISHA MAANDISHI YA SHEETS (TABLES) YAWE MEUPE (#FFFFFF) KWENYE THEME ZOTE */
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"],
+    [data-testid="stMainBlockContainer"] .stTable,
+    [data-testid="stMainBlockContainer"] table {{
+        background-color: #0F172A !important;
+        color: #FFFFFF !important;
+    }}
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] td,
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] td *,
+    [data-testid="stMainBlockContainer"] .stTable td,
+    [data-testid="stMainBlockContainer"] .stTable td *,
+    [data-testid="stMainBlockContainer"] table td,
+    [data-testid="stMainBlockContainer"] table td *,
+    [data-testid="stMainBlockContainer"] table tbody th,
+    [data-testid="stMainBlockContainer"] table tbody th * {{
+        background-color: #0F172A !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }}
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] thead th,
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] thead th *,
+    [data-testid="stMainBlockContainer"] .stTable thead th,
+    [data-testid="stMainBlockContainer"] .stTable thead th *,
+    [data-testid="stMainBlockContainer"] table thead th,
+    [data-testid="stMainBlockContainer"] table thead th * {{
+        background-color: #1E3A8A !important;
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+    }}
+        /* LAZIMISHA PAGE YA KATI IWE SOLID 100% (ISIPITISHE MAANDISHI YA NYUMA) */
+    section.main .block-container,
+    [data-testid="stMainBlockContainer"],
+    .stMainBlockContainer,
+    section[data-testid="stMain"] > div:first-child,
+    section[data-testid="stMain"] .block-container,
+    section[data-testid="stMain"] .block-container > div:first-child {{
+        background-color: var(--bg-card) !important;
+        background: var(--bg-card) !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        position: relative !important;
+        z-index: 30 !important;
+        isolation: isolate !important;
+    }}
+    .bg-wall {{
+        z-index: 0 !important;
+        pointer-events: none !important;
+    }}
 
 </style>
+
 """, unsafe_allow_html=True)
 
 def onyesha_powered_by():
@@ -1281,22 +1331,26 @@ if st.session_state.user_id is not None:
 
                         st.info(f"📅 **{siku_leo}, {tarehe_leo}** | 🕒 **{muda_kamili.split('|')[-1].strip()}** (Auto-Locked)")
 
-                        with st.form(f"form_mauzo_{fid}", clear_on_submit=True):
+                                               with st.form(f"form_mauzo_{fid}", clear_on_submit=True):
                             mteja = st.text_input(T["cust"])
                             simu = st.text_input(T["phone"])
                             aina = st.radio(T["pay_type"], [T["full_pay"], T["part_pay"]])
                             lipwa_txt = st.text_input(T["amt_paid"])
+                            tarehe_deni_in = st.date_input(
+                                T["due_dt"],
+                                value=datetime.now(timezone(timedelta(hours=3))).date() + timedelta(days=7)
+                            )
                             submitted_sale = st.form_submit_button(T["btn_sale"], use_container_width=True)
 
                         if submitted_sale:
                             siku_sasa, tarehe_sasa, muda_sasa = pata_wakati_tz()
-                            tarehe_mwisho_auto = (datetime.now(timezone(timedelta(hours=3))) + timedelta(days=7)).strftime("%d/%m/%Y")
 
                             if aina == T["full_pay"]:
-                                lipwa, tarehe_deni = jumla, "None"
+                                lipwa = jumla
+                                tarehe_deni = "None"
                             else:
                                 lipwa = soma_kiasi(lipwa_txt)
-                                tarehe_deni = tarehe_mwisho_auto
+                                tarehe_deni = tarehe_deni_in.strftime("%d/%m/%Y")
 
                             if lipwa > jumla:
                                 st.error(T["overpay"])
@@ -1319,18 +1373,21 @@ if st.session_state.user_id is not None:
                                     "Receipt": risiti, "Day": siku_sasa, "Date": tarehe_sasa,
                                     "Customer": jina_mteja_safi, "Product": row["jina"],
                                     "Qty": f"{int(idadi):,}", "Total": f"{jumla:,.0f}",
-                                    "Paid": f"{lipwa:,.0f}", "Balance": f"{deni:,.0f}", "Status": hali
+                                    "Paid": f"{lipwa:,.0f}", "Balance": f"{deni:,.0f}",
+                                    "Due_Date": tarehe_deni, "Status": hali
                                 }])
                                 st.session_state.last_sale_data = {
                                     "msg": f"✅ {T['sale_ok']} | {risiti} | {hali} | {muda_sasa}",
                                     "tbl": sale_tbl,
-                                    "sms": f"{jina_mteja_safi}: {lipwa:,.0f} ({row['jina']}) - {st.session_state.jina_duka} ({muda_sasa}). {hali}. {T['rem_debt']}: {deni:,.0f}",
+                                    "sms": f"{jina_mteja_safi}: {lipwa:,.0f} ({row['jina']}) - {st.session_state.jina_duka} ({muda_sasa}). {hali}. {T['rem_debt']}: {deni:,.0f} ({T['due_dt']}: {tarehe_deni})",
                                     "simu": simu, "mteja": jina_mteja_safi,
                                     "pdf": tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_sasa, jina_mteja_safi, simu, row["jina"], idadi, jumla, lipwa, deni, hali),
                                     "risiti": risiti
                                 }
                                 st.session_state.sale_form_id += 1
                                 st.rerun()
+
+
 
             # --- MENU 2: ADD / RESTOCK + PRICE CHANGE AUDIT LOG ---
             elif menu_idx == 1:
