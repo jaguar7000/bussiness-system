@@ -1553,7 +1553,85 @@ st.markdown(f"""
         animation: rangiTofauti 3s infinite linear !important;
         -webkit-text-fill-color: currentColor !important;
     }}
+    /* 1. FANYA 'ATOSHA LTD' INAYOTEMBEA NYUMA (.bg-wall) IBADILIKE RANGI HERUFI KWA HERUFI */
+    @keyframes rangiRainbow {{
+        0%   {{ color: #FF3B30 !important; -webkit-text-fill-color: #FF3B30 !important; }}
+        20%  {{ color: #F59E0B !important; -webkit-text-fill-color: #F59E0B !important; }}
+        40%  {{ color: #10B981 !important; -webkit-text-fill-color: #10B981 !important; }}
+        60%  {{ color: #06B6D4 !important; -webkit-text-fill-color: #06B6D4 !important; }}
+        80%  {{ color: #EC4899 !important; -webkit-text-fill-color: #EC4899 !important; }}
+        100% {{ color: #8B5CF6 !important; -webkit-text-fill-color: #8B5CF6 !important; }}
+    }}
+    .bg-wall {{
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+        z-index: 1 !important;
+    }}
+    .bg-wall .bg-row {{
+        opacity: 0.75 !important;
+        animation: tembeaBgWall 22s linear infinite !important;
+    }}
+    .bg-wall .bg-char,
+    .bg-wall span {{
+        display: inline-block !important;
+        font-size: 30px !important;
+        font-weight: 900 !important;
+        letter-spacing: 3px !important;
+        animation: rangiRainbow 3s infinite linear !important;
+    }}
 
+    /* 2. FANYA UKURASA WA MAUDHUI (MENU 1-9, HELP & GUIDING TOUR) UWE SOLID 100% — USIPITISHE 'ATOSHA LTD' */
+    [data-testid="stAppViewBlockContainer"],
+    [data-testid="stMainBlockContainer"],
+    section.main .block-container,
+    .stMainBlockContainer,
+    section[data-testid="stMain"] .block-container,
+    section[data-testid="stMain"] [data-testid="stVerticalBlock"],
+    [data-testid="stMainBlockContainer"] > div,
+    [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {{
+        background-color: var(--bg-card) !important;
+        background: var(--bg-card) !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        position: relative !important;
+        z-index: 50 !important;
+    }}
+
+    /* BANNER YA JUU KATIKATI: JINA LA BIASHARA LITEMBEE NA KUBADILIKA RANGI HERUFI KWA HERUFI */
+    .shop-center-banner {{
+        width: 100% !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        background-color: #0F172A !important;
+        background: #0F172A !important;
+        border: 2.5px solid #FFD700 !important;
+        border-radius: 12px !important;
+        padding: 12px 0 !important;
+        margin-bottom: 16px !important;
+        display: block !important;
+        position: relative !important;
+        z-index: 60 !important;
+    }}
+    .shop-center-text {{
+        display: inline-block !important;
+        white-space: nowrap !important;
+        animation: tembeaBannerSafi 20s linear infinite !important;
+    }}
+    .shop-center-banner .shop-char,
+    .shop-center-text span {{
+        display: inline-block !important;
+        font-size: 24px !important;
+        font-weight: 900 !important;
+        letter-spacing: 2px !important;
+        animation: rangiRainbow 3s infinite linear !important;
+    }}
+    
 </style>
 
 """, unsafe_allow_html=True)
@@ -1761,7 +1839,7 @@ if st.session_state.user_id is not None:
     duka_bg = st.session_state.jina_duka.upper()
     paleti_bg = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#FFD700"]
     herufi_bg_html = "".join(
-        f'<span class="bg-char" style="color:{paleti_bg[idx % len(paleti_bg)]} !important; animation-delay:{(idx % 10) * 0.20:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
+        f'<span class="bg-char" style="color:{paleti_bg[idx % len(paleti_bg)]} !important; animation-delay:{(idx % 8) * 0.25:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
         for idx, ch in enumerate(f"{duka_bg}   •   ")
     )
     mstari_bg = herufi_bg_html * 10
