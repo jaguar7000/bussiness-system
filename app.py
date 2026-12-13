@@ -31,6 +31,16 @@ def soma_jedwali(cur, query, params=()):
     safu = [desc[0] for desc in cur.description]
     data = cur.fetchall()
     return pd.DataFrame(data, columns=safu)
+@st.cache_data(ttl=120, show_spinner=False)
+def pata_stock_haraka(uid):
+    conn = get_conn()
+    try:
+        cur = conn.cursor()
+        df = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0 ORDER BY jina ASC", (uid,))
+        return df
+    finally:
+        cur.close()
+        conn.close()
 
 def hash_password(password):
     return hashlib.sha256(password.encode()).hexdigest()
@@ -135,7 +145,17 @@ def hakikisha_jedwali_bei():
     except Exception:
         pass
 
-hakikisha_jedwali_bei()
+        cur.close()
+        conn.close()
+    except Exception:
+        pass
+
+if "db_checked" not in st.session_state:
+    hakikisha_jedwali_bei()
+    st.session_state.db_checked = True
+if "sale_form_id" not in st.session_state:
+    st.session_state.sale_form_id = 0
+
 
 LANG = {
     "English": {
@@ -816,37 +836,41 @@ st.markdown(f"""
         z-index: 20 !important;
         
     }}
+        /* SHEETS / TABLES ZOTE: DARK BLUE (#0F172A) NA MAANDISHI MEUPE (#FFFFFF) KWENYE THEME ZOTE */
     [data-testid="stTable"], [data-testid="stDataFrame"],
     [data-testid="stDataFrame"] > div {{
         background-color: #0F172A !important;
         background: #0F172A !important;
         opacity: 1 !important;
-        backdrop-filter: none !important;
         border: 2.5px solid #10B981 !important;
         border-radius: 10px !important;
         overflow: hidden !important;
-        animation: borderRangi 5s infinite linear !important;
     }}
-    [data-testid="stTable"] table,
-    [data-testid="stTable"] thead,
-    [data-testid="stTable"] tbody,
-    [data-testid="stTable"] tr,
-    [data-testid="stTable"] th,
-    [data-testid="stTable"] td,
-    table, th, td {{
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] table,
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] thead,
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] tbody,
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] tr,
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] td,
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] td *,
+    [data-testid="stMainBlockContainer"] table td,
+    [data-testid="stMainBlockContainer"] table td * {{
         background-color: #0F172A !important;
         color: #FFFFFF !important;
         opacity: 1 !important;
         border: 1.5px solid #3B82F6 !important;
-        font-weight: 700 !important;
-        animation: borderRangi 5s infinite linear !important;
+        font-weight: 800 !important;
     }}
-    [data-testid="stTable"] th, th {{
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] th,
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] th *,
+    [data-testid="stMainBlockContainer"] table th,
+    [data-testid="stMainBlockContainer"] table th * {{
         background-color: #1E3A8A !important;
         color: #FFD700 !important;
         font-weight: 900 !important;
+        border: 1.5px solid #3B82F6 !important;
         border-bottom: 2px solid #FFD700 !important;
     }}
+
 
     .bg-wall {{
         position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
@@ -880,6 +904,25 @@ st.markdown(f"""
     @media (max-width: 768px) {{
         .mob-back-wrap {{ display: block !important; margin-bottom: 10px; }}
     }}
+        /* LAZIMISHA PAGE YA KATI IWE SOLID 100% (ISIPITISHE MAANDISHI YA NYUMA) */
+    section.main .block-container,
+    [data-testid="stMainBlockContainer"],
+    .stMainBlockContainer,
+    [data-testid="stMain"] > div:first-child,
+    section[data-testid="stMain"] .block-container {{
+        background-color: var(--bg-card) !important;
+        background: var(--bg-card) !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        position: relative !important;
+        z-index: 25 !important;
+        isolation: isolate !important;
+    }}
+    .bg-wall {{
+        z-index: 0 !important;
+    }}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -1181,79 +1224,9 @@ if st.session_state.user_id is not None:
         try:
             cur = conn.cursor()
 
-            # --- MENU 1: LIVE SHOP CALCULATOR + SALES & PDF RECEIPT ---
+                        # --- MENU 1: INSTANT CALCULATOR + BLANK RESET AFTER SAVE ---
             if menu_idx == 0:
                 st.header(T["menus"][0])
-                df_stock = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s AND idadi_stock > 0", (uid,))
-                if df_stock.empty:
-                    st.info(T["no_stock"])
-                else:
-                    chaguo = st.selectbox(T["sel_prod"], df_stock["kodi"] + " - " + df_stock["jina"])
-                    kodi_sel = chaguo.split(" - ")[0]
-                    row = df_stock[df_stock["kodi"] == kodi_sel].iloc[0]
-                    bei_nunua_unit = float(row["bei_kununua"])
-                    bei_uza_unit = float(row["bei_kuuzia"])
-
-                    # KIKOKOTOO CHA PAPO HAPO DUKANI (LIVE CALCULATOR)
-                    idadi = st.number_input(T["qty"], min_value=1, max_value=int(row["idadi_stock"]), step=1, key="live_qty_calc")
-                    jumla = hesabuJumlaBei(bei_uza_unit, int(idadi))
-                    faida = hesabuFaida(bei_uza_unit, bei_nunua_unit, int(idadi))
-
-                    calc_df = pd.DataFrame([{
-                        T["avail"]: f"{int(row['idadi_stock']):,}",
-                        T["buy_p"]: f"{bei_nunua_unit:,.0f}",
-                        T["price"]: f"{bei_uza_unit:,.0f}",
-                        T["qty"]: f"{int(idadi):,}",
-                        T["total"]: f"{jumla:,.0f}",
-                        T["td_prof"]: f"{faida:,.0f}"
-                    }])
-                    st.table(calc_df)
-                    st.success(f"💰 {T['total']} ({int(idadi):,} x {bei_uza_unit:,.0f}): **{jumla:,.0f} TZS**")
-                    with st.form("form_mauzo_mpya", clear_on_submit=True):
-                        mteja = st.text_input(T["cust"])
-                        simu = st.text_input(T["phone"])
-                        aina = st.radio(T["pay_type"], [T["full_pay"], T["part_pay"]])
-                        lipwa_txt = st.text_input(T["amt_paid"])
-                        tarehe_deni_in = st.text_input(T["due_dt"])
-                        submitted_sale = st.form_submit_button(T["btn_sale"], use_container_width=True)
-
-                    if submitted_sale:
-                        if aina == T["full_pay"]:
-                            lipwa, tarehe_deni = jumla, "None"
-                        else:
-                            lipwa = soma_kiasi(lipwa_txt)
-                            tarehe_deni = tarehe_deni_in.strip() if tarehe_deni_in.strip() else "None"
-
-                        if lipwa > jumla:
-                            st.error(T["overpay"])
-                        else:
-                            jina_mteja_safi = mteja.strip() if mteja.strip() else "Customer"
-                            deni = hesabuDeni(jumla, lipwa)
-                            hali = "PAID" if deni == 0 else ("PARTIAL PAID" if lipwa > 0 else "UNPAID")
-                            risiti = f"INV-{uid}-{datetime.now(timezone(timedelta(hours=3))).strftime('%y%m%d%H%M%S')}"
-                            cur.execute(
-                                "INSERT INTO miamala (user_id, risiti, siku, tarehe, muda, jina_mteja, simu_mteja, jina_bidhaa, idadi, jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
-                                (uid, risiti, siku_leo, tarehe_leo, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, faida, lipwa, deni, hali, tarehe_deni)
-                            )
-                            cur.execute(
-                                "UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s",
-                                (idadi, uid, kodi_sel)
-                            )
-                            conn.commit()
-                            sale_tbl = pd.DataFrame([{
-                                "Receipt": risiti, "Date": tarehe_leo, "Customer": jina_mteja_safi,
-                                "Product": row["jina"], "Qty": f"{int(idadi):,}", "Total": f"{jumla:,.0f}",
-                                "Paid": f"{lipwa:,.0f}", "Balance": f"{deni:,.0f}", "Status": hali
-                            }])
-                            st.session_state.last_sale_data = {
-                                "msg": f"✅ {T['sale_ok']} | {risiti} | {hali} | {muda_kamili}",
-                                "tbl": sale_tbl,
-                                "sms": f"{jina_mteja_safi}: {lipwa:,.0f} ({row['jina']}) - {st.session_state.jina_duka} ({muda_kamili}). {hali}. {T['rem_debt']}: {deni:,.0f}",
-                                "simu": simu, "mteja": jina_mteja_safi,
-                                "pdf": tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, lipwa, deni, hali),
-                                "risiti": risiti
-                            }
-                            st.rerun()
 
                 if st.session_state.get("last_sale_data"):
                     lsd = st.session_state.last_sale_data
@@ -1265,6 +1238,85 @@ if st.session_state.user_id is not None:
                         st.link_button(f"📲 WhatsApp -> {lsd['mteja']}", wa_link)
                     st.download_button(T["dl_pdf"], data=lsd["pdf"], file_name=f"{lsd['risiti']}.pdf", mime="application/pdf")
                     st.session_state.last_sale_data = None
+                    st.divider()
+
+                df_stock = pata_stock_haraka(uid)
+                if df_stock.empty:
+                    st.info(T["no_stock"])
+                else:
+                    fid = st.session_state.sale_form_id
+                    options_list = ["-- " + T["sel_prod"] + " --"] + (df_stock["kodi"] + " - " + df_stock["jina"]).tolist()
+                    chaguo = st.selectbox(T["sel_prod"], options_list, key=f"sel_prod_{fid}")
+
+                    if chaguo != options_list[0]:
+                        kodi_sel = chaguo.split(" - ")[0]
+                        row = df_stock[df_stock["kodi"] == kodi_sel].iloc[0]
+                        bei_nunua_unit = float(row["bei_kununua"])
+                        bei_uza_unit = float(row["bei_kuuzia"])
+
+                        # KIKOKOTOO CHA PAPO HAPO (ZERO-LAG INSTANT CALCULATION)
+                        idadi = st.number_input(T["qty"], min_value=1, max_value=int(row["idadi_stock"]), step=1, key=f"qty_calc_{fid}")
+                        jumla = hesabuJumlaBei(bei_uza_unit, int(idadi))
+                        faida = hesabuFaida(bei_uza_unit, bei_nunua_unit, int(idadi))
+
+                        calc_df = pd.DataFrame([{
+                            T["avail"]: f"{int(row['idadi_stock']):,}",
+                            T["price"]: f"{bei_uza_unit:,.0f}",
+                            T["qty"]: f"{int(idadi):,}",
+                            T["total"]: f"{jumla:,.0f}",
+                            T["td_prof"]: f"{faida:,.0f}"
+                        }])
+                        st.table(calc_df)
+                        st.success(f"💰 {T['total']} ({int(idadi):,} x {bei_uza_unit:,.0f}): **{jumla:,.0f} TZS**")
+
+                        with st.form(f"form_mauzo_{fid}", clear_on_submit=True):
+                            mteja = st.text_input(T["cust"])
+                            simu = st.text_input(T["phone"])
+                            aina = st.radio(T["pay_type"], [T["full_pay"], T["part_pay"]])
+                            lipwa_txt = st.text_input(T["amt_paid"])
+                            tarehe_deni_in = st.text_input(T["due_dt"])
+                            submitted_sale = st.form_submit_button(T["btn_sale"], use_container_width=True)
+
+                        if submitted_sale:
+                            if aina == T["full_pay"]:
+                                lipwa, tarehe_deni = jumla, "None"
+                            else:
+                                lipwa = soma_kiasi(lipwa_txt)
+                                tarehe_deni = tarehe_deni_in.strip() if tarehe_deni_in.strip() else "None"
+
+                            if lipwa > jumla:
+                                st.error(T["overpay"])
+                            else:
+                                jina_mteja_safi = mteja.strip() if mteja.strip() else "Customer"
+                                deni = hesabuDeni(jumla, lipwa)
+                                hali = "PAID" if deni == 0 else ("PARTIAL PAID" if lipwa > 0 else "UNPAID")
+                                risiti = f"INV-{uid}-{datetime.now(timezone(timedelta(hours=3))).strftime('%y%m%d%H%M%S')}"
+                                cur.execute(
+                                    "INSERT INTO miamala (user_id, risiti, siku, tarehe, muda, jina_mteja, simu_mteja, jina_bidhaa, idadi, jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                                    (uid, risiti, siku_leo, tarehe_leo, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, faida, lipwa, deni, hali, tarehe_deni)
+                                )
+                                cur.execute(
+                                    "UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s",
+                                    (idadi, uid, kodi_sel)
+                                )
+                                conn.commit()
+                                st.cache_data.clear()
+                                sale_tbl = pd.DataFrame([{
+                                    "Receipt": risiti, "Date": tarehe_leo, "Customer": jina_mteja_safi,
+                                    "Product": row["jina"], "Qty": f"{int(idadi):,}", "Total": f"{jumla:,.0f}",
+                                    "Paid": f"{lipwa:,.0f}", "Balance": f"{deni:,.0f}", "Status": hali
+                                }])
+                                st.session_state.last_sale_data = {
+                                    "msg": f"✅ {T['sale_ok']} | {risiti} | {hali} | {muda_kamili}",
+                                    "tbl": sale_tbl,
+                                    "sms": f"{jina_mteja_safi}: {lipwa:,.0f} ({row['jina']}) - {st.session_state.jina_duka} ({muda_kamili}). {hali}. {T['rem_debt']}: {deni:,.0f}",
+                                    "simu": simu, "mteja": jina_mteja_safi,
+                                    "pdf": tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, lipwa, deni, hali),
+                                    "risiti": risiti
+                                }
+                                st.session_state.sale_form_id += 1
+                                st.rerun()
+
             # --- MENU 2: ADD / RESTOCK + PRICE CHANGE AUDIT LOG ---
             elif menu_idx == 1:
                 st.header(T["menus"][1])
