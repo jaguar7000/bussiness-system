@@ -546,34 +546,45 @@ else:
 is_logged_in = st.session_state.user_id is not None
 mob_sb_css = """
     @media (max-width: 768px) {
+        [data-testid="stAppViewContainer"] {
+            display: flex !important;
+            flex-direction: row !important;
+            width: 100vw !important;
+            overflow-x: hidden !important;
+        }
         [data-testid="stSidebar"] {
-            width: 145px !important;
-            min-width: 145px !important;
+            position: relative !important;
+            width: 34vw !important;
+            min-width: 118px !important;
             max-width: 145px !important;
-            transform: translateX(0px) !important;
+            height: auto !important;
+            min-height: 100vh !important;
+            transform: none !important;
+            margin-left: 0 !important;
             visibility: visible !important;
             display: block !important;
-            position: fixed !important;
-            left: 0 !important;
-            top: 0 !important;
-            height: 100vh !important;
-            z-index: 40 !important;
+            flex-shrink: 0 !important;
+            z-index: 25 !important;
         }
         [data-testid="stSidebar"][aria-expanded="false"] {
             margin-left: 0 !important;
-            transform: translateX(0px) !important;
+            transform: none !important;
+            display: block !important;
         }
         [data-testid="stSidebar"] button {
-            padding: 0.3rem 0.4rem !important;
-            font-size: 11px !important;
-            line-height: 1.2 !important;
+            padding: 0.28rem 0.35rem !important;
+            font-size: 10.5px !important;
+            line-height: 1.25 !important;
+            word-break: break-word !important;
+            white-space: normal !important;
         }
-        [data-testid="stAppViewContainer"] > section.main,
-        section.main {
-            margin-left: 148px !important;
-            width: calc(100vw - 152px) !important;
-            max-width: calc(100vw - 152px) !important;
-            padding: 0.4rem !important;
+        [data-testid="stMain"], section.main {
+            width: 66vw !important;
+            max-width: 66vw !important;
+            flex: 1 1 auto !important;
+            margin-left: 0 !important;
+            padding: 0.3rem !important;
+            overflow-x: hidden !important;
         }
         section.main .block-container,
         [data-testid="stMainBlockContainer"],
@@ -581,7 +592,7 @@ mob_sb_css = """
             width: 100% !important;
             max-width: 100% !important;
             margin: 0 !important;
-            padding: 0.85rem 0.75rem !important;
+            padding: 0.7rem 0.6rem !important;
         }
     }
 """ if is_logged_in else """
@@ -599,6 +610,7 @@ mob_sb_css = """
         }
     }
 """
+
 st.markdown(f"""
 <style>
     {theme_css}
@@ -790,6 +802,26 @@ st.markdown(f"""
     .pby-sub {{
         font-size: 9px; color: var(--pby-sub) !important; font-weight: 800; letter-spacing: 1px;
     }}
+        /* TABLES ZOTE ZIWE NA MISTARI YA KIJANI NA BACKGROUND SAWA NA THEME */
+    [data-testid="stTable"], [data-testid="stDataFrame"] {{
+        background-color: var(--bg-card) !important;
+        border: 2px solid #10B981 !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+    }}
+    [data-testid="stTable"] table,
+    [data-testid="stTable"] th,
+    [data-testid="stTable"] td,
+    table, th, td {{
+        background-color: var(--bg-card) !important;
+        color: var(--text-main) !important;
+        border: 1.5px solid #10B981 !important;
+    }}
+    [data-testid="stTable"] th, th {{
+        font-weight: 900 !important;
+        border-bottom: 2px solid #10B981 !important;
+    }}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -1117,6 +1149,16 @@ if st.session_state.user_id is not None:
                             )
                             conn.commit()
                             st.success(f"{T['sale_ok']} | {risiti} | {hali} | {muda_kamili}")
+                            conn.commit()
+                            st.success(f"{T['sale_ok']} | {risiti} | {hali} | {muda_kamili}")
+                            sale_tbl = pd.DataFrame([{
+                                "Receipt": risiti, "Date": tarehe_leo, "Customer": jina_mteja_safi,
+                                "Product": row["jina"], "Qty": idadi, "Total": f"{jumla:,.0f}",
+                                "Paid": f"{lipwa:,.0f}", "Balance": f"{deni:,.0f}", "Status": hali
+                            }])
+                            st.table(sale_tbl)
+                            sms_text = f"{jina_mteja_safi}: {lipwa:,.0f} ({row['jina']}) - {st.session_state.jina_duka} ({muda_kamili}). {hali}. {T['rem_debt']}: {deni:,.0f}"
+
                             sms_text = f"{jina_mteja_safi}: {lipwa:,.0f} ({row['jina']}) - {st.session_state.jina_duka} ({muda_kamili}). {hali}. {T['rem_debt']}: {deni:,.0f}"
                             st.text_area("📲 SMS:", sms_text, height=85)
                             wa_link = tengeneza_link_whatsapp(simu, sms_text)
@@ -1145,6 +1187,9 @@ if st.session_state.user_id is not None:
                             )
                             conn.commit()
                             st.success(f"✅ {jina.strip()} ({kodi}) | {nunua * idadi:,.0f}")
+                            df_s_now = soma_jedwali(cur, "SELECT kodi AS Code, jina AS Product, bei_kununua AS Buy_Price, bei_kuuzia AS Sell_Price, idadi_stock AS Stock FROM stock WHERE user_id = %s ORDER BY id DESC", (uid,))
+                            st.table(df_s_now)
+
                 else:
                     df_old = soma_jedwali(cur, "SELECT * FROM stock WHERE user_id = %s ORDER BY id", (uid,))
                     if df_old.empty:
@@ -1171,6 +1216,7 @@ if st.session_state.user_id is not None:
                             )
                             conn.commit()
                             st.success(f"✅ {stock_zamani} + {mzigo_mpya} = {stock_zamani + mzigo_mpya}")
+                            st.success(f"✅ {stock_zamani} + {mzigo_mpya}
 
             # --- MENU 3: STOCK & CAPITAL VALUATION (TABLE) ---
             elif menu_idx == 2:
