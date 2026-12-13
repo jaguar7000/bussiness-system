@@ -1631,6 +1631,67 @@ st.markdown(f"""
         letter-spacing: 2px !important;
         animation: rangiRainbow 3s infinite linear !important;
     }}
+    /* 1. JINA LA BIASHARA JUU KATIKATI: GOLD INAYOTEMBEA KWA KUJIRUDIA NA KUBLINK */
+    @keyframes goldBlink {{
+        0%, 100% {{ opacity: 1; text-shadow: 0 0 10px #FFD700, 0 0 20px #F59E0B; }}
+        50%      {{ opacity: 0.35; text-shadow: none; }}
+    }}
+    .shop-gold-box {{
+        width: 100% !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        background-color: #0F172A !important;
+        background: linear-gradient(90deg, #000000 0%, #1E293B 50%, #000000 100%) !important;
+        border: 2.5px solid #FFD700 !important;
+        border-radius: 12px !important;
+        padding: 12px 0 !important;
+        margin-bottom: 16px !important;
+        display: block !important;
+    }}
+    .shop-gold-track {{
+        display: inline-block !important;
+        white-space: nowrap !important;
+        font-size: 22px !important;
+        font-weight: 900 !important;
+        letter-spacing: 2.5px !important;
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+        animation: tembeaBannerSafi 18s linear infinite, goldBlink 1.5s infinite ease-in-out !important;
+    }}
+
+    /* 2. POWERED BY JAGUAR SYSTEM TZ: BACKGROUND NYEUSI & GREY + MAANDISHI YA GOLD YANAYOTEMBEA (KWENYE THEME ZOTE) */
+    .pby-black-grey-box {{
+        width: 100% !important;
+        max-width: 260px !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        background: linear-gradient(135deg, #000000 0%, #374151 55%, #111827 100%) !important;
+        background-color: #111827 !important;
+        border: 2px solid #FFD700 !important;
+        border-radius: 10px !important;
+        padding: 8px 10px !important;
+        margin-bottom: 10px !important;
+        display: block !important;
+        opacity: 1 !important;
+    }}
+    .pby-sub-gold {{
+        font-size: 9px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.5px !important;
+        color: #D1D5DB !important;
+        -webkit-text-fill-color: #D1D5DB !important;
+        margin-bottom: 2px !important;
+    }}
+    .pby-gold-track {{
+        display: inline-block !important;
+        white-space: nowrap !important;
+        font-size: 14px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.5px !important;
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+        animation: tembeaBannerSafi 12s linear infinite !important;
+    }}
 
 </style>
 
@@ -1875,11 +1936,13 @@ if st.session_state.user_id is not None:
         st.rerun()
     st.markdown('</div>', unsafe_allow_html=True)
 
+    mstari_duka_gold = (f"🏪 {st.session_state.jina_duka.upper()}   •   ") * 12
     st.markdown(f"""
-    <div style="width:100%; text-align:center; background-color:#0F172A; border:2px solid #FFD700; border-radius:12px; padding:12px; margin-bottom:16px;">
-        <span style="font-size:22px; font-weight:900; color:#FFD700; letter-spacing:2px;">🏪 {st.session_state.jina_duka.upper()}</span>
+    <div class="shop-gold-box">
+        <div class="shop-gold-track">{mstari_duka_gold}</div>
     </div>
     """, unsafe_allow_html=True)
+
 
     if st.session_state.show_tour:
         steps = T["tour_steps"]
