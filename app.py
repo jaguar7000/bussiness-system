@@ -836,40 +836,50 @@ st.markdown(f"""
         z-index: 20 !important;
         
     }}
-        /* SHEETS / TABLES ZOTE: DARK BLUE (#0F172A) NA MAANDISHI MEUPE (#FFFFFF) KWENYE THEME ZOTE */
+         /* SHEETS / TABLES ZOTE: DARK BLUE (#0F172A), MAANDISHI MEUPE, BILA VIBOKSI NDANI */
     [data-testid="stTable"], [data-testid="stDataFrame"],
     [data-testid="stDataFrame"] > div {{
         background-color: #0F172A !important;
         background: #0F172A !important;
         opacity: 1 !important;
-        border: 2.5px solid #10B981 !important;
+        border: 2px solid #10B981 !important;
         border-radius: 10px !important;
         overflow: hidden !important;
     }}
     [data-testid="stMainBlockContainer"] [data-testid="stTable"] table,
-    [data-testid="stMainBlockContainer"] [data-testid="stTable"] thead,
-    [data-testid="stMainBlockContainer"] [data-testid="stTable"] tbody,
-    [data-testid="stMainBlockContainer"] [data-testid="stTable"] tr,
+    [data-testid="stMainBlockContainer"] table {{
+        border-collapse: collapse !important;
+        width: 100% !important;
+        background-color: #0F172A !important;
+    }}
     [data-testid="stMainBlockContainer"] [data-testid="stTable"] td,
-    [data-testid="stMainBlockContainer"] [data-testid="stTable"] td *,
-    [data-testid="stMainBlockContainer"] table td,
-    [data-testid="stMainBlockContainer"] table td * {{
+    [data-testid="stMainBlockContainer"] table td {{
         background-color: #0F172A !important;
         color: #FFFFFF !important;
-        opacity: 1 !important;
-        border: 1.5px solid #3B82F6 !important;
-        font-weight: 800 !important;
+        border: 1px solid #3B82F6 !important;
+        font-weight: 700 !important;
+        padding: 8px 10px !important;
     }}
     [data-testid="stMainBlockContainer"] [data-testid="stTable"] th,
-    [data-testid="stMainBlockContainer"] [data-testid="stTable"] th *,
-    [data-testid="stMainBlockContainer"] table th,
-    [data-testid="stMainBlockContainer"] table th * {{
+    [data-testid="stMainBlockContainer"] table th {{
         background-color: #1E3A8A !important;
         color: #FFD700 !important;
         font-weight: 900 !important;
-        border: 1.5px solid #3B82F6 !important;
+        border: 1px solid #3B82F6 !important;
         border-bottom: 2px solid #FFD700 !important;
+        padding: 8px 10px !important;
     }}
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] td *,
+    [data-testid="stMainBlockContainer"] [data-testid="stTable"] th *,
+    [data-testid="stMainBlockContainer"] table td *,
+    [data-testid="stMainBlockContainer"] table th * {{
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }}
+
 
 
     .bg-wall {{
@@ -1269,20 +1279,24 @@ if st.session_state.user_id is not None:
                         st.table(calc_df)
                         st.success(f"💰 {T['total']} ({int(idadi):,} x {bei_uza_unit:,.0f}): **{jumla:,.0f} TZS**")
 
+                        st.info(f"📅 **{siku_leo}, {tarehe_leo}** | 🕒 **{muda_kamili.split('|')[-1].strip()}** (Auto-Locked)")
+
                         with st.form(f"form_mauzo_{fid}", clear_on_submit=True):
                             mteja = st.text_input(T["cust"])
                             simu = st.text_input(T["phone"])
                             aina = st.radio(T["pay_type"], [T["full_pay"], T["part_pay"]])
                             lipwa_txt = st.text_input(T["amt_paid"])
-                            tarehe_deni_in = st.text_input(T["due_dt"])
                             submitted_sale = st.form_submit_button(T["btn_sale"], use_container_width=True)
 
                         if submitted_sale:
+                            siku_sasa, tarehe_sasa, muda_sasa = pata_wakati_tz()
+                            tarehe_mwisho_auto = (datetime.now(timezone(timedelta(hours=3))) + timedelta(days=7)).strftime("%d/%m/%Y")
+
                             if aina == T["full_pay"]:
                                 lipwa, tarehe_deni = jumla, "None"
                             else:
                                 lipwa = soma_kiasi(lipwa_txt)
-                                tarehe_deni = tarehe_deni_in.strip() if tarehe_deni_in.strip() else "None"
+                                tarehe_deni = tarehe_mwisho_auto
 
                             if lipwa > jumla:
                                 st.error(T["overpay"])
@@ -1293,7 +1307,7 @@ if st.session_state.user_id is not None:
                                 risiti = f"INV-{uid}-{datetime.now(timezone(timedelta(hours=3))).strftime('%y%m%d%H%M%S')}"
                                 cur.execute(
                                     "INSERT INTO miamala (user_id, risiti, siku, tarehe, muda, jina_mteja, simu_mteja, jina_bidhaa, idadi, jumla_bei, faida_halisi, kiasi_kilicholipwa, deni_lililobaki, hali_ya_mteja, tarehe_kulipa_deni) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
-                                    (uid, risiti, siku_leo, tarehe_leo, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, faida, lipwa, deni, hali, tarehe_deni)
+                                    (uid, risiti, siku_sasa, tarehe_sasa, muda_sasa, jina_mteja_safi, simu, row["jina"], idadi, jumla, faida, lipwa, deni, hali, tarehe_deni)
                                 )
                                 cur.execute(
                                     "UPDATE stock SET idadi_stock = idadi_stock - %s WHERE user_id = %s AND kodi = %s",
@@ -1302,16 +1316,17 @@ if st.session_state.user_id is not None:
                                 conn.commit()
                                 st.cache_data.clear()
                                 sale_tbl = pd.DataFrame([{
-                                    "Receipt": risiti, "Date": tarehe_leo, "Customer": jina_mteja_safi,
-                                    "Product": row["jina"], "Qty": f"{int(idadi):,}", "Total": f"{jumla:,.0f}",
+                                    "Receipt": risiti, "Day": siku_sasa, "Date": tarehe_sasa,
+                                    "Customer": jina_mteja_safi, "Product": row["jina"],
+                                    "Qty": f"{int(idadi):,}", "Total": f"{jumla:,.0f}",
                                     "Paid": f"{lipwa:,.0f}", "Balance": f"{deni:,.0f}", "Status": hali
                                 }])
                                 st.session_state.last_sale_data = {
-                                    "msg": f"✅ {T['sale_ok']} | {risiti} | {hali} | {muda_kamili}",
+                                    "msg": f"✅ {T['sale_ok']} | {risiti} | {hali} | {muda_sasa}",
                                     "tbl": sale_tbl,
-                                    "sms": f"{jina_mteja_safi}: {lipwa:,.0f} ({row['jina']}) - {st.session_state.jina_duka} ({muda_kamili}). {hali}. {T['rem_debt']}: {deni:,.0f}",
+                                    "sms": f"{jina_mteja_safi}: {lipwa:,.0f} ({row['jina']}) - {st.session_state.jina_duka} ({muda_sasa}). {hali}. {T['rem_debt']}: {deni:,.0f}",
                                     "simu": simu, "mteja": jina_mteja_safi,
-                                    "pdf": tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_kamili, jina_mteja_safi, simu, row["jina"], idadi, jumla, lipwa, deni, hali),
+                                    "pdf": tengeneza_risiti_pdf(st.session_state.jina_duka, risiti, muda_sasa, jina_mteja_safi, simu, row["jina"], idadi, jumla, lipwa, deni, hali),
                                     "risiti": risiti
                                 }
                                 st.session_state.sale_form_id += 1
@@ -1438,7 +1453,7 @@ if st.session_state.user_id is not None:
                 st.header(T["menus"][3])
                 df = soma_jedwali(
                     cur,
-                    "SELECT risiti AS Receipt, tarehe AS Date, COALESCE(muda, tarehe) AS Payment_Time, jina_mteja AS Customer, simu_mteja AS Phone, jina_bidhaa AS Item, idadi AS Qty, jumla_bei AS Total, kiasi_kilicholipwa AS Paid, deni_lililobaki AS Balance, tarehe_kulipa_deni AS Due_Date, hali_ya_mteja AS Status FROM miamala WHERE user_id = %s ORDER BY id DESC",
+                    "SELECT risiti AS Receipt, siku AS Day, tarehe AS Date, COALESCE(muda, tarehe) AS Payment_Time, jina_mteja AS Customer, simu_mteja AS Phone, jina_bidhaa AS Item, idadi AS Qty, jumla_bei AS Total, kiasi_kilicholipwa AS Paid, deni_lililobaki AS Balance, tarehe_kulipa_deni AS Due_Date, hali_ya_mteja AS Status FROM miamala WHERE user_id = %s ORDER BY id DESC",
                     (uid,)
                 )
                 if df.empty:
@@ -1486,7 +1501,7 @@ if st.session_state.user_id is not None:
                     st.info(T["no_debt"])
                 else:
                     df_w_tbl = weka_mkato_df(
-                        df_w[["risiti", "tarehe", "jina_mteja", "simu_mteja", "jina_bidhaa", "jumla_bei", "kiasi_kilicholipwa", "deni_lililobaki", "tarehe_kulipa_deni"]],
+                        df_w[["risiti", "siku", "tarehe", "jina_mteja", "simu_mteja", "jina_bidhaa", "jumla_bei", "kiasi_kilicholipwa", "deni_lililobaki", "tarehe_kulipa_deni"]],
                         ["jumla_bei", "kiasi_kilicholipwa", "deni_lililobaki"]
                     )
                     st.table(df_w_tbl)
@@ -1538,7 +1553,7 @@ if st.session_state.user_id is not None:
                     st.info(T["no_debt"])
                 else:
                     df_w_rem = weka_mkato_df(
-                        df_w[["risiti", "tarehe", "jina_mteja", "simu_mteja", "jina_bidhaa", "deni_lililobaki", "tarehe_kulipa_deni"]],
+                        df_w[["risiti", "siku", "tarehe", "jina_mteja", "simu_mteja", "jina_bidhaa", "deni_lililobaki", "tarehe_kulipa_deni"]],
                         ["deni_lililobaki"]
                     )
                     st.table(df_w_rem)
@@ -1578,15 +1593,14 @@ if st.session_state.user_id is not None:
                 st.subheader(T["rec_exp"])
                 df_exp = soma_jedwali(
                     cur,
-                    "SELECT vocha AS Voucher, tarehe AS Date, COALESCE(muda, tarehe) AS Time, maelezo AS Description, kiasi AS Amount FROM matumizi WHERE user_id = %s ORDER BY id DESC",
+                    "SELECT vocha AS Voucher, siku AS Day, tarehe AS Date, COALESCE(muda, tarehe) AS Time, maelezo AS Description, kiasi AS Amount FROM matumizi WHERE user_id = %s ORDER BY id DESC",
                     (uid,)
                 )
                 if not df_exp.empty:
                     df_exp_fmt = weka_mkato_df(df_exp, ["amount"])
                     st.table(df_exp_fmt)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(df_exp_fmt), file_name="Daily_Expenses.xlsx")
-
-            # --- MENU 8: CAPITAL, DAILY PROFIT & PRODUCT COST REPORT (TABLES WITH DATES & MKATO) ---
+            # --- MENU 8: CAPITAL, DAILY PROFIT & PRODUCT COST REPORT (WITH DAY + DATE + MKATO) ---
             elif menu_idx == 7:
                 st.header(T["menus"][7])
                 df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id DESC", (uid,))
@@ -1599,6 +1613,7 @@ if st.session_state.user_id is not None:
 
                 st.subheader(T["cap_ov"])
                 cap_table = pd.DataFrame([{
+                    "Day": siku_leo,
                     "Date": tarehe_leo,
                     T["tot_cap"]: f"{mtaji_wote_uliowekwa:,.0f}",
                     T["cur_stk"]: f"{mtaji_stock_sasa:,.0f}",
@@ -1615,11 +1630,13 @@ if st.session_state.user_id is not None:
                     for t_day in tarehe_zote:
                         m_day = df_m[df_m["tarehe"] == t_day] if not df_m.empty else pd.DataFrame()
                         e_day = df_e[df_e["tarehe"] == t_day] if not df_e.empty else pd.DataFrame()
+                        siku_husika = m_day["siku"].iloc[0] if (not m_day.empty and "siku" in m_day.columns) else (e_day["siku"].iloc[0] if (not e_day.empty and "siku" in e_day.columns) else siku_leo)
                         s_val = float(m_day["jumla_bei"].astype(float).sum()) if not m_day.empty else 0.0
                         c_val = float((m_day["jumla_bei"].astype(float) - m_day["faida_halisi"].astype(float)).sum()) if not m_day.empty else 0.0
                         e_val = float(e_day["kiasi"].astype(float).sum()) if not e_day.empty else 0.0
                         p_val = hesabuFaidaKuu(float(m_day["faida_halisi"].astype(float).sum()) if not m_day.empty else 0.0, e_val)
                         rows_daily.append({
+                            "Day": siku_husika,
                             "Date": t_day,
                             T["td_sales"]: f"{s_val:,.0f}",
                             T["td_cogs"]: f"{c_val:,.0f}",
@@ -1637,17 +1654,21 @@ if st.session_state.user_id is not None:
                     df_m["jumla_bei"] = df_m["jumla_bei"].astype(float)
                     df_m["faida_halisi"] = df_m["faida_halisi"].astype(float)
                     df_m["Product_Cost"] = df_m["jumla_bei"] - df_m["faida_halisi"]
+                    if "siku" not in df_m.columns:
+                        df_m["siku"] = siku_leo
 
-                    prod_daily = df_m.groupby(["tarehe", "jina_bidhaa"], as_index=False).agg(
+                    prod_daily = df_m.groupby(["siku", "tarehe", "jina_bidhaa"], as_index=False).agg(
                         Qty_Sold=("idadi", "sum"),
                         Purchase_Cost=("Product_Cost", "sum"),
                         Total_Sales=("jumla_bei", "sum"),
                         Product_Profit=("faida_halisi", "sum")
-                    ).rename(columns={"tarehe": "Date", "jina_bidhaa": "Product"})
+                    ).rename(columns={"siku": "Day", "tarehe": "Date", "jina_bidhaa": "Product"})
                     prod_daily_fmt = weka_mkato_df(prod_daily, ["Qty_Sold", "Purchase_Cost", "Total_Sales", "Product_Profit"])
                     st.table(prod_daily_fmt)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(prod_daily_fmt), file_name="Product_Daily_Profit.xlsx", key="dl_m8_prod")
-            # --- MENU 9: AI MARKET PREDICTION (TABLES WITH DATES + GRAPHS + MKATO) ---
+
+            
+                        # --- MENU 9: AI MARKET PREDICTION (TABLES WITH DATES + GRAPHS + MKATO) ---
             elif menu_idx == 8:
                 st.header(T["menus"][8])
                 df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id ASC", (uid,))
