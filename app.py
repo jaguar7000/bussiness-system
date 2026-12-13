@@ -2454,12 +2454,20 @@ if st.session_state.user_id is not None:
                 st.rerun()
         st.divider()
 
-    if st.session_state.show_help:
+        if st.session_state.show_help:
         st.header(T["help_title"])
         st.write(T["help_intro"])
         for title_h, desc_h in T["help_items"]:
-            with st.expander(f"**{title_h}**", expanded=True):
-                st.write(desc_h)
+            st.markdown(f"""
+            <div style="background:#0F172A; border:2px solid #3B82F6; border-radius:10px; margin-bottom:12px; overflow:hidden;">
+                <div style="background:#1E3A8A; color:#FFD700; padding:10px 14px; font-size:16px; font-weight:900; border-bottom:1.5px solid #FFD700;">
+                    {title_h}
+                </div>
+                <div style="background:#0F172A; color:#FFFFFF; padding:12px 14px; font-size:15.5px; line-height:1.6;">
+                    {desc_h}
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
 
     elif st.session_state.active_menu is not None:
         menu_idx = st.session_state.active_menu
