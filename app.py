@@ -1936,6 +1936,54 @@ st.markdown(f"""
         white-space: nowrap !important;
         animation: tembeaBannerSafi 18s linear infinite !important;
     }}
+    @keyframes goldShimmer {{
+        0%, 100% {{
+            color: #FFD700 !important;
+            -webkit-text-fill-color: #FFD700 !important;
+            text-shadow: 0 0 6px #FFD700, 0 0 14px #F59E0B;
+            opacity: 1;
+        }}
+        50% {{
+            color: #FFF3A1 !important;
+            -webkit-text-fill-color: #FFF3A1 !important;
+            text-shadow: 0 0 12px #FFE55C, 0 0 22px #FFD700;
+            opacity: 0.85;
+        }}
+    }}
+    [data-testid="stSidebar"] .pby-theme-box,
+    .pby-theme-box {{
+        width: 100% !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        background: #000000 !important;
+        background-color: #000000 !important;
+        border: 2px solid #FFD700 !important;
+        border-radius: 10px !important;
+        padding: 9px 10px !important;
+        margin-top: 28px !important;
+        margin-bottom: 6px !important;
+        display: block !important;
+    }}
+    [data-testid="stSidebar"] .pby-theme-sub,
+    .pby-theme-sub {{
+        font-size: 9px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.5px !important;
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+        margin-bottom: 3px !important;
+    }}
+    [data-testid="stSidebar"] .pby-gold-marquee,
+    .pby-gold-marquee {{
+        display: inline-block !important;
+        white-space: nowrap !important;
+        font-size: 13px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.5px !important;
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+        animation: tembeaBannerSafi 12s linear infinite, goldShimmer 1.6s infinite ease-in-out !important;
+    }}
 
 </style>
 
@@ -2860,54 +2908,73 @@ if st.session_state.user_id is not None:
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(prod_daily_fmt), file_name="Product_Daily_Profit.xlsx", key="dl_m8_prod")
 
             
-                        # --- MENU 9: AI MARKET PREDICTION (TABLES WITH DATES + GRAPHS + MKATO) ---
+            # --- MENU 9: AI MARKET PREDICTION (HISTOGRAM ONLY, BLACK BG, GOLD TEXT, PURE LANGUAGE) ---
             elif menu_idx == 8:
                 st.header(T["menus"][8])
+                ux = UI_EXTRA[st.session_state.lang]
+                cols_m = ux["cols"]
                 df_m = soma_jedwali(cur, "SELECT * FROM miamala WHERE user_id = %s ORDER BY id ASC", (uid,))
                 if df_m.empty:
                     st.info(T["no_stock"])
                 else:
+                    import altair as alt
                     df_m["idadi"] = df_m["idadi"].astype(int)
                     df_m["jumla_bei"] = df_m["jumla_bei"].astype(float)
                     df_m["faida_halisi"] = df_m["faida_halisi"].astype(float)
+
+                    paleti_bar = [
+                        "#FF3B30", "#10B981", "#3B82F6", "#EC4899", "#06B6D4",
+                        "#8B5CF6", "#F97316", "#84CC16", "#14B8A6", "#E11D48",
+                        "#6366F1", "#22D3EE", "#A855F7", "#FB7185", "#4ADE80",
+                        "#F43F5E", "#38BDF8", "#C084FC", "#FACC15", "#FB923C"
+                    ]
 
                     st.subheader(T["top_p"])
                     top_df = df_m.groupby("jina_bidhaa", as_index=False).agg(
                         Units_Sold=("idadi", "sum"),
                         Revenue=("jumla_bei", "sum"),
                         Profit=("faida_halisi", "sum")
-                    ).sort_values(by="Units_Sold", ascending=False).rename(columns={"jina_bidhaa": "Product"})
-                    import altair as alt
-                    top_df["Key_Mauzo"] = top_df.apply(
+                    ).sort_values(by="Revenue", ascending=False).rename(columns={"jina_bidhaa": "Product"})
+
+                    top_df["Key_Label"] = top_df.apply(
                         lambda r: f"{r['Product']} — {r['Revenue']:,.0f} TZS ({int(r['Units_Sold']):,})",
                         axis=1
                     )
-                    bar_chart = (
+                    domain_keys = top_df["Key_Label"].tolist()
+                    range_colors = [paleti_bar[i % len(paleti_bar)] for i in range(len(domain_keys))]
+
+                    hist_prod = (
                         alt.Chart(top_df)
-                        .mark_bar(cornerRadiusTopLeft=5, cornerRadiusTopRight=5)
+                        .mark_bar(stroke="#FFD700", strokeWidth=1)
                         .encode(
-                            x=alt.X("Product:N", sort="-y", title="Product"),
-                            y=alt.Y("Revenue:Q", title="Sales (TZS)"),
+                            x=alt.X("Product:N", sort=top_df["Product"].tolist(), title=ux["chart_x"], scale=alt.Scale(paddingInner=0.0, paddingOuter=0.05)),
+                            y=alt.Y("Revenue:Q", title=ux["chart_y"]),
                             color=alt.Color(
-                                "Key_Mauzo:N",
-                                scale=alt.Scale(scheme="category20"),
+                                "Key_Label:N",
+                                scale=alt.Scale(domain=domain_keys, range=range_colors),
                                 legend=alt.Legend(
-                                    title="Key: Mauzo ya Kila Bidhaa",
+                                    title=ux["chart_key"],
                                     orient="bottom",
                                     columns=2,
-                                    labelLimit=300,
-                                    labelColor="#FFFFFF",
+                                    labelLimit=320,
+                                    labelColor="#FFD700",
                                     titleColor="#FFD700"
                                 )
                             ),
-                            tooltip=["Product", "Units_Sold", "Revenue", "Profit"]
+                            tooltip=[
+                                alt.Tooltip("Product:N", title=cols_m["Product"]),
+                                alt.Tooltip("Units_Sold:Q", title=cols_m["Units_Sold"], format=",.0f"),
+                                alt.Tooltip("Revenue:Q", title=cols_m["Revenue"], format=",.0f"),
+                                alt.Tooltip("Profit:Q", title=cols_m["Profit"], format=",.0f")
+                            ]
                         )
-                        .properties(height=340, background="#0F172A")
-                        .configure_axis(labelColor="#FFFFFF", titleColor="#FFD700", gridColor="#1E3A8A")
+                        .properties(height=360, background="#000000")
+                        .configure_view(fill="#000000", stroke="#FFD700", strokeWidth=1.5)
+                        .configure_axis(labelColor="#FFD700", titleColor="#FFD700", gridColor="#333300", domainColor="#FFD700", tickColor="#FFD700")
+                        .configure_legend(fillColor="#000000", labelColor="#FFD700", titleColor="#FFD700")
                     )
-                    st.altair_chart(bar_chart, use_container_width=True)
-                   
-                    top_df_fmt = weka_mkato_df(top_df, ["Units_Sold", "Revenue", "Profit"])
+                    st.altair_chart(hist_prod, use_container_width=True)
+                    top_df_fmt = weka_mkato_df(top_df.drop(columns=["Key_Label"]), ["Units_Sold", "Revenue", "Profit"])
                     st.table(top_df_fmt)
 
                     st.divider()
@@ -2958,10 +3025,38 @@ if st.session_state.user_id is not None:
                         Total_Sales=("jumla_bei", "sum"),
                         Net_Profit=("faida_halisi", "sum")
                     ).rename(columns={"tarehe": "Date"})
-                    st.line_chart(daily_ai_df.set_index("Date")[["Total_Sales", "Net_Profit"]])
+
+                    daily_dates = daily_ai_df["Date"].tolist()
+                    daily_colors = [paleti_bar[(i + 3) % len(paleti_bar)] for i in range(len(daily_dates))]
+                    hist_daily = (
+                        alt.Chart(daily_ai_df)
+                        .mark_bar(stroke="#FFD700", strokeWidth=1)
+                        .encode(
+                            x=alt.X("Date:N", sort=daily_dates, title=cols_m["Date"], scale=alt.Scale(paddingInner=0.0, paddingOuter=0.05)),
+                            y=alt.Y("Total_Sales:Q", title=cols_m["Total_Sales"]),
+                            color=alt.Color(
+                                "Date:N",
+                                scale=alt.Scale(domain=daily_dates, range=daily_colors),
+                                legend=alt.Legend(title=cols_m["Date"], orient="bottom", labelColor="#FFD700", titleColor="#FFD700")
+                            ),
+                            tooltip=[
+                                alt.Tooltip("Date:N", title=cols_m["Date"]),
+                                alt.Tooltip("Transactions:Q", title=cols_m["Transactions"], format=",.0f"),
+                                alt.Tooltip("Units_Sold:Q", title=cols_m["Units_Sold"], format=",.0f"),
+                                alt.Tooltip("Total_Sales:Q", title=cols_m["Total_Sales"], format=",.0f"),
+                                alt.Tooltip("Net_Profit:Q", title=cols_m["Net_Profit"], format=",.0f")
+                            ]
+                        )
+                        .properties(height=320, background="#000000")
+                        .configure_view(fill="#000000", stroke="#FFD700", strokeWidth=1.5)
+                        .configure_axis(labelColor="#FFD700", titleColor="#FFD700", gridColor="#333300", domainColor="#FFD700", tickColor="#FFD700")
+                        .configure_legend(fillColor="#000000", labelColor="#FFD700", titleColor="#FFD700")
+                    )
+                    st.altair_chart(hist_daily, use_container_width=True)
                     daily_ai_fmt = weka_mkato_df(daily_ai_df, ["Transactions", "Units_Sold", "Total_Sales", "Net_Profit"])
                     st.table(daily_ai_fmt)
                     st.download_button(T["dl_xl"], data=badili_kuwa_excel(daily_ai_fmt), file_name="AI_Market_Forecast_Data.xlsx", key="dl_m9")
+                        
         finally:
             cur.close()
             conn.close()
