@@ -514,7 +514,8 @@ if "show_tour" not in st.session_state:
 if "tour_step" not in st.session_state:
     st.session_state.tour_step = 0
 if "is_new_account" not in st.session_state:
-    if "flash_msg" not in st.session_state:
+    st.session_state.is_new_account = False
+if "flash_msg" not in st.session_state:
     st.session_state.flash_msg = None
 if "flash_df" not in st.session_state:
     st.session_state.flash_df = None
