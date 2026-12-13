@@ -1213,7 +1213,102 @@ st.markdown(f"""
         white-space: nowrap;
         animation: tembeaBannerSafi 22s linear infinite !important;
     }}
+    /* 1. RUHUSU MAIN BACKGROUND WALL IONYESHE JINA LA BIASHARA LINALOTEMBEA NYUMA */
+    [data-testid="stAppViewContainer"],
+    [data-testid="stAppViewContainer"] > .main,
+    section.main,
+    [data-testid="stMain"] {{
+        background: transparent !important;
+        background-color: transparent !important;
+    }}
+    .bg-wall {{
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+        z-index: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-around !important;
+    }}
+    .bg-row {{
+        white-space: nowrap !important;
+        display: inline-block !important;
+        opacity: 0.45 !important;
+        animation: tembeaBgWall 24s linear infinite !important;
+    }}
+    .bg-char {{
+        display: inline-block !important;
+        font-size: 30px !important;
+        font-weight: 900 !important;
+        letter-spacing: 3px !important;
+        animation: rangiTofauti 3.5s infinite linear !important;
+        -webkit-text-fill-color: unset !important;
+    }}
 
+    /* 2. PAGE YA KATI IWE SOLID 100% (ISIPITISHE MAANDISHI YA NYUMA) */
+    section.main .block-container,
+    [data-testid="stMainBlockContainer"],
+    .stMainBlockContainer,
+    section[data-testid="stMain"] .block-container > div:first-child {{
+        background-color: var(--bg-card) !important;
+        background: var(--bg-card) !important;
+        opacity: 1 !important;
+        position: relative !important;
+        z-index: 30 !important;
+        isolation: isolate !important;
+    }}
+
+    /* 3. KISANDUKU CHA NAVIGATION MENU (SIDEBAR) KIWE BACKGROUND GREEN (#064E3B) NA MAANDISHI GOLD (#FFD700) */
+    [data-testid="stSidebar"],
+    [data-testid="stSidebar"] > div,
+    [data-testid="stSidebarContent"],
+    [data-testid="stSidebarUserContent"],
+    section[data-testid="stSidebar"] {{
+        background-color: #064E3B !important;
+        background: #064E3B !important;
+        border-right: 2.5px solid #FFD700 !important;
+        opacity: 1 !important;
+        z-index: 50 !important;
+    }}
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] div,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {{
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+    }}
+    [data-testid="stSidebar"] button[kind="secondary"],
+    section[data-testid="stSidebar"] button[kind="secondary"],
+    [data-testid="stSidebar"] [data-testid="baseButton-secondary"] {{
+        background-color: #047857 !important;
+        background: #047857 !important;
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+        border: 1.5px solid #FFD700 !important;
+        opacity: 1 !important;
+    }}
+    [data-testid="stSidebar"] button[kind="secondary"] *,
+    section[data-testid="stSidebar"] button[kind="secondary"] *,
+    [data-testid="stSidebar"] [data-testid="baseButton-secondary"] * {{
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+    }}
+
+    /* FOMU ZOTE (IKIWA NI PAMOJA NA MENU 2: PRODUCT NAME, BUYING & SELLING PRICE) ZIWE NA BORDER YA GOLD */
+    [data-testid="stForm"],
+    section.main [data-testid="stForm"],
+    [data-testid="stMainBlockContainer"] [data-testid="stForm"] {{
+        border: 2.5px solid #FFD700 !important;
+        border-radius: 14px !important;
+        padding: 1.2rem !important;
+        background-color: var(--bg-card) !important;
+        box-shadow: 0 0 12px rgba(255, 215, 0, 0.35) !important;
+    }}
 
 </style>
 
@@ -1247,42 +1342,44 @@ def onyesha_powered_by():
     </div>
     """, unsafe_allow_html=True)
 
-top_bar = st.container()
-with top_bar:
-    c_empty, c_controls = st.columns([2.4, 1.6])
-    with c_controls:
-        col_l, col_t = st.columns(2)
-        with col_l:
-            sel_lang = st.selectbox(
-                "🌐 Language",
-                list(LANG.keys()),
-                index=list(LANG.keys()).index(st.session_state.lang),
-                key="top_lang_box",
-                label_visibility="collapsed"
-            )
-            if sel_lang != st.session_state.lang:
-                st.session_state.lang = sel_lang
-                st.rerun()
-        with col_t:
-            sel_theme = st.selectbox(
-                "🎨 Theme",
-                range(len(T["themes"])),
-                index=st.session_state.theme_idx,
-                format_func=lambda i: T["themes"][i],
-                key="top_theme_box",
-                label_visibility="collapsed"
-            )
-            if sel_theme != st.session_state.theme_idx:
-                st.session_state.theme_idx = sel_theme
-                st.rerun()
+def onyesha_lugha_na_theme(prefix="top"):
+    col_l, col_t = st.columns(2)
+    with col_l:
+        sel_lang = st.selectbox(
+            "🌐 Language / Lugha",
+            list(LANG.keys()),
+            index=list(LANG.keys()).index(st.session_state.lang),
+            key=f"{prefix}_lang_box"
+        )
+        if sel_lang != st.session_state.lang:
+            st.session_state.lang = sel_lang
+            st.rerun()
+    with col_t:
+        sel_theme = st.selectbox(
+            "🎨 Theme / Mandhari",
+            range(len(T["themes"])),
+            index=st.session_state.theme_idx,
+            format_func=lambda i: T["themes"][i],
+            key=f"{prefix}_theme_box"
+        )
+        if sel_theme != st.session_state.theme_idx:
+            st.session_state.theme_idx = sel_theme
+            st.rerun()
+
+if st.session_state.user_id is not None:
+    onyesha_lugha_na_theme("logged")
 
 T = LANG[st.session_state.lang]
+
 
 with st.sidebar:
     onyesha_powered_by()
 if st.session_state.user_id is None:
     onyesha_powered_by()
+    onyesha_lugha_na_theme("auth")
+    st.divider()
     st.caption(f"🕒 {muda_kamili} (EAT)")
+
 
     if st.session_state.auth_page is None:
         c1, c2 = st.columns(2)
@@ -1418,7 +1515,13 @@ if st.session_state.user_id is None:
 if st.session_state.user_id is not None:
     uid = st.session_state.user_id
     duka_bg = st.session_state.jina_duka.upper()
-    mstari_bg = (f"{duka_bg}  •  ") * 15
+    paleti_bg = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#FFD700"]
+    herufi_bg_html = "".join(
+        f'<span class="bg-char" style="color:{paleti_bg[idx % len(paleti_bg)]} !important; animation-delay:{(idx % 10) * 0.20:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
+        for idx, ch in enumerate(f"{duka_bg}   •   ")
+    )
+    mstari_bg = herufi_bg_html * 10
+
     paleti_rangi = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#FFD700"]
     herufi_html = "".join(
         f'<span class="shop-char" style="color:{paleti_rangi[idx % len(paleti_rangi)]} !important; animation-delay:{(idx % 10) * 0.18:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
