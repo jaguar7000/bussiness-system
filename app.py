@@ -182,12 +182,13 @@ LANG = {
         ],
         "tour_btn": "🧭 Guiding Tour",
         "tour_title": "🎉 Guiding Tour - Button & Menu Pointers",
-        "tour_steps": [
-            ("⬅️ POINTER 1: Navigation Menu (Left Sidebar)", "Look at the menu column on the left. Click any button 1–9 to open Sales, Stock, Debts, Expenses, Reports, or AI Predictions."),
-            ("↗️ POINTER 2: Language & Theme Switcher (Top Right Corner)", "Look at the top-right corner outside the main box. Use the dropdown arrows there to switch among 6 languages or change between Dark, White, and Device themes."),
+               "tour_steps": [
+            ("🧭 POINTER 1: Navigation Menu (Left on PC / Top on Mobile)", "Look at the Navigation Menu (on the left column on PC, or at the top on mobile phones). Click any button 1–9 to open Sales, Stock, Debts, Expenses, Reports, or AI Predictions. Your selected menu turns Light Blue!"),
+            ("↗️ POINTER 2: Language & Theme Switcher (Top Right Corner)", "Look at the top-right corner. Use the dropdown arrows there to switch among 6 languages or change between Dark, White, and Device themes."),
             ("⬇️ POINTER 3: Add Products First (Menu 2 Button)", "Click '2. Add / Restock Product' first to enter your shop items, buying cost, and selling price before making your first sale."),
-            ("↙️ POINTER 4: Help, Guiding Tour & Logout (Bottom Left)", "Look above the 'Logout' button on the left column to open 'Help & Guide' or 'Guiding Tour' anytime you need instructions.")
+            ("📌 POINTER 4: Help, Guiding Tour & Logout (Bottom of Navigation Menu)", "Look above the 'Logout' button at the bottom of the Navigation Menu to open 'Help & Guide' or 'Guiding Tour' anytime you need instructions.")
         ],
+
         "tour_next": "Next ➡️", "tour_prev": "⬅️ Back", "tour_done": "✅ Finish Tour", "tour_skip": "Close Tour",
         "send_otp": "📩 Send OTP", "otp_sent": "OTP Sent to your email!", "reset_btn": "✅ Reset Password",
         "menus": [
@@ -242,11 +243,12 @@ LANG = {
         "tour_btn": "🧭 Guiding Tour",
         "tour_title": "🎉 Mwongozo wa Mishale - Kazi za Kila Kitufe",
         "tour_steps": [
-            ("⬅️ MSHALE 1: Menu Kuu (Safu ya Kushoto)", "Angalia safu ya menu upande wa kushoto. Bofya kitufe chochote 1–9 kufungua Mauzo, Stock, Madeni, Matumizi, au Ripoti."),
-            ("↗️ MSHALE 2: Lugha na Theme (Juu Kulia Nje ya Ukurasa)", "Angalia kona ya juu kulia. Tumia vimshale vya kuchagua kubadili kati ya lugha 6 au kubadili Dark, White, na Theme ya kifaa chako."),
+            ("🧭 MSHALE 1: Navigation Menu (Kushoto Kwenye PC / Juu Kwenye Simu)", "Angalia orodha ya Navigation Menu (upande wa kushoto kwenye kompyuta, au juu kwenye simu). Bofya kitufe chochote 1–9 kufungua Mauzo, Stock, Madeni, Matumizi, au Ripoti. Menu uliyoichagua itabadilika rangi kuwa Light Blue!"),
+            ("↗️ MSHALE 2: Lugha na Theme (Kona ya Juu Kulia)", "Angalia kona ya juu kulia. Tumia vimshale vya kuchagua kubadili kati ya lugha 6 au kubadili Dark, White, na Theme ya kifaa chako."),
             ("⬇️ MSHALE 3: Anza na Menu 2 (Ongeza Bidhaa)", "Bofya '2. Ongeza Bidhaa / Stock Mpya' kwanza ili uweke bidhaa zako na bei zake kabla ya kuanza kuuza."),
-            ("↙️ MSHALE 4: Help, Guiding Tour & Logout (Chini Kushoto)", "Angalia juu ya kitufe cha 'Toka (Logout)' upande wa kushoto kubofya 'Msaada (Help)' au 'Guiding Tour' muda wowote.")
+            ("📌 MSHALE 4: Help, Guiding Tour & Logout (Chini ya Navigation Menu)", "Angalia juu ya kitufe cha 'Toka (Logout)' chini ya Navigation Menu kubofya 'Msaada (Help)' au 'Guiding Tour' muda wowote.")
         ],
+
         "tour_next": "Mbele ➡️", "tour_prev": "⬅️ Nyuma", "tour_done": "✅ Maliza Mwongozo", "tour_skip": "Funga",
         "send_otp": "📩 Tuma OTP", "otp_sent": "OTP imetumwa kwenye email yako!", "reset_btn": "✅ Badili Password",
         "menus": [
@@ -718,9 +720,25 @@ st.markdown(f"""
         color: var(--txt-btn) !important;
         background: transparent !important;
     }}
-    [data-testid="stSidebar"] button[kind="primary"] {{
-        border: 2.5px solid #10B981 !important;
-        box-shadow: 0 0 8px rgba(16, 185, 129, 0.45) !important;
+        /* MENU ILIYOGUSWA / KUCHAGULIWA IWE LIGHT BLUE (#0284C7) NA MAANDISHI MEUPE (#FFFFFF) */
+    [data-testid="stSidebar"] button[kind="primary"],
+    section[data-testid="stSidebar"] button[kind="primary"],
+    [data-testid="stSidebar"] [data-testid="baseButton-primary"] {{
+        background-color: #0284C7 !important;
+        background: #0284C7 !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        border: 2.5px solid #38BDF8 !important;
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.7) !important;
+        font-weight: 900 !important;
+        opacity: 1 !important;
+    }}
+    [data-testid="stSidebar"] button[kind="primary"] *,
+    section[data-testid="stSidebar"] button[kind="primary"] *,
+    [data-testid="stSidebar"] [data-testid="baseButton-primary"] * {{
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        font-weight: 900 !important;
     }}
     section.main .block-container,
     [data-testid="stMainBlockContainer"],
@@ -981,6 +999,221 @@ st.markdown(f"""
         z-index: 0 !important;
         pointer-events: none !important;
     }}
+        /* LAZIMISHA BACKGROUND YA MAIN PAGE NZIMA IWE SOLID 100% (ISIPITISHE UWAZI WOWOTE) */
+    html, body, .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stAppViewContainer"] > .main,
+    section.main,
+    [data-testid="stMain"],
+    [data-testid="stHeader"] {{
+        background-color: #0F172A !important;
+        background: #0F172A !important;
+        opacity: 1 !important;
+    }}
+    /* SANDUKU LA KATI LA KAZI LIWE SOLID NYEUSI (#000000) AU NYEUPE (#FFFFFF) KUTOKANA NA THEME */
+    section.main .block-container,
+    [data-testid="stMainBlockContainer"],
+    .stMainBlockContainer {{
+        background-color: var(--bg-card) !important;
+        background: var(--bg-card) !important;
+        opacity: 1 !important;
+        z-index: 30 !important;
+    }}
+    /* ONDOA UKUNGU MWEUPE KWENYE KALENDA YA DUE DATE (MENU 1) ILI TAREHE ZIONEKANE WAZI */
+    [data-testid="stDateInput"] > div,
+    [data-testid="stDateInput"] > div > div,
+    [data-testid="stDateInput"] input {{
+        background-color: var(--input-bg) !important;
+        color: var(--text-main) !important;
+        -webkit-text-fill-color: var(--text-main) !important;
+        border: 1.5px solid var(--border-btn) !important;
+        opacity: 1 !important;
+    }}
+    div[data-baseweb="calendar"],
+    div[data-baseweb="calendar"] > div,
+    div[data-baseweb="datepicker"],
+    div[data-baseweb="popover"] > div {{
+        background-color: #0F172A !important;
+        color: #FFFFFF !important;
+        border: 2px solid #FFD700 !important;
+        border-radius: 12px !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+    }}
+    div[data-baseweb="calendar"] button,
+    div[data-baseweb="calendar"] div,
+    div[data-baseweb="calendar"] span,
+    div[data-baseweb="calendar"] th {{
+        background-color: transparent !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        font-weight: 800 !important;
+    }}
+    div[data-baseweb="calendar"] button:hover {{
+        background-color: #0284C7 !important;
+        color: #FFFFFF !important;
+        border-radius: 50% !important;
+    }}
+    div[data-baseweb="calendar"] [aria-selected="true"] {{
+        background-color: #FFD700 !important;
+        color: #0F172A !important;
+        -webkit-text-fill-color: #0F172A !important;
+        border-radius: 50% !important;
+    }}
+    div[data-baseweb="calendar"] svg {{
+        fill: #FFD700 !important;
+        color: #FFD700 !important;
+    }}
+    /* DROPDOWN MENUS ZOTE (CHAGUA BIDHAA, RISITI, LUGHA, THEME) & KALENDA ZIWE NA BACKGROUND YA DARK BLUE (#0F172A) SAWA NA SHEETS */
+    div[data-baseweb="popover"],
+    div[data-baseweb="popover"] > div,
+    ul[data-baseweb="menu"],
+    ul[data-baseweb="menu"] > div,
+    [role="listbox"],
+    [role="listbox"] > div {{
+        background-color: #0F172A !important;
+        background: #0F172A !important;
+        border: 2px solid #10B981 !important;
+        border-radius: 10px !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85) !important;
+    }}
+    ul[data-baseweb="menu"] li,
+    ul[data-baseweb="menu"] li *,
+    [role="option"],
+    [role="option"] * {{
+        background-color: #0F172A !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        font-weight: 800 !important;
+        opacity: 1 !important;
+    }}
+    ul[data-baseweb="menu"] li:hover,
+    ul[data-baseweb="menu"] li:hover *,
+    [role="option"]:hover,
+    [role="option"]:hover *,
+    [role="option"][aria-selected="true"],
+    [role="option"][aria-selected="true"] * {{
+        background-color: #1E3A8A !important;
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+    }}
+    /* SEHEMU YA KUCHAGUA BIDHAA (SELECTBOX) & KALENDA ZIWE DARK BLUE (#0F172A) */
+    [data-testid="stMainBlockContainer"] div[data-baseweb="select"] > div,
+    [data-testid="stMainBlockContainer"] div[data-baseweb="select"] > div > div,
+    [data-testid="stMainBlockContainer"] [data-testid="stDateInput"] > div,
+    [data-testid="stMainBlockContainer"] [data-testid="stDateInput"] > div > div,
+    [data-testid="stMainBlockContainer"] [data-testid="stDateInput"] input {{
+        background-color: #0F172A !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        border: 2px solid #3B82F6 !important;
+        opacity: 1 !important;
+    }}
+    [data-testid="stMainBlockContainer"] div[data-baseweb="select"] span,
+    [data-testid="stMainBlockContainer"] div[data-baseweb="select"] div {{
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }}
+    [data-testid="stMainBlockContainer"] div[data-baseweb="select"] svg,
+    [data-testid="stMainBlockContainer"] [data-testid="stDateInput"] svg {{
+        fill: #FFD700 !important;
+        color: #FFD700 !important;
+    }}
+    /* KALENDA YA TAREHE IWE DARK BLUE (#0F172A) & HEADER YAKE (#1E3A8A) SAWA NA SHEETS */
+    div[data-baseweb="calendar"],
+    div[data-baseweb="calendar"] > div,
+    div[data-baseweb="datepicker"] {{
+        background-color: #0F172A !important;
+        background: #0F172A !important;
+        border: 2px solid #10B981 !important;
+        border-radius: 10px !important;
+        opacity: 1 !important;
+    }}
+    div[data-baseweb="calendar"] [data-baseweb="calendar-header"] {{
+        background-color: #1E3A8A !important;
+    }}
+    /* ONDOA UKUNGU KWENYE LUGHA, THEME, PASSWORD NA SELECT CUSTOMER RECEIPT KWENYE THEME ZOTE */
+    div[data-baseweb="select"],
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="select"] > div > div,
+    div[data-baseweb="select"] [data-baseweb="tag"],
+    [data-testid="stSelectbox"] > div > div,
+    [data-testid="stSelectbox"] div[data-baseweb="select"] > div {{
+        background-color: #0F172A !important;
+        background: #0F172A !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        border: 2px solid #FFD700 !important;
+        border-radius: 8px !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }}
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] div,
+    div[data-baseweb="select"] input,
+    [data-testid="stSelectbox"] span,
+    [data-testid="stSelectbox"] div {{
+        background-color: transparent !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        font-weight: 800 !important;
+        opacity: 1 !important;
+    }}
+    div[data-baseweb="select"] svg,
+    [data-testid="stSelectbox"] svg {{
+        fill: #FFD700 !important;
+        color: #FFD700 !important;
+        opacity: 1 !important;
+    }}
+    /* VISANDUKU VYA PASSWORD NA TEXT INPUTS (PAMOJA NA JICHO LA PASSWORD) BILA UKUNGU */
+    div[data-baseweb="input"],
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="base-input"],
+    [data-testid="stTextInput"] > div > div,
+    [data-testid="stTextInput"] input,
+    input[type="password"],
+    input[type="text"] {{
+        background-color: #0F172A !important;
+        background: #0F172A !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        border: 2px solid #3B82F6 !important;
+        border-radius: 8px !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+    }}
+    [data-testid="stTextInput"] button,
+    div[data-baseweb="input"] button {{
+        background-color: #1E3A8A !important;
+        color: #FFD700 !important;
+        border: 1.5px solid #FFD700 !important;
+        border-radius: 6px !important;
+        opacity: 1 !important;
+    }}
+    [data-testid="stTextInput"] button svg,
+    div[data-baseweb="input"] button svg {{
+        fill: #FFD700 !important;
+        color: #FFD700 !important;
+        opacity: 1 !important;
+    }}
+    /* KILA HERUFI YA JINA LA BIASHARA JUU IBADILIKE RANGI YAKE HUKU IKITEMBEA */
+    .shop-char {{
+        display: inline-block;
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        animation: rangiTofauti 3.5s infinite linear !important;
+        -webkit-text-fill-color: unset !important;
+    }}
+    .shop-center-text {{
+        display: inline-block;
+        white-space: nowrap;
+        animation: tembeaBannerSafi 22s linear infinite !important;
+    }}
+
 
 </style>
 
@@ -1186,7 +1419,13 @@ if st.session_state.user_id is not None:
     uid = st.session_state.user_id
     duka_bg = st.session_state.jina_duka.upper()
     mstari_bg = (f"{duka_bg}  •  ") * 15
-    mstari_banner = (f"🏪 {duka_bg}  •  ") * 12
+    paleti_rangi = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#FFD700"]
+    herufi_html = "".join(
+        f'<span class="shop-char" style="color:{paleti_rangi[idx % len(paleti_rangi)]} !important; animation-delay:{(idx % 10) * 0.18:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
+        for idx, ch in enumerate(f"🏪 {duka_bg}   •   ")
+    )
+    mstari_banner = herufi_html * 10
+
 
     st.markdown(f"""
     <div class="bg-wall">
