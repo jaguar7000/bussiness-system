@@ -1879,6 +1879,18 @@ st.markdown(f"""
 </style>
 
 """, unsafe_allow_html=True)
+def onyesha_powered_by():
+    paleti = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#EAB308"]
+    herufi_jgr = "".join(
+        f'<span class="pby-rainbow-char" style="color:{paleti[idx % len(paleti)]}; animation-delay:{(idx % 8) * 0.18:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
+        for idx, ch in enumerate("🐆 JAGUAR SYSTEM TZ   •   ")
+    )
+    st.markdown(f"""
+    <div class="pby-theme-box">
+        <div class="pby-theme-sub">POWERED BY</div>
+        <div class="pby-rainbow-track">{herufi_jgr * 6}</div>
+    </div>
+    """, unsafe_allow_html=True)
 
 def onyesha_lugha_na_theme(prefix="top"):
     col_l, col_t = st.columns(2)
@@ -1909,10 +1921,7 @@ if st.session_state.user_id is not None:
 
 T = LANG[st.session_state.lang]
 
-
-
 if st.session_state.user_id is None:
-    onyesha_powered_by()
     onyesha_lugha_na_theme("auth")
     st.divider()
     st.caption(f"🕒 {muda_kamili} (EAT)")
