@@ -1984,6 +1984,14 @@ st.markdown(f"""
         -webkit-text-fill-color: #FFD700 !important;
         animation: tembeaBannerSafi 12s linear infinite, goldShimmer 1.6s infinite ease-in-out !important;
     }}
+    [data-testid="stSidebar"] button:active,
+    section[data-testid="stSidebar"] button:active {{
+        background-color: #0284C7 !important;
+        background: #0284C7 !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        border: 2.5px solid #38BDF8 !important;
+    }}
 
 </style>
 
@@ -2376,27 +2384,38 @@ if st.session_state.user_id is not None:
         st.caption(f"🕒 {muda_kamili}")
         st.markdown(f"**📌 {T['menu_suf']}**")
         for i, m_label in enumerate(T["menus"]):
-            btn_type = "primary" if (not st.session_state.show_help and st.session_state.active_menu == i) else "secondary"
+            is_menu_active = (
+                not st.session_state.show_help
+                and not st.session_state.show_tour
+                and st.session_state.active_menu == i
+            )
+            btn_type = "primary" if is_menu_active else "secondary"
             if st.button(m_label, key=f"nav_btn_{i}", use_container_width=True, type=btn_type):
                 st.session_state.active_menu = i
                 st.session_state.show_help = False
+                st.session_state.show_tour = False
                 st.session_state.mob_view = "page"
                 st.rerun()
 
         st.divider()
-        if st.button(T["help_btn"], key="nav_help_btn", use_container_width=True):
+        help_type = "primary" if st.session_state.show_help else "secondary"
+        if st.button(T["help_btn"], key="nav_help_btn", use_container_width=True, type=help_type):
             st.session_state.show_help = True
             st.session_state.show_tour = False
             st.session_state.mob_view = "page"
             st.rerun()
-        if st.button(T["tour_btn"], key="nav_tour_btn", use_container_width=True):
+
+        tour_type = "primary" if st.session_state.show_tour else "secondary"
+        if st.button(T["tour_btn"], key="nav_tour_btn", use_container_width=True, type=tour_type):
             st.session_state.show_tour = True
             st.session_state.show_help = False
             st.session_state.tour_step = 0
             st.session_state.mob_view = "page"
             st.rerun()
-    
-        if st.button(T["logout"], key="nav_logout_btn", use_container_width=True):
+
+        logout_type = "primary" if st.session_state.get("logout_active") else "secondary"
+        if st.button(T["logout"], key="nav_logout_btn", use_container_width=True, type=logout_type):
+            st.session_state.logout_active = True
             st.session_state.user_id = None
             st.session_state.jina_duka = ""
             st.session_state.username = ""
@@ -2404,8 +2423,10 @@ if st.session_state.user_id is not None:
             st.session_state.active_menu = None
             st.session_state.show_help = False
             st.session_state.show_tour = False
+            st.session_state.logout_active = False
             st.session_state.mob_view = "nav"
             st.rerun()
+        
 
             st.write("")
             onyesha_powered_by()
