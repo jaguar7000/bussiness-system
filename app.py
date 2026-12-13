@@ -1484,6 +1484,75 @@ st.markdown(f"""
         color: #FFD700 !important;
         -webkit-text-fill-color: #FFD700 !important;
     }}
+    /* 1. LAZIMISHA COLUMN YA KUSHOTO (SIDEBAR) IONAKANE MUDA WOTE KWENYE PC BILA KUJIKUNJA */
+    @media (min-width: 769px) {{
+        [data-testid="stSidebar"],
+        section[data-testid="stSidebar"],
+        [data-testid="stSidebar"][aria-expanded="false"],
+        [data-testid="stSidebar"][aria-expanded="true"] {{
+            display: block !important;
+            visibility: visible !important;
+            width: 275px !important;
+            min-width: 275px !important;
+            max-width: 275px !important;
+            margin-left: 0px !important;
+            transform: translateX(0px) !important;
+            position: relative !important;
+            background-color: #1E3A8A !important;
+            border-right: 2.5px solid #FFD700 !important;
+            z-index: 50 !important;
+        }}
+        [data-testid="stSidebarCollapsedControl"] {{
+            display: none !important;
+        }}
+    }}
+
+    /* 2. PAGE YA KATI (INAYODISPLAY MENU 1-9, GUIDING TOUR & HELP) IWE SOLID 100% — SI TRANSPARENT */
+    [data-testid="stAppViewBlockContainer"],
+    [data-testid="stMainBlockContainer"],
+    section.main .block-container,
+    .stMainBlockContainer,
+    section[data-testid="stMain"] .block-container > div[data-testid="stVerticalBlock"] {{
+        background-color: var(--bg-card) !important;
+        background: var(--bg-card) !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: 2.5px solid var(--border-card) !important;
+        border-radius: 16px !important;
+        padding: 1.3rem 1.4rem !important;
+        position: relative !important;
+        z-index: 40 !important;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75) !important;
+    }}
+
+    /* 3. BANNER YA JINA LA BIASHARA JUU KATIKATI IONAKANE WAZI, ITEMBEE NA KUBADILIKA RANGI */
+    .shop-center-banner {{
+        width: 100% !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        background-color: #0F172A !important;
+        background: #0F172A !important;
+        opacity: 1 !important;
+        border: 2.5px solid #FFD700 !important;
+        border-radius: 12px !important;
+        padding: 12px 0 !important;
+        margin-bottom: 16px !important;
+        display: block !important;
+    }}
+    .shop-center-text {{
+        display: inline-block !important;
+        white-space: nowrap !important;
+        animation: tembeaBannerSafi 20s linear infinite !important;
+    }}
+    .shop-char {{
+        display: inline-block !important;
+        font-size: 22px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.5px !important;
+        animation: rangiTofauti 3s infinite linear !important;
+        -webkit-text-fill-color: currentColor !important;
+    }}
 
 </style>
 
