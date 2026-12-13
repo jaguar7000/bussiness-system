@@ -1814,13 +1814,7 @@ st.markdown(f"""
         letter-spacing: 1.2px !important;
         animation: wakaNaRangi 3s infinite linear !important;
     }}
-
-</style>
-
-""", unsafe_allow_html=True)
-    
-
-    /* 1. JINA LA BIASHARA JUU: LINAWAKAWAKA + KILA HERUFI INABADILIKA RANGI + LINACOP NA THEME */
+/* 1. JINA LA BIASHARA JUU: LINAWAKAWAKA + KILA HERUFI INABADILIKA RANGI + LINACOP NA THEME */
     @keyframes wakaNaRangi {{
         0%   {{ color: #FF3B30; -webkit-text-fill-color: #FF3B30; text-shadow: 0 0 10px #FF3B30; opacity: 1; }}
         20%  {{ color: #F59E0B; -webkit-text-fill-color: #F59E0B; text-shadow: 0 0 12px #F59E0B; opacity: 0.7; }}
@@ -1882,7 +1876,9 @@ st.markdown(f"""
         letter-spacing: 1.2px !important;
         animation: wakaNaRangi 3s infinite linear !important;
     }}
+</style>
 
+""", unsafe_allow_html=True)
 
 def onyesha_lugha_na_theme(prefix="top"):
     col_l, col_t = st.columns(2)
