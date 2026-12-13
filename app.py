@@ -1876,21 +1876,284 @@ st.markdown(f"""
         letter-spacing: 1.2px !important;
         animation: wakaNaRangi 3s infinite linear !important;
     }}
+    @keyframes goldShimmer {{
+        0%, 100% {{
+            color: #FFD700 !important;
+            -webkit-text-fill-color: #FFD700 !important;
+            text-shadow: 0 0 6px #FFD700, 0 0 14px #F59E0B;
+            opacity: 1;
+        }}
+        50% {{
+            color: #FFF3A1 !important;
+            -webkit-text-fill-color: #FFF3A1 !important;
+            text-shadow: 0 0 12px #FFE55C, 0 0 22px #FFD700;
+            opacity: 0.85;
+        }}
+    }}
+    .pby-theme-box {{
+        width: 100% !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        background: #000000 !important;
+        background-color: #000000 !important;
+        border: 2px solid #FFD700 !important;
+        border-radius: 10px !important;
+        padding: 9px 10px !important;
+        margin-top: 28px !important;
+        margin-bottom: 6px !important;
+        display: block !important;
+    }}
+    .pby-theme-sub {{
+        font-size: 9px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.5px !important;
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+        margin-bottom: 3px !important;
+    }}
+    .pby-gold-marquee {{
+        display: inline-block !important;
+        white-space: nowrap !important;
+        font-size: 13px !important;
+        font-weight: 900 !important;
+        letter-spacing: 1.5px !important;
+        animation: tembeaBannerSafi 12s linear infinite, goldShimmer 1.6s infinite ease-in-out !important;
+    }}
+    .shop-theme-banner {{
+        width: 100% !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        text-align: left !important;
+        background: var(--bg-card) !important;
+        background-color: var(--bg-card) !important;
+        border: 2.5px solid var(--border-card) !important;
+        border-radius: 12px !important;
+        padding: 12px 0 !important;
+        margin-bottom: 16px !important;
+    }}
+    .shop-marquee-track {{
+        display: inline-block !important;
+        white-space: nowrap !important;
+        animation: tembeaBannerSafi 18s linear infinite !important;
+    }}
+
 </style>
 
 """, unsafe_allow_html=True)
 def onyesha_powered_by():
-    paleti = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#EAB308"]
-    herufi_jgr = "".join(
-        f'<span class="pby-rainbow-char" style="color:{paleti[idx % len(paleti)]}; animation-delay:{(idx % 8) * 0.18:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
-        for idx, ch in enumerate("🐆 JAGUAR SYSTEM TZ   •   ")
-    )
+    mstari_jgr = "🐆 JAGUAR SYSTEM TZ   •   " * 8
     st.markdown(f"""
     <div class="pby-theme-box">
         <div class="pby-theme-sub">POWERED BY</div>
-        <div class="pby-rainbow-track">{herufi_jgr * 6}</div>
+        <div class="pby-gold-marquee">{mstari_jgr}</div>
     </div>
     """, unsafe_allow_html=True)
+
+UI_EXTRA = {
+    "English": {
+        "lang_lbl": "🌐 Language",
+        "theme_lbl": "🎨 Theme",
+        "powered": "POWERED BY",
+        "auto_lock": "Auto-Locked",
+        "new_sell_lbl": "New Selling Price (leave blank if unchanged)",
+        "capital_lbl": "Capital",
+        "audit_title": "🛡️ Price Change History & Audit Table",
+        "unpaid_title": "🚨 3. Unpaid Customers (0 Paid)",
+        "dl_unpaid": "📥 Excel (Unpaid Customers)",
+        "chart_key": "Key: Sales per Product",
+        "chart_x": "Product",
+        "chart_y": "Sales (TZS)",
+        "cols": {
+            "Receipt": "Receipt", "Day": "Day", "Date": "Date", "Time": "Time",
+            "Payment_Time": "Payment Time", "Customer": "Customer", "Phone": "Phone",
+            "Item": "Item", "Product": "Product", "Code": "Code", "Qty": "Qty",
+            "Total": "Total", "Paid": "Paid", "Balance": "Balance",
+            "Due_Date": "Due Date", "Status": "Status", "Buy_Price": "Buying Price",
+            "Buying_Price": "Buying Price", "Sell_Price": "Selling Price",
+            "Selling_Price": "Selling Price", "Stock": "Stock", "Old_Stock": "Old Stock",
+            "New_Stock": "New Stock", "Current_Stock": "Current Stock",
+            "Capital_Value": "Capital Value", "Expected_Profit": "Expected Profit",
+            "Action": "Action", "Old_Buy": "Old Buy", "New_Buy": "New Buy",
+            "Old_Sell": "Old Sell", "New_Sell": "New Sell", "Voucher": "Voucher",
+            "Description": "Description", "Amount": "Amount", "Qty_Sold": "Qty Sold",
+            "Purchase_Cost": "Purchase Cost", "Total_Sales": "Total Sales",
+            "Product_Profit": "Product Profit", "Units_Sold": "Units Sold",
+            "Revenue": "Revenue", "Profit": "Profit", "Forecast_Date": "Forecast Date",
+            "Transactions": "Transactions", "Net_Profit": "Net Profit"
+        }
+    },
+    "Kiswahili": {
+        "lang_lbl": "🌐 Lugha",
+        "theme_lbl": "🎨 Mandhari",
+        "powered": "IMETENGENEZWA NA",
+        "auto_lock": "Imefungwa Kiotomatiki",
+        "new_sell_lbl": "Bei Mpya ya Kuuzia (acha wazi kama haijabadilika)",
+        "capital_lbl": "Mtaji",
+        "audit_title": "🛡️ Historia ya Mabadiliko ya Bei",
+        "unpaid_title": "🚨 3. Wateja Ambao Hawajalipa Kabisa (0)",
+        "dl_unpaid": "📥 Excel (Hawajalipa)",
+        "chart_key": "Ufunguo: Mauzo ya Kila Bidhaa",
+        "chart_x": "Bidhaa",
+        "chart_y": "Mauzo (TZS)",
+        "cols": {
+            "Receipt": "Risiti", "Day": "Siku", "Date": "Tarehe", "Time": "Muda",
+            "Payment_Time": "Muda wa Malipo", "Customer": "Mteja", "Phone": "Simu",
+            "Item": "Bidhaa", "Product": "Bidhaa", "Code": "Kodi", "Qty": "Idadi",
+            "Total": "Jumla", "Paid": "Imelipwa", "Balance": "Deni",
+            "Due_Date": "Tarehe ya Kulipa", "Status": "Hali", "Buy_Price": "Bei ya Kununua",
+            "Buying_Price": "Bei ya Kununua", "Sell_Price": "Bei ya Kuuzia",
+            "Selling_Price": "Bei ya Kuuzia", "Stock": "Stoo", "Old_Stock": "Stoo ya Zamani",
+            "New_Stock": "Stoo Mpya", "Current_Stock": "Stoo ya Sasa",
+            "Capital_Value": "Thamani ya Mtaji", "Expected_Profit": "Faida Tarajiwa",
+            "Action": "Tukio", "Old_Buy": "Kununua Zamani", "New_Buy": "Kununua Mpya",
+            "Old_Sell": "Kuuzia Zamani", "New_Sell": "Kuuzia Mpya", "Voucher": "Vocha",
+            "Description": "Maelezo", "Amount": "Kiasi", "Qty_Sold": "Idadi Iliyouzwa",
+            "Purchase_Cost": "Gharama ya Manunuzi", "Total_Sales": "Jumla ya Mauzo",
+            "Product_Profit": "Faida ya Bidhaa", "Units_Sold": "Idadi Iliyouzwa",
+            "Revenue": "Mapato", "Profit": "Faida", "Forecast_Date": "Tarehe ya Utabiri",
+            "Transactions": "Miamala", "Net_Profit": "Faida Halisi"
+        }
+    },
+    "हिन्दी (Hindi)": {
+        "lang_lbl": "🌐 भाषा",
+        "theme_lbl": "🎨 थीम",
+        "powered": "संचालित",
+        "auto_lock": "स्वतः लॉक",
+        "new_sell_lbl": "नया विक्रय मूल्य (न बदलने पर खाली छोड़ें)",
+        "capital_lbl": "पूंजी",
+        "audit_title": "🛡️ मूल्य परिवर्तन इतिहास तालिका",
+        "unpaid_title": "🚨 3. अवैतनिक ग्राहक (0 भुगतान)",
+        "dl_unpaid": "📥 एक्सेल (अवैतनिक ग्राहक)",
+        "chart_key": "कुंजी: प्रति उत्पाद बिक्री",
+        "chart_x": "उत्पाद",
+        "chart_y": "बिक्री (TZS)",
+        "cols": {
+            "Receipt": "रसीद", "Day": "दिन", "Date": "तारीख", "Time": "समय",
+            "Payment_Time": "भुगतान समय", "Customer": "ग्राहक", "Phone": "फ़ोन",
+            "Item": "वस्तु", "Product": "उत्पाद", "Code": "कोड", "Qty": "मात्रा",
+            "Total": "कुल", "Paid": "भुगतान", "Balance": "बकाया",
+            "Due_Date": "देय तिथि", "Status": "स्थिति", "Buy_Price": "खरीद मूल्य",
+            "Buying_Price": "खरीद मूल्य", "Sell_Price": "विक्रय मूल्य",
+            "Selling_Price": "विक्रय मूल्य", "Stock": "स्टॉक", "Old_Stock": "पुराना स्टॉक",
+            "New_Stock": "नया स्टॉक", "Current_Stock": "वर्तमान स्टॉक",
+            "Capital_Value": "पूंजी मूल्य", "Expected_Profit": "अपेक्षित लाभ",
+            "Action": "कार्य", "Old_Buy": "पुरानी खरीद", "New_Buy": "नई खरीद",
+            "Old_Sell": "पुरानी बिक्री", "New_Sell": "नई बिक्री", "Voucher": "वाउचर",
+            "Description": "विवरण", "Amount": "राशि", "Qty_Sold": "बेची गई मात्रा",
+            "Purchase_Cost": "खरीद लागत", "Total_Sales": "कुल बिक्री",
+            "Product_Profit": "उत्पाद लाभ", "Units_Sold": "बेची गई इकाइयां",
+            "Revenue": "राजस्व", "Profit": "लाभ", "Forecast_Date": "पूर्वानुमान तिथि",
+            "Transactions": "लेनदेन", "Net_Profit": "शुद्ध लाभ"
+        }
+    },
+    "العربية (Arabic)": {
+        "lang_lbl": "🌐 اللغة",
+        "theme_lbl": "🎨 المظهر",
+        "powered": "بدعم من",
+        "auto_lock": "مقفل تلقائياً",
+        "new_sell_lbl": "سعر البيع الجديد (اتركه فارغاً إذا لم يتغير)",
+        "capital_lbl": "رأس المال",
+        "audit_title": "🛡️ سجل تغيّر الأسعار",
+        "unpaid_title": "🚨 3. العملاء غير المسددين (0 مدفوع)",
+        "dl_unpaid": "📥 إكسل (غير المسددين)",
+        "chart_key": "المفتاح: مبيعات كل منتج",
+        "chart_x": "المنتج",
+        "chart_y": "المبيعات (TZS)",
+        "cols": {
+            "Receipt": "الإيصال", "Day": "اليوم", "Date": "التاريخ", "Time": "الوقت",
+            "Payment_Time": "وقت الدفع", "Customer": "العميل", "Phone": "الهاتف",
+            "Item": "الصنف", "Product": "المنتج", "Code": "الرمز", "Qty": "الكمية",
+            "Total": "الإجمالي", "Paid": "المدفوع", "Balance": "المتبقي",
+            "Due_Date": "تاريخ الاستحقاق", "Status": "الحالة", "Buy_Price": "سعر الشراء",
+            "Buying_Price": "سعر الشراء", "Sell_Price": "سعر البيع",
+            "Selling_Price": "سعر البيع", "Stock": "المخزون", "Old_Stock": "المخزون السابق",
+            "New_Stock": "المخزون المضاف", "Current_Stock": "المخزون الحالي",
+            "Capital_Value": "قيمة رأس المال", "Expected_Profit": "الربح المتوقع",
+            "Action": "الإجراء", "Old_Buy": "شراء سابق", "New_Buy": "شراء جديد",
+            "Old_Sell": "بيع سابق", "New_Sell": "بيع جديد", "Voucher": "السند",
+            "Description": "الوصف", "Amount": "المبلغ", "Qty_Sold": "الكمية المباعة",
+            "Purchase_Cost": "تكلفة الشراء", "Total_Sales": "إجمالي المبيعات",
+            "Product_Profit": "ربح المنتج", "Units_Sold": "الوحدات المباعة",
+            "Revenue": "الإيرادات", "Profit": "الربح", "Forecast_Date": "تاريخ التوقع",
+            "Transactions": "المعاملات", "Net_Profit": "صافي الربح"
+        }
+    },
+    "中文 (Chinese)": {
+        "lang_lbl": "🌐 语言",
+        "theme_lbl": "🎨 主题",
+        "powered": "技术支持",
+        "auto_lock": "自动锁定",
+        "new_sell_lbl": "新售价（未更改请留空）",
+        "capital_lbl": "本金",
+        "audit_title": "🛡️ 价格变更记录表",
+        "unpaid_title": "🚨 3. 未付款客户（已付 0）",
+        "dl_unpaid": "📥 导出表格（未付款客户）",
+        "chart_key": "图例：各商品销售额",
+        "chart_x": "商品",
+        "chart_y": "销售额 (TZS)",
+        "cols": {
+            "Receipt": "单号", "Day": "星期", "Date": "日期", "Time": "时间",
+            "Payment_Time": "付款时间", "Customer": "客户", "Phone": "电话",
+            "Item": "商品", "Product": "商品", "Code": "编号", "Qty": "数量",
+            "Total": "总计", "Paid": "已付", "Balance": "欠款",
+            "Due_Date": "到期日", "Status": "状态", "Buy_Price": "进价",
+            "Buying_Price": "进价", "Sell_Price": "售价",
+            "Selling_Price": "售价", "Stock": "库存", "Old_Stock": "原库存",
+            "New_Stock": "新增库存", "Current_Stock": "当前库存",
+            "Capital_Value": "库存本金", "Expected_Profit": "预计利润",
+            "Action": "操作", "Old_Buy": "原进价", "New_Buy": "新进价",
+            "Old_Sell": "原售价", "New_Sell": "新售价", "Voucher": "凭证号",
+            "Description": "说明", "Amount": "金额", "Qty_Sold": "已售数量",
+            "Purchase_Cost": "进货成本", "Total_Sales": "总销售额",
+            "Product_Profit": "单品利润", "Units_Sold": "销量",
+            "Revenue": "销售额", "Profit": "利润", "Forecast_Date": "预测日期",
+            "Transactions": "笔数", "Net_Profit": "净利润"
+        }
+    },
+    "Français (French)": {
+        "lang_lbl": "🌐 Langue",
+        "theme_lbl": "🎨 Thème",
+        "powered": "PROPULSÉ PAR",
+        "auto_lock": "Verrouillé automatiquement",
+        "new_sell_lbl": "Nouveau prix de vente (laisser vide si inchangé)",
+        "capital_lbl": "Capital",
+        "audit_title": "🛡️ Historique des changements de prix",
+        "unpaid_title": "🚨 3. Clients impayés (0 payé)",
+        "dl_unpaid": "📥 Excel (Clients impayés)",
+        "chart_key": "Légende : Ventes par produit",
+        "chart_x": "Produit",
+        "chart_y": "Ventes (TZS)",
+        "cols": {
+            "Receipt": "Reçu", "Day": "Jour", "Date": "Date", "Time": "Heure",
+            "Payment_Time": "Heure de paiement", "Customer": "Client", "Phone": "Téléphone",
+            "Item": "Article", "Product": "Produit", "Code": "Code", "Qty": "Qté",
+            "Total": "Total", "Paid": "Payé", "Balance": "Solde",
+            "Due_Date": "Échéance", "Status": "Statut", "Buy_Price": "Prix d'achat",
+            "Buying_Price": "Prix d'achat", "Sell_Price": "Prix de vente",
+            "Selling_Price": "Prix de vente", "Stock": "Stock", "Old_Stock": "Ancien stock",
+            "New_Stock": "Nouveau stock", "Current_Stock": "Stock actuel",
+            "Capital_Value": "Valeur du capital", "Expected_Profit": "Bénéfice prévu",
+            "Action": "Action", "Old_Buy": "Ancien achat", "New_Buy": "Nouvel achat",
+            "Old_Sell": "Ancienne vente", "New_Sell": "Nouvelle vente", "Voucher": "Bon",
+            "Description": "Description", "Amount": "Montant", "Qty_Sold": "Qté vendue",
+            "Purchase_Cost": "Coût d'achat", "Total_Sales": "Ventes totales",
+            "Product_Profit": "Bénéfice produit", "Units_Sold": "Unités vendues",
+            "Revenue": "Revenus", "Profit": "Bénéfice", "Forecast_Date": "Date prévue",
+            "Transactions": "Transactions", "Net_Profit": "Bénéfice net"
+        }
+    }
+}
+def tafsiri_safu(df):
+    
+    mapa = UI_EXTRA[st.session_state.lang]["cols"]
+    return df.rename(columns={c: mapa.get(c, mapa.get(c.title(), c)) for c in df.columns})
+
+_orig_st_table = st.table
+def _st_table_translated(data=None, *args, **kwargs):
+    if isinstance(data, pd.DataFrame):
+        data = tafsiri_safu(data)
+    return _orig_st_table(data, *args, **kwargs)
+st.table = _st_table_translated
 
 def onyesha_lugha_na_theme(prefix="top"):
     col_l, col_t = st.columns(2)
@@ -2105,11 +2368,11 @@ if st.session_state.user_id is not None:
     paleti_duka = ["#FF3B30", "#F59E0B", "#10B981", "#06B6D4", "#3B82F6", "#EC4899", "#8B5CF6", "#EAB308"]
     duka_herufi = "".join(
         f'<span class="shop-rainbow-char" style="color:{paleti_duka[idx % len(paleti_duka)]}; animation-delay:{(idx % 8) * 0.20:.2f}s;">{"&nbsp;" if ch == " " else ch}</span>'
-        for idx, ch in enumerate(f"🏪 {st.session_state.jina_duka.upper()}")
+        for idx, ch in enumerate(f"🏪 {st.session_state.jina_duka.upper()}   •   ")
     )
     st.markdown(f"""
     <div class="shop-theme-banner">
-        {duka_herufi}
+        <div class="shop-marquee-track">{duka_herufi * 8}</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -2614,7 +2877,36 @@ if st.session_state.user_id is not None:
                         Revenue=("jumla_bei", "sum"),
                         Profit=("faida_halisi", "sum")
                     ).sort_values(by="Units_Sold", ascending=False).rename(columns={"jina_bidhaa": "Product"})
-                    st.bar_chart(top_df.set_index("Product")["Units_Sold"])
+                    import altair as alt
+                    top_df["Key_Mauzo"] = top_df.apply(
+                        lambda r: f"{r['Product']} — {r['Revenue']:,.0f} TZS ({int(r['Units_Sold']):,})",
+                        axis=1
+                    )
+                    bar_chart = (
+                        alt.Chart(top_df)
+                        .mark_bar(cornerRadiusTopLeft=5, cornerRadiusTopRight=5)
+                        .encode(
+                            x=alt.X("Product:N", sort="-y", title="Product"),
+                            y=alt.Y("Revenue:Q", title="Sales (TZS)"),
+                            color=alt.Color(
+                                "Key_Mauzo:N",
+                                scale=alt.Scale(scheme="category20"),
+                                legend=alt.Legend(
+                                    title="Key: Mauzo ya Kila Bidhaa",
+                                    orient="bottom",
+                                    columns=2,
+                                    labelLimit=300,
+                                    labelColor="#FFFFFF",
+                                    titleColor="#FFD700"
+                                )
+                            ),
+                            tooltip=["Product", "Units_Sold", "Revenue", "Profit"]
+                        )
+                        .properties(height=340, background="#0F172A")
+                        .configure_axis(labelColor="#FFFFFF", titleColor="#FFD700", gridColor="#1E3A8A")
+                    )
+                    st.altair_chart(bar_chart, use_container_width=True)
+                   
                     top_df_fmt = weka_mkato_df(top_df, ["Units_Sold", "Revenue", "Profit"])
                     st.table(top_df_fmt)
 
