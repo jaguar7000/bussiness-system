@@ -614,19 +614,30 @@ st.markdown(f"""
         border: 2.5px solid #10B981 !important;
         box-shadow: 0 0 8px rgba(16, 185, 129, 0.45) !important;
     }}
+       .mob-nav-box {{ display: none; }}
     @media (max-width: 768px) {{
         [data-testid="stSidebar"] {{
-            min-width: 170px !important;
-            max-width: 190px !important;
-            transform: none !important;
-            visibility: visible !important;
-            display: block !important;
+            display: none !important;
         }}
-        [data-testid="stSidebar"][aria-expanded="false"] {{
-            margin-left: 0 !important;
-            transform: translateX(0px) !important;
+        .mob-nav-box {{
+            display: block !important;
+            width: 100% !important;
+            margin-bottom: 14px !important;
+            padding: 10px !important;
+            background-color: var(--bg-sidebar) !important;
+            border: 1.5px solid var(--border-card) !important;
+            border-radius: 12px !important;
+        }}
+        section.main .block-container,
+        [data-testid="stMainBlockContainer"],
+        .stMainBlockContainer {{
+            width: 96% !important;
+            max-width: 100% !important;
+            margin: 0.4rem auto !important;
+            padding: 1rem 0.9rem !important;
         }}
     }}
+
     section.main .block-container,
     [data-testid="stMainBlockContainer"],
     .stMainBlockContainer {{
@@ -810,6 +821,7 @@ T = LANG[st.session_state.lang]
 with st.sidebar:
     onyesha_powered_by()
 if st.session_state.user_id is None:
+    onyesha_powered_by()
     st.caption(f"🕒 {muda_kamili} (EAT)")
 
     if st.session_state.auth_page is None:
@@ -989,6 +1001,36 @@ if st.session_state.user_id is not None:
         <div class="shop-center-text">{mstari_banner}</div>
     </div>
     """, unsafe_allow_html=True)
+        st.markdown('<div class="mob-nav-box">', unsafe_allow_html=True)
+    onyesha_powered_by()
+    st.markdown(f"**📌 {T['menu_suf']}**")
+    for i, m_label in enumerate(T["menus"]):
+        b_type = "primary" if (not st.session_state.show_help and st.session_state.active_menu == i) else "secondary"
+        if st.button(m_label, key=f"mob_btn_{i}", use_container_width=True, type=b_type):
+            st.session_state.active_menu = i
+            st.session_state.show_help = False
+            st.rerun()
+    mc1, mc2, mc3 = st.columns(3)
+    with mc1:
+        if st.button(T["help_btn"], key="mob_help_b", use_container_width=True):
+            st.session_state.show_help = True
+            st.rerun()
+    with mc2:
+        if st.button(T["tour_btn"], key="mob_tour_b", use_container_width=True):
+            st.session_state.show_tour = True
+            st.session_state.tour_step = 0
+            st.rerun()
+    with mc3:
+        if st.button(T["logout"], key="mob_out_b", use_container_width=True):
+            st.session_state.user_id = None
+            st.session_state.jina_duka = ""
+            st.session_state.username = ""
+            st.session_state.auth_page = None
+            st.session_state.show_help = False
+            st.session_state.show_tour = False
+            st.rerun()
+    st.markdown('</div>', unsafe_allow_html=True)
+
     if st.session_state.show_tour:
         steps = T["tour_steps"]
         curr = st.session_state.tour_step
