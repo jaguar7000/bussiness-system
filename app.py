@@ -1217,6 +1217,7 @@ if st.session_state.user_id is not None:
                             conn.commit()
                             st.success(f"✅ {stock_zamani} + {mzigo_mpya} = {stock_zamani + mzigo_mpya}")
                             st.success(f"✅ {stock_zamani} + {mzigo_mpya}
+                            )
 
             # --- MENU 3: STOCK & CAPITAL VALUATION (TABLE) ---
             elif menu_idx == 2:
