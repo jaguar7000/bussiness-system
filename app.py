@@ -928,10 +928,11 @@ st.markdown(f"""
     .pby-sub {{
         font-size: 9px; color: var(--pby-sub) !important; font-weight: 800; letter-spacing: 1px;
     }}
-    .mob-back-wrap {{ display: none; }}
-    @media (max-width: 768px) {{
-        .mob-back-wrap {{ display: block !important; margin-bottom: 10px; }}
+       .mob-back-wrap {{
+        display: block !important;
+        margin-bottom: 12px !important;
     }}
+
         /* LAZIMISHA PAGE YA KATI IWE SOLID 100% (ISIPITISHE MAANDISHI YA NYUMA) */
     section.main .block-container,
     [data-testid="stMainBlockContainer"],
@@ -1308,6 +1309,76 @@ st.markdown(f"""
         padding: 1.2rem !important;
         background-color: var(--bg-card) !important;
         box-shadow: 0 0 12px rgba(255, 215, 0, 0.35) !important;
+    }}
+    /* 1. KISANDUKU CHA NAVIGATION MENU NDANI YA PAGE YA KATI (mob-back-wrap) KIWE GREEN (#065F46) NA MAANDISHI GOLD (#FFD700) */
+    .mob-back-wrap,
+    .mob-back-wrap button,
+    .mob-back-wrap [data-testid="stButton"] > button {{
+        background-color: #065F46 !important;
+        background: #065F46 !important;
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+        border: 2px solid #FFD700 !important;
+        border-radius: 10px !important;
+        font-weight: 900 !important;
+        opacity: 1 !important;
+    }}
+    .mob-back-wrap button *,
+    .mob-back-wrap [data-testid="stButton"] > button * {{
+        color: #FFD700 !important;
+        -webkit-text-fill-color: #FFD700 !important;
+    }}
+
+    /* 2. MAIN BACKGROUND YA NYUMA: JINA LA BIASHARA LITEMBEE KWA KUJIRUDIA NA KUBADILIKA RANGI */
+    .stApp {{
+        background: var(--bg-app) !important;
+    }}
+    [data-testid="stAppViewContainer"],
+    section.main,
+    [data-testid="stMain"] {{
+        background: transparent !important;
+        background-color: transparent !important;
+    }}
+    .bg-wall {{
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+        z-index: 2 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-around !important;
+    }}
+    .bg-row {{
+        white-space: nowrap !important;
+        display: inline-block !important;
+        opacity: 0.55 !important;
+        animation: tembeaBgWall 22s linear infinite !important;
+    }}
+    .bg-char {{
+        display: inline-block !important;
+        font-size: 32px !important;
+        font-weight: 900 !important;
+        letter-spacing: 3px !important;
+        animation: rangiTofauti 3.5s infinite linear !important;
+        -webkit-text-fill-color: unset !important;
+    }}
+
+    /* 3. PAGE YA KATI INAYODISPLAY TAARIFA IWE SOLID 100% (ISIPITISHE MAANDISHI YA NYUMA) */
+    section.main .block-container,
+    [data-testid="stMainBlockContainer"],
+    .stMainBlockContainer {{
+        background-color: var(--bg-card) !important;
+        background: var(--bg-card) !important;
+        opacity: 1 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        position: relative !important;
+        z-index: 40 !important;
+        isolation: isolate !important;
     }}
 
 </style>
